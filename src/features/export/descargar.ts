@@ -15,7 +15,8 @@ export function descargarUrl(url: string, archivo: string) {
 export function descargarBlob(blob: Blob, archivo: string) {
   const url = URL.createObjectURL(blob);
   descargarUrl(url, archivo);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  // Safari en iPhone pregunta antes de descargar: si la URL se libera antes de que la persona responda, la descarga falla.
+  setTimeout(() => URL.revokeObjectURL(url), 40000);
 }
 
 export function descargarTexto(texto: string, archivo: string, tipo = 'text/plain') {

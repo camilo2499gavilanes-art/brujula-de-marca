@@ -3,7 +3,7 @@
 App web estática en español que convierte las respuestas de un emprendedor en un kit de identidad de marca.
 El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el código y qué se decidió.
 
-**Estado:** Fase 1 (cuestionario y diagnóstico) terminada. Fase 2 (color, tipografía, voz y kit) en curso: laboratorio de color y tipografía y voz listos; falta el kit y las exportaciones.
+**Estado:** Fase 1 (cuestionario y diagnóstico) y Fase 2 (color, tipografía, voz, kit y exportaciones) terminadas. Fase 3 (opcionales) sin plan todavía.
 
 ## Comandos
 
@@ -15,15 +15,16 @@ El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el 
 | `npm run typecheck` | TypeScript estricto sin emitir. |
 | `npm run build` | Typecheck + build de producción en `dist/` (incluye `sw.js` para uso sin conexión). |
 | `npm run preview` | Sirve `dist/` en http://localhost:4173 |
-| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright, incluidos el laboratorio de color, tipografía y voz (con el cambio a vos) y la parte sin conexión. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
+| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
 | `npm run efectos` | Regenera `docs/efectos-calibrables.md` desde `questions.json`. |
-| `node scripts/generarCargadores.mjs` | Regenera `src/features/typography/cargadores.ts` desde `src/data/fonts.json` (correrlo al agregar una fuente o un peso). |
+| `node scripts/generarCargadores.mjs` | Regenera `src/features/typography/cargadores.ts` (CSS de cada fuente) y `src/features/export/pdf/archivosWoff.ts` (WOFF para el PDF) desde `src/data/fonts.json`. Correrlo al agregar una fuente o un peso; falla si falta un archivo. |
 
 ## Pila
 
 Vite 8, React 19, TypeScript 7 estricto, Tailwind CSS 4 (tokens en CSS), Zustand 5 con `persist` en localStorage,
 React Router 8 con `HashRouter`, culori 4 (color en OKLab/OKLCH y contraste WCAG), Inter y las 26 fuentes de marca por Fontsource
-(paquetes estáticos, licencia OFL), Vitest 5 y Playwright.
+(paquetes estáticos, licencia OFL), html-to-image (PNG del brand board), @react-pdf/renderer (manual, brief y board en PDF), Vitest 5 y Playwright.
+Solo para pruebas: pdfjs-dist (lee el texto de los PDF generados) y @terrazzo/parser (valida los tokens DTCG).
 Sin servicios pagos ni cuentas. Todo corre en el navegador.
 
 Nota de TS 7: para revisar un archivo suelto con `tsc` hace falta `--ignoreConfig`.
@@ -37,6 +38,9 @@ src/
     questions.json      41 preguntas (20 ★ Exprés), textos tú/usted, ayudas, ejemplos por nicho, efectos, supuestos por nicho
     palettes.json       14 familias semilla (HEX exactos del brief)
     emotions.json · archetypes.json · dimensions.json · niches.json · colorNames.json
+    fonts.json          Fuentes de marca con sus pesos y los pares de cada familia
+    voice.json · conjugaciones.json  Plantillas de voz (plataforma, eslóganes, textos) y verbos por trato
+    kit.json            Nueve ideales de Wheeler, umbrales del tipo de logo, prompts, indicadores por señal de éxito, enlace de la SIC
     knowledge/marcos.json  Marcos teóricos citados y principios
   engine/               Lógica pura, sin React, con pruebas
     personality.ts      Motor de personalidad (Aaker + pasión) y arquetipos (Mark y Pearson)
@@ -52,21 +56,25 @@ src/
     cvd.ts              Simulación de daltonismo y escala de grises
     typography.ts       Tres pares tipográficos, escala modular 1.25 y frase de prueba
     voice.ts            Perfil de voz, conjugación por trato, plataforma verbal, eslóganes y textos de ejemplo
+    kit.ts              Índice de solidez, próximos pasos, indicadores, brief de logo, prompts y tokens (CSS, Tailwind 4 y 3, DTCG, Canva)
   i18n/es.json          Todos los textos de la interfaz; los que hablan a la persona llevan { tu, usted }
   store/                Zustand (proyectos, ajustes), guardado seguro, importar/exportar JSON, useAnalisis
-  app/                  App (rutas), Layout, ProyectoLayout (pasos), Ajustes, Fase2 (kit, pendiente)
+  app/                  App (rutas), Layout, ProyectoLayout (pasos), Ajustes (incluye el logo del consultor)
   features/
     projects/           Inicio (lista, importar, exportar, eliminar) y Configuración
     questionnaire/      Cuestionario, entradas por tipo de pregunta, pares visuales SVG, selector de color, vista previa
     studio/             Panel de puntajes en vivo (modo Estudio)
-    diagnosis/          Radar SVG, personaje de fondo, prisma de Kapferer, tensiones, pendientes
+    diagnosis/          Radar SVG, personaje de fondo, prisma de Kapferer (datos puros en prismaDatos.ts, también los usa el manual), tensiones, pendientes
     color-lab/          Laboratorio de color: mapa, propuestas, detalle editable, contraste, daltonismo, bocetos SVG y comparador
     typography/         Tipografía y voz: pares con vista previa, escala, reglas, perfil de voz, textos editables; cargadores de fuentes
-    export/             Descarga de JSON y pantalla Exportar
+    kit/                Pantalla Kit: brand board (BrandBoard), plataforma, índice de solidez (Solidez), próximos pasos e indicadores (Pasos)
+    export/             Pantalla Exportar; descargar.ts (archivos), png.ts (html-to-image), manual.ts (datos puros del manual y del brief)
+      pdf/              Documentos de react-pdf (ManualPdf, BriefPdf, BoardPdf, comunes), generar.ts (fuentes y Blob),
+                        texto.ts (limpia lo que la fuente no trae), fuentesNavegador.ts (WOFF y precarga), archivosWoff.ts (generado)
   ui/                   Componentes base e íconos SVG
 scripts/sinConexion.ts  Plugin de Vite que genera sw.js con la lista de archivos del build
 scripts/tablaEfectos.mjs  Genera docs/efectos-calibrables.md
-scripts/generarCargadores.mjs  Genera los import() de cada fuente y peso (Vite necesita rutas literales)
+scripts/generarCargadores.mjs  Genera los import() de cada fuente y peso, en CSS y en WOFF (Vite necesita rutas literales)
 tests/                  Vitest (*.test.ts) y tests/e2e/expres.mjs (Playwright)
 docs/efectos-calibrables.md  Tabla de efectos redactados para revisión
 ```
@@ -187,3 +195,40 @@ Valores iniciales calibrables, en `src/engine/typography.ts`, `src/engine/voice.
 - **Bio:** máximo 150 caracteres; si no cabe, se quita la línea del medio y luego se corta en una palabra.
 - **Textos editados:** `textosEditados[clave]` reemplaza al sugerido; «Volver al texto sugerido» lo borra. Exportar e importar los conserva.
 - Una prueba recorre los 15 nichos × 3 tratos con eslóganes y otra revisa que con vos o usted no quede ninguna forma de tú.
+
+## Kit y exportaciones
+
+Valores iniciales calibrables, en `src/engine/kit.ts` y `src/data/kit.json`:
+
+- **Índice de solidez:** cada ideal revisa varias partes; cumplido si están todas, en camino si hay alguna, pendiente si ninguna.
+  Solo cuentan respuestas reales (no supuestos ni «Aún no lo sé»). La razón nombra lo hecho y lo que falta, con enlace a la pregunta
+  o a la pantalla (color, tipografía, diagnóstico). Diferenciación pide unicidad que ningún competidor de D1 podría decir y un principal
+  a ΔE OK ≥ 0.10 de los colores de D2 (sin D2, del color común del sector). Flexibilidad pide H1, H2 y una paleta legible
+  (4.5:1 en los dos pares de texto y sin alertas de daltonismo). Coherencia: sin tensiones, o cada tensión decidida («Mantener»).
+- **Tipo de logo:** sin nombre, símbolo; hasta 10 letras y 2 palabras (sin contar «de», «la», «y»…), logotipo; 3 palabras o más
+  o 15 letras o más, monograma; si no, símbolo con el nombre. Con bordado o serigrafía en H2 se pide evitar degradados.
+- **Plataforma:** propósito (B1), misión (plantilla con beneficio y público, o la necesidad de C3), visión (B6), valores (B5),
+  posicionamiento, promesa, eslogan y pitch. Los textos y los seis prompts del logo se editan con `textosEditados` (claves `prompt_<herramienta>_<idioma>`).
+- **Tokens:** los colores de la propuesta activa con escalas de 50 a 900 y los tonos «para letras», las letras y la escala tipográfica.
+  El JSON sigue el formato estable 2025.10 de la DTCG y una prueba lo valida con @terrazzo/parser.
+- **Pie del board y de los PDF:** el nombre del consultor (Ajustes) y su logo, que se reduce a 480 × 160 px como máximo y se guarda en PNG.
+
+**Librería de PDF: @react-pdf/renderer** (MIT, sin cuenta, corre en el navegador). Se eligió porque el texto queda como texto
+(se puede buscar y copiar, y el manual pesa unos 200 KB), incrusta las letras de la marca en subconjunto y arma las páginas con
+componentes de React, igual que el resto de la app. Las alternativas descartadas: imprimir la página o html2pdf convierten la
+pantalla en imagen o dependen del diálogo de impresión, que cambia mucho en el celular; jsPDF obliga a ubicar cada línea a mano
+y a convertir cada fuente a base64. Se carga solo al exportar (un fragmento aparte de ~1,3 MB, que el service worker sí precarga).
+
+- **Fuentes en el PDF:** react-pdf no lee WOFF2, así que usa los WOFF latinos de Fontsource (53 archivos, uno por familia y peso).
+  Al abrir el kit se descargan los WOFF del par activo para que queden en la caché `fuentes-de-marca` y el manual salga igual sin conexión.
+  Si un archivo no llega, todo el documento usa Helvetica y la pantalla lo avisa.
+- **Texto:** el subconjunto latino no trae emojis ni símbolos como ≥, ↔ o ✓: `limpiar` los cambia por equivalentes o los quita, y los
+  estados del índice se dibujan como puntos. Sin guiones automáticos. El espaciado de las etiquetas en mayúscula es 0.6 como máximo,
+  porque con más los lectores de PDF separan las letras al copiar.
+- **Manual:** carta, portada más 12 secciones (13 si hay supuestos o pendientes, que se listan al final); de 13 a 14 páginas.
+  Cada dato que viene de un supuesto del modo Exprés lleva la marca SUPUESTO y cada respuesta que falta, PENDIENTE.
+  Las aplicaciones son los bocetos del laboratorio rasterizados a 2×. Pie con logo, «Página n de N» y la marca.
+- **Brief de logo:** una página con aviso y enlace a la ruta de registro de marcas de la SIC. **Board en PDF:** una página de 960 × 540 pt.
+- **Descargas:** la URL temporal del archivo se libera a los 40 s, porque Safari en iPhone pregunta antes de descargar.
+- **Pruebas:** `tests/pdf.test.ts` genera los PDF en Node y revisa páginas, secciones, marcas, pie y el respaldo a Helvetica;
+  el e2e repite las descargas en el navegador, con y sin conexión. Los PDF también se revisaron con PDFium y qpdf.

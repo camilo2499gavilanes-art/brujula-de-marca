@@ -1,5 +1,6 @@
 // Recorrido Exprés completo en un navegador real (Playwright + Chromium):
-// bienvenida → configuración → 20 preguntas → diagnóstico → exportar JSON → recarga SIN CONEXIÓN.
+// bienvenida → configuración → 20 preguntas → diagnóstico → color → tipografía y voz → kit → exportar (PNG, PDF, tokens, JSON)
+// → recarga y exportación del manual SIN CONEXIÓN.
 // Uso: npm run build && npm run e2e   (levanta `vite preview` solo y lo apaga al terminar)
 // Capturas en tests/e2e/capturas/ (ignoradas por git).
 import { spawn } from 'node:child_process';
@@ -9,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
+const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
 const raiz = fileURLToPath(new URL('../..', import.meta.url));
 const capturas = fileURLToPath(new URL('./capturas/', import.meta.url));
 mkdirSync(capturas, { recursive: true });
@@ -23,6 +25,23 @@ const listo = new Promise((ok, mal) => {
   servidor.on('exit', (c) => mal(new Error(`vite preview terminó (${c})`)));
   setTimeout(() => mal(new Error('vite preview no arrancó')), 20000);
 });
+
+/** Páginas de un PDF: texto de cada una y su tamaño en puntos. */
+async function leerPdf(ruta) {
+  const pdf = await getDocument({ data: new Uint8Array(readFileSync(ruta)), useSystemFonts: false, verbosity: 0,
+    standardFontDataUrl: `${raiz}node_modules/pdfjs-dist/standard_fonts/` }).promise;
+  const paginas = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    const pagina = await pdf.getPage(i);
+    const c = await pagina.getTextContent();
+    paginas.push({ texto: c.items.map((x) => x.str ?? '').join(' ').replace(/\s+/g, ' '), ancho: pagina.view[2], alto: pagina.view[3] });
+  }
+  return paginas;
+}
+/** Familias de letra incrustadas en un PDF (sin el prefijo del subconjunto). */
+const fuentesPdf = (ruta) => [...new Set([...readFileSync(ruta, 'latin1').matchAll(/\/BaseFont\s*\/(?:[A-Z]{6}\+)?([^\s/<>\[\]]+)/g)].map((m) => m[1]))];
+const medidasPng = (ruta) => { const b = readFileSync(ruta); return `${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`; };
+const SECCIONES_MANUAL = Object.values(JSON.parse(readFileSync(`${raiz}src/i18n/es.json`, 'utf8')).manual.seccion);
 
 const pasos = [];
 const ok = (texto) => { pasos.push(texto); console.log(`  ✓ ${texto}`); };
@@ -227,13 +246,72 @@ async function principal() {
   ok('Voz: al pasar el trato a vos, los textos se conjugan al voseo sin recargar');
   await foto('05c-tipografia');
 
-  // 5. Exportar
-  await page.getByRole('link', { name: /Exportar/ }).first().click();
-  const [descarga] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar JSON' }).click()]);
-  const rutaJson = await descarga.path();
+  // Descarga lo que dispara un botón de main y devuelve la ruta temporal y el nombre sugerido.
+  const bajar = async (nombre) => {
+    const [d] = await Promise.all([page.waitForEvent('download', { timeout: 60000 }), main.getByRole('button', { name: nombre }).first().click()]);
+    return { ruta: await d.path(), archivo: d.suggestedFilename() };
+  };
+
+  // 4d. Kit de marca (Fase 2)
+  await main.getByRole('link', { name: 'Ir al kit de marca' }).click();
+  await main.getByRole('heading', { level: 1, name: 'Kit de marca' }).waitFor();
+  await main.getByRole('img', { name: /^Brand board de Café La Montaña/ }).waitFor();
+  for (const clave of ['Propósito', 'Misión', 'Valores', 'Eslogan']) {
+    if (!(await main.locator('dt', { hasText: clave }).count())) throw new Error(`La plataforma de marca no tiene «${clave}»`);
+  }
+  const solidez = await main.getByText(/^\d de 9$/).first().textContent();
+  await main.getByRole('heading', { level: 2, name: 'Próximos pasos' }).waitFor();
+  await main.getByRole('heading', { level: 2, name: 'Cómo saber si funciona' }).waitFor();
+  ok(`Kit: brand board, plataforma con misión, índice de solidez (${solidez}), próximos pasos e indicadores`);
+  const pngKit = await bajar('Descargar PNG (1920 × 1080)');
+  if (medidasPng(pngKit.ruta) !== '1920x1080') throw new Error(`El PNG del kit mide ${medidasPng(pngKit.ruta)}`);
+  ok(`Kit: el brand board se descarga en PNG de 1920 × 1080 (${pngKit.archivo})`);
+  await foto('05d-kit');
+
+  // 5. Exportar (criterio 7: el manual abre y trae todas sus secciones)
+  await main.getByRole('link', { name: 'Ir a exportar' }).last().click();
+  await main.getByRole('heading', { level: 1, name: 'Exportar' }).waitFor();
+  const png = await bajar(/^Descargar PNG$/);
+  if (medidasPng(png.ruta) !== '1920x1080') throw new Error(`El PNG mide ${medidasPng(png.ruta)}`);
+  const board = await leerPdf((await bajar(/^Descargar PDF$/)).ruta);
+  if (board.length !== 1 || board[0].ancho !== 960 || board[0].alto !== 540) throw new Error(`El PDF del board no es una página de 960 × 540: ${board.length} páginas`);
+  ok('Exportar: brand board en PNG (1920 × 1080) y en PDF de una página');
+  const manual = await bajar('Descargar manual (PDF)');
+  const paginas = await leerPdf(manual.ruta);
+  const textoManual = paginas.map((p) => p.texto).join(' ');
+  if (paginas.length < 13 || paginas.length > 14) throw new Error(`El manual tiene ${paginas.length} páginas`);
+  const faltan = SECCIONES_MANUAL.filter((s) => !textoManual.includes(s));
+  if (faltan.length) throw new Error(`Al manual le faltan secciones: ${faltan.join(', ')}`);
+  if (!textoManual.includes('Café La Montaña') || !textoManual.includes('#7B2CBF')) throw new Error('El manual no trae la marca o el color editado');
+  if (!/SUPUESTO/.test(textoManual)) throw new Error('El manual Exprés no marca los supuestos');
+  if (!paginas.every((p, i) => p.texto.includes(`Página ${i + 1} de ${paginas.length}`))) throw new Error('Falta el número de página en el pie');
+  const fuentesManual = fuentesPdf(manual.ruta);
+  if (!fuentesManual.some((f) => !/^Helvetica/.test(f))) throw new Error(`El manual no incrusta las letras de la marca: ${fuentesManual}`);
+  ok(`Exportar: manual de ${paginas.length} páginas con sus ${SECCIONES_MANUAL.length} secciones, el color editado, supuestos marcados y letras ${fuentesManual.filter((f) => !/^Helvetica/.test(f)).join(', ')}`);
+  const brief = await leerPdf((await bajar('Descargar PDF de una página')).ruta);
+  if (brief.length !== 1 || !brief[0].texto.includes('Brief de logo')) throw new Error(`El brief no es una página: ${brief.length}`);
+  ok('Exportar: brief de logo en PDF de una página');
+  await main.getByRole('button', { name: 'Editar «Ideogram · Inglés»' }).click();
+  await main.getByRole('textbox', { name: /Ideogram · Inglés/ }).fill('A warm coffee logo, hand drawn.');
+  await main.getByRole('button', { name: 'Guardar' }).click();
+  await main.getByText('A warm coffee logo, hand drawn.').waitFor();
+  ok('Exportar: un prompt editado queda guardado');
+  const botonesTokens = main.getByRole('button', { name: /^Descargar «/ });
+  if (await botonesTokens.count() !== 5) throw new Error(`Se esperaban cinco archivos de tokens y hay ${await botonesTokens.count()}`);
+  const tokens = [];
+  for (let i = 0; i < 5; i++) {
+    const [d] = await Promise.all([page.waitForEvent('download'), botonesTokens.nth(i).click()]);
+    const contenido = readFileSync(await d.path(), 'utf8');
+    if (!contenido.includes('7B2CBF') && !contenido.includes('7b2cbf')) throw new Error(`${d.suggestedFilename()} no trae el color editado`);
+    if (d.suggestedFilename().endsWith('.json')) JSON.parse(contenido);
+    tokens.push(d.suggestedFilename());
+  }
+  ok(`Exportar: cinco archivos de tokens con el color editado (${tokens.join(', ')})`);
+  const descarga = await bajar('Descargar JSON');
+  const rutaJson = descarga.ruta;
   const json = JSON.parse(readFileSync(rutaJson, 'utf8'));
   if (json.proyecto?.nombre !== 'Café La Montaña' && json.nombre !== 'Café La Montaña') throw new Error('El JSON no trae el proyecto');
-  ok(`JSON exportado: ${descarga.suggestedFilename()}`);
+  ok(`JSON exportado: ${descarga.archivo}`);
   await foto('06-exportar');
 
   // 6. Sin conexión (criterio 1): se apaga el servidor y la app debe seguir funcionando desde la caché.
@@ -255,6 +333,14 @@ async function principal() {
   await page.waitForFunction(() => ![...document.querySelectorAll('main [role="status"]')].some((n) => n.textContent.includes('Cargando la letra')), null, { timeout: 15000 });
   if (await main.getByText('No se pudo cargar esta letra').count()) throw new Error('Sin conexión, una fuente ya vista no cargó');
   ok('Sin conexión: tipografía y voz abre con las fuentes ya vistas y el texto editado');
+  await page.getByRole('link', { name: 'Exportar', exact: true }).first().click();
+  await main.getByRole('heading', { level: 1, name: 'Exportar' }).waitFor();
+  const manualSinRed = await bajar('Descargar manual (PDF)');
+  const paginasSinRed = await leerPdf(manualSinRed.ruta);
+  if (await main.getByText(/usa Helvetica/).count()) throw new Error('Sin conexión, el manual cayó a Helvetica');
+  const fuentesSinRed = fuentesPdf(manualSinRed.ruta).filter((f) => !/^Helvetica/.test(f));
+  if (!fuentesSinRed.length) throw new Error('Sin conexión, el manual no incrusta las letras de la marca');
+  ok(`Sin conexión: el manual se exporta igual (${paginasSinRed.length} páginas, letras ${fuentesSinRed.join(', ')})`);
   await page.goto(BASE);
   await page.getByRole('heading', { level: 1 }).waitFor();
   await page.getByRole('link', { name: 'Nueva marca' }).click();

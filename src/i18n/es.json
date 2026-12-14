@@ -265,7 +265,8 @@
     "supuestos": "Supuestos del modo Exprés, con valores típicos de {nicho}",
     "sinPendientes": "No hay tareas pendientes.",
     "unicidadCompartida": "La frase de unicidad también le sirve a {competidores}.",
-    "siguientePaso": "Siguiente paso: el laboratorio de color llega en la Fase 2.",
+    "siguientePaso": "Siguiente paso: el laboratorio de color, donde salen cuatro propuestas de paleta a partir de este diagnóstico.",
+    "irColor": "Seguir con el laboratorio de color",
     "niveles": { "alta": "alta", "media_alta": "media alta", "neutra": "neutra", "media_baja": "media baja", "baja": "baja" },
     "valor": "{valor} de 100"
   },

@@ -134,7 +134,8 @@ export function Diagnostico() {
 
       <Aviso>{t('diagnostico.siguientePaso')}</Aviso>
       <div className="flex flex-wrap gap-3">
-        <BotonLink to={`/p/${proyecto.id}/exportar`} variante="primario">{t('pasos.exportar')}</BotonLink>
+        <BotonLink to={`/p/${proyecto.id}/color`} variante="primario">{t('diagnostico.irColor')}</BotonLink>
+        <BotonLink to={`/p/${proyecto.id}/exportar`}>{t('pasos.exportar')}</BotonLink>
       </div>
     </div>
   );
