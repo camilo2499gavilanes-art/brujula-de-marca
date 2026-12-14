@@ -2,6 +2,7 @@
 // legales que exige cada sector en Colombia: INVIMA, tabla nutricional y sellos; NSO; RNT; logos de financiadores.
 import type { ReactNode } from 'react';
 import { useT } from '../../app/contexto';
+import { pesoTitulo, pilaFuente } from '../typography/cargarFuentes';
 import { contraste } from '../../engine/contrast';
 import type { Rol } from '../../types';
 
@@ -28,9 +29,11 @@ function usarPieza(d: DatosPieza) {
   const sobre = (fondo: string) => (contraste(c.neutro_oscuro, fondo) >= contraste(c.neutro_claro, fondo) ? c.neutro_oscuro : c.neutro_claro);
   /** Un color de marca usado como texto sobre el neutro claro: su tono "para letras" si lo necesita. */
   const letra = (rol: Rol) => d.tonos[rol] ?? c[rol];
-  const titulos = d.fuentes ? `"${d.fuentes.titulos}", sans-serif` : 'inherit';
-  const texto = d.fuentes ? `"${d.fuentes.texto}", sans-serif` : 'inherit';
-  return { t, c, sobre, letra, titulos, texto, legal: legalDe(d.nicho), nombre: (d.nombre || t('color.mockup.marca')).slice(0, 40) };
+  const titulos = d.fuentes ? pilaFuente(d.fuentes.titulos) : 'inherit';
+  const texto = d.fuentes ? pilaFuente(d.fuentes.texto) : 'inherit';
+  // Peso de títulos de la fuente elegida: las de un solo peso (p. ej. Archivo Black) no se engrosan de mentira.
+  const pesoT = d.fuentes ? pesoTitulo(d.fuentes.titulos) : 700;
+  return { t, c, sobre, letra, titulos, texto, pesoT, legal: legalDe(d.nicho), nombre: (d.nombre || t('color.mockup.marca')).slice(0, 40) };
 }
 
 /** Tamaño de letra para que un texto quepa en un ancho (aproximación por número de caracteres). */
@@ -51,13 +54,13 @@ function Reserva({ x, y, w, h, texto, color, tam, fuente }: { x: number; y: numb
 }
 
 function Tarjeta(d: DatosPieza & { etiqueta: string }) {
-  const { t, c, sobre, letra, titulos, texto, nombre } = usarPieza(d);
+  const { t, c, sobre, letra, titulos, texto, nombre, pesoT } = usarPieza(d);
   return (
     <Lienzo ancho={350} alto={200} etiqueta={d.etiqueta}>
       <rect width={350} height={200} fill={c.neutro_claro} />
       <rect width={112} height={200} fill={c.principal} />
-      <text x={56} y={118} textAnchor="middle" fontSize={64} fontWeight={700} fill={sobre(c.principal)} fontFamily={titulos}>{nombre.charAt(0).toUpperCase()}</text>
-      <text x={132} y={70} fontSize={tamPara(nombre, 200, 22)} fontWeight={700} fill={letra('principal')} fontFamily={titulos}>{nombre}</text>
+      <text x={56} y={118} textAnchor="middle" fontSize={64} fontWeight={pesoT} fill={sobre(c.principal)} fontFamily={titulos}>{nombre.charAt(0).toUpperCase()}</text>
+      <text x={132} y={70} fontSize={tamPara(nombre, 200, 22)} fontWeight={pesoT} fill={letra('principal')} fontFamily={titulos}>{nombre}</text>
       <rect x={132} y={82} width={44} height={5} fill={c.acento} />
       <text x={132} y={118} fontSize={13} fill={c.neutro_oscuro} fontFamily={texto}>{t('color.mockup.cargo')}</text>
       <text x={132} y={146} fontSize={12} fill={c.neutro_oscuro} fontFamily={texto}>{t('color.mockup.telefono')}</text>
@@ -67,14 +70,14 @@ function Tarjeta(d: DatosPieza & { etiqueta: string }) {
 }
 
 function Post(d: DatosPieza & { etiqueta: string }) {
-  const { t, c, sobre, titulos, texto, legal, nombre } = usarPieza(d);
+  const { t, c, sobre, titulos, texto, legal, nombre, pesoT } = usarPieza(d);
   const tx = sobre(c.principal);
   return (
     <Lienzo ancho={1080} alto={1080} etiqueta={d.etiqueta}>
       <rect width={1080} height={1080} fill={c.principal} />
       <circle cx={900} cy={180} r={240} fill={c.secundario} />
       <circle cx={900} cy={180} r={110} fill={c.acento} />
-      <text x={90} y={560} fontSize={tamPara(nombre, 900, 104)} fontWeight={700} fill={tx} fontFamily={titulos}>{nombre}</text>
+      <text x={90} y={560} fontSize={tamPara(nombre, 900, 104)} fontWeight={pesoT} fill={tx} fontFamily={titulos}>{nombre}</text>
       <text x={90} y={650} fontSize={48} fill={tx} fontFamily={texto}>{t('color.mockup.lema')}</text>
       <rect x={90} y={730} width={330} height={96} rx={48} fill={c.acento} />
       <text x={255} y={792} textAnchor="middle" fontSize={40} fontWeight={600} fill={sobre(c.acento)} fontFamily={texto}>{t('color.mockup.verMas')}</text>
@@ -88,14 +91,14 @@ function Post(d: DatosPieza & { etiqueta: string }) {
 }
 
 function Historia(d: DatosPieza & { etiqueta: string }) {
-  const { t, c, sobre, letra, titulos, texto, legal, nombre } = usarPieza(d);
+  const { t, c, sobre, letra, titulos, texto, legal, nombre, pesoT } = usarPieza(d);
   return (
     <Lienzo ancho={1080} alto={1920} etiqueta={d.etiqueta}>
       <rect width={1080} height={1920} fill={c.neutro_claro} />
       <rect width={1080} height={1000} fill={c.principal} />
       <circle cx={540} cy={1000} r={300} fill={c.secundario} />
-      <text x={540} y={420} textAnchor="middle" fontSize={tamPara(nombre, 940, 120)} fontWeight={700} fill={sobre(c.principal)} fontFamily={titulos}>{nombre}</text>
-      <text x={540} y={1440} textAnchor="middle" fontSize={64} fontWeight={700} fill={letra('principal')} fontFamily={titulos}>{t('color.mockup.titular')}</text>
+      <text x={540} y={420} textAnchor="middle" fontSize={tamPara(nombre, 940, 120)} fontWeight={pesoT} fill={sobre(c.principal)} fontFamily={titulos}>{nombre}</text>
+      <text x={540} y={1440} textAnchor="middle" fontSize={64} fontWeight={pesoT} fill={letra('principal')} fontFamily={titulos}>{t('color.mockup.titular')}</text>
       <text x={540} y={1530} textAnchor="middle" fontSize={44} fill={c.neutro_oscuro} fontFamily={texto}>{t('color.mockup.subtitulo')}</text>
       <rect x={290} y={1610} width={500} height={120} rx={60} fill={c.acento} />
       <text x={540} y={1688} textAnchor="middle" fontSize={50} fontWeight={600} fill={sobre(c.acento)} fontFamily={texto}>{t('color.mockup.verMas')}</text>
@@ -109,16 +112,16 @@ function Historia(d: DatosPieza & { etiqueta: string }) {
 }
 
 function Web(d: DatosPieza & { etiqueta: string }) {
-  const { t, c, sobre, letra, titulos, texto, legal, nombre } = usarPieza(d);
+  const { t, c, sobre, letra, titulos, texto, legal, nombre, pesoT } = usarPieza(d);
   const tx = sobre(c.principal);
   const nav = [t('color.mockup.navInicio'), t('color.mockup.navServicios'), t('color.mockup.navContacto')];
   return (
     <Lienzo ancho={1440} alto={640} etiqueta={d.etiqueta}>
       <rect width={1440} height={640} fill={c.principal} />
       <rect width={1440} height={96} fill={c.neutro_claro} />
-      <text x={60} y={62} fontSize={tamPara(nombre, 780, 36)} fontWeight={700} fill={letra('principal')} fontFamily={titulos}>{nombre}</text>
+      <text x={60} y={62} fontSize={tamPara(nombre, 780, 36)} fontWeight={pesoT} fill={letra('principal')} fontFamily={titulos}>{nombre}</text>
       {nav.map((n, i) => <text key={n} x={900 + i * 170} y={60} fontSize={26} fill={c.neutro_oscuro} fontFamily={texto}>{n}</text>)}
-      <text x={60} y={270} fontSize={72} fontWeight={700} fill={tx} fontFamily={titulos}>{t('color.mockup.titular')}</text>
+      <text x={60} y={270} fontSize={72} fontWeight={pesoT} fill={tx} fontFamily={titulos}>{t('color.mockup.titular')}</text>
       <text x={60} y={340} fontSize={32} fill={tx} fontFamily={texto}>{t('color.mockup.subtitulo')}</text>
       <rect x={60} y={400} width={260} height={80} rx={12} fill={c.acento} />
       <text x={190} y={452} textAnchor="middle" fontSize={30} fontWeight={600} fill={sobre(c.acento)} fontFamily={texto}>{t('color.mockup.comprar')}</text>
@@ -135,12 +138,12 @@ function Web(d: DatosPieza & { etiqueta: string }) {
 }
 
 function Etiqueta(d: DatosPieza & { etiqueta: string }) {
-  const { t, c, sobre, titulos, texto, legal, nombre } = usarPieza(d);
+  const { t, c, sobre, titulos, texto, legal, nombre, pesoT } = usarPieza(d);
   return (
     <Lienzo ancho={800} alto={500} etiqueta={d.etiqueta}>
       <rect width={800} height={500} fill={c.neutro_claro} />
       <rect width={800} height={150} fill={c.principal} />
-      <text x={40} y={98} fontSize={tamPara(nombre, 720, 60)} fontWeight={700} fill={sobre(c.principal)} fontFamily={titulos}>{nombre}</text>
+      <text x={40} y={98} fontSize={tamPara(nombre, 720, 60)} fontWeight={pesoT} fill={sobre(c.principal)} fontFamily={titulos}>{nombre}</text>
       <text x={40} y={215} fontSize={36} fontWeight={600} fill={c.neutro_oscuro} fontFamily={titulos}>{t('color.mockup.producto')}</text>
       <rect x={40} y={240} width={200} height={50} rx={25} fill={c.acento} />
       <text x={140} y={274} textAnchor="middle" fontSize={24} fill={sobre(c.acento)} fontFamily={texto}>{t('color.mockup.variedad')}</text>
@@ -157,13 +160,13 @@ function Etiqueta(d: DatosPieza & { etiqueta: string }) {
 }
 
 function Fachada(d: DatosPieza & { etiqueta: string }) {
-  const { t, c, sobre, titulos, texto, nombre } = usarPieza(d);
+  const { t, c, sobre, titulos, texto, nombre, pesoT } = usarPieza(d);
   const franjas = Array.from({ length: 12 }, (_, i) => i);
   return (
     <Lienzo ancho={1200} alto={800} etiqueta={d.etiqueta}>
       <rect width={1200} height={800} fill={c.neutro_claro} />
       <rect x={100} y={60} width={1000} height={150} rx={10} fill={c.principal} />
-      <text x={600} y={135 + tamPara(nombre, 940, 84) / 3} textAnchor="middle" fontSize={tamPara(nombre, 940, 84)} fontWeight={700} fill={sobre(c.principal)} fontFamily={titulos}>{nombre}</text>
+      <text x={600} y={135 + tamPara(nombre, 940, 84) / 3} textAnchor="middle" fontSize={tamPara(nombre, 940, 84)} fontWeight={pesoT} fill={sobre(c.principal)} fontFamily={titulos}>{nombre}</text>
       {franjas.map((i) => <rect key={i} x={100 + i * (1000 / 12)} y={230} width={1000 / 12} height={110} fill={i % 2 ? c.secundario : c.principal} />)}
       <rect x={160} y={380} width={520} height={360} fill={c.neutro_oscuro} fillOpacity={0.12} stroke={c.neutro_oscuro} strokeWidth={6} />
       <rect x={760} y={380} width={260} height={420} fill={c.neutro_oscuro} />
@@ -174,13 +177,13 @@ function Fachada(d: DatosPieza & { etiqueta: string }) {
 }
 
 function Camiseta(d: DatosPieza & { etiqueta: string }) {
-  const { c, sobre, titulos, nombre } = usarPieza(d);
+  const { c, sobre, titulos, nombre, pesoT } = usarPieza(d);
   return (
     <Lienzo ancho={600} alto={600} etiqueta={d.etiqueta}>
       <rect width={600} height={600} fill={c.neutro_claro} />
       <path d="M200 70 L120 110 L40 230 L130 280 L160 240 L160 540 L440 540 L440 240 L470 280 L560 230 L480 110 L400 70 Q300 140 200 70 Z" fill={c.principal} stroke={c.neutro_oscuro} strokeWidth={4} />
       <path d="M40 230 L130 280 L144 258 L56 206 Z M560 230 L470 280 L456 258 L544 206 Z" fill={c.acento} />
-      <text x={300} y={290} textAnchor="middle" fontSize={tamPara(nombre, 250, 44)} fontWeight={700} fill={sobre(c.principal)} fontFamily={titulos}>{nombre}</text>
+      <text x={300} y={290} textAnchor="middle" fontSize={tamPara(nombre, 250, 44)} fontWeight={pesoT} fill={sobre(c.principal)} fontFamily={titulos}>{nombre}</text>
     </Lienzo>
   );
 }

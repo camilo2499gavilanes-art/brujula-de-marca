@@ -1,5 +1,5 @@
 // Piezas de interfaz compartidas. Áreas táctiles de 44 px y texto de 16 px como mínimo.
-import type { ButtonHTMLAttributes, ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import { Link, type LinkProps } from 'react-router';
 import { IconoAlerta, IconoCheck, IconoError, IconoInfo } from './Iconos';
 import { nombreDeColor, textoSobre } from '../engine/colorUtil';
@@ -14,7 +14,7 @@ const VARIANTES: Record<Variante, string> = {
 export const claseBoton = (v: Variante = 'secundario', extra = '') =>
   `inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-4 py-2 font-medium no-underline transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${VARIANTES[v]} ${extra}`;
 
-export function Boton({ variante = 'secundario', className = '', ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { variante?: Variante }) {
+export function Boton({ variante = 'secundario', className = '', ...props }: ComponentProps<'button'> & { variante?: Variante }) {
   return <button type="button" className={claseBoton(variante, className)} {...props} />;
 }
 

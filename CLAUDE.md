@@ -3,7 +3,7 @@
 App web estática en español que convierte las respuestas de un emprendedor en un kit de identidad de marca.
 El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el código y qué se decidió.
 
-**Estado:** Fase 1 (cuestionario y diagnóstico) terminada. Fase 2 (color, tipografía, voz y kit) en curso: laboratorio de color listo.
+**Estado:** Fase 1 (cuestionario y diagnóstico) terminada. Fase 2 (color, tipografía, voz y kit) en curso: laboratorio de color y tipografía y voz listos; falta el kit y las exportaciones.
 
 ## Comandos
 
@@ -15,13 +15,15 @@ El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el 
 | `npm run typecheck` | TypeScript estricto sin emitir. |
 | `npm run build` | Typecheck + build de producción en `dist/` (incluye `sw.js` para uso sin conexión). |
 | `npm run preview` | Sirve `dist/` en http://localhost:4173 |
-| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright, incluidos el laboratorio de color y la parte sin conexión. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
+| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright, incluidos el laboratorio de color, tipografía y voz (con el cambio a vos) y la parte sin conexión. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
 | `npm run efectos` | Regenera `docs/efectos-calibrables.md` desde `questions.json`. |
+| `node scripts/generarCargadores.mjs` | Regenera `src/features/typography/cargadores.ts` desde `src/data/fonts.json` (correrlo al agregar una fuente o un peso). |
 
 ## Pila
 
 Vite 8, React 19, TypeScript 7 estricto, Tailwind CSS 4 (tokens en CSS), Zustand 5 con `persist` en localStorage,
-React Router 8 con `HashRouter`, culori 4 (color en OKLab/OKLCH y contraste WCAG), Inter por Fontsource, Vitest 5 y Playwright.
+React Router 8 con `HashRouter`, culori 4 (color en OKLab/OKLCH y contraste WCAG), Inter y las 26 fuentes de marca por Fontsource
+(paquetes estáticos, licencia OFL), Vitest 5 y Playwright.
 Sin servicios pagos ni cuentas. Todo corre en el navegador.
 
 Nota de TS 7: para revisar un archivo suelto con `tsc` hace falta `--ignoreConfig`.
@@ -48,19 +50,23 @@ src/
     palette.ts          Puntaje de las 14 familias, cuatro propuestas y adaptación a la marca
     contrast.ts         Contraste WCAG, matriz de pares y tono "para letras"
     cvd.ts              Simulación de daltonismo y escala de grises
+    typography.ts       Tres pares tipográficos, escala modular 1.25 y frase de prueba
+    voice.ts            Perfil de voz, conjugación por trato, plataforma verbal, eslóganes y textos de ejemplo
   i18n/es.json          Todos los textos de la interfaz; los que hablan a la persona llevan { tu, usted }
   store/                Zustand (proyectos, ajustes), guardado seguro, importar/exportar JSON, useAnalisis
-  app/                  App (rutas), Layout, ProyectoLayout (pasos), Ajustes, Fase2 (tipografía y kit, pendientes)
+  app/                  App (rutas), Layout, ProyectoLayout (pasos), Ajustes, Fase2 (kit, pendiente)
   features/
     projects/           Inicio (lista, importar, exportar, eliminar) y Configuración
     questionnaire/      Cuestionario, entradas por tipo de pregunta, pares visuales SVG, selector de color, vista previa
     studio/             Panel de puntajes en vivo (modo Estudio)
     diagnosis/          Radar SVG, personaje de fondo, prisma de Kapferer, tensiones, pendientes
     color-lab/          Laboratorio de color: mapa, propuestas, detalle editable, contraste, daltonismo, bocetos SVG y comparador
+    typography/         Tipografía y voz: pares con vista previa, escala, reglas, perfil de voz, textos editables; cargadores de fuentes
     export/             Descarga de JSON y pantalla Exportar
   ui/                   Componentes base e íconos SVG
 scripts/sinConexion.ts  Plugin de Vite que genera sw.js con la lista de archivos del build
 scripts/tablaEfectos.mjs  Genera docs/efectos-calibrables.md
+scripts/generarCargadores.mjs  Genera los import() de cada fuente y peso (Vite necesita rutas literales)
 tests/                  Vitest (*.test.ts) y tests/e2e/expres.mjs (Playwright)
 docs/efectos-calibrables.md  Tabla de efectos redactados para revisión
 ```
@@ -106,6 +112,9 @@ las imágenes subidas se guardan como miniatura + colores extraídos; la librer�
 `scripts/sinConexion.ts` genera `dist/sw.js` en cada build con la lista exacta de archivos (versión = huella de esa lista).
 Navegación: red primero y, sin red, la página guardada. Archivos: caché primero (con `ignoreVary`, porque algunos servidores
 mandan `Vary: Origin`). Solo se registra en producción. El e2e lo comprueba apagando el servidor y recorriendo la app.
+Las fuentes de marca no entran en la precarga (serían más de 100 archivos): se descargan al previsualizarlas y el service worker
+las guarda en la caché `fuentes-de-marca`, que no se borra al cambiar de versión. Inter, la letra de la app, sí se precarga.
+Si una fuente nunca se vio con conexión, la vista previa avisa y usa una letra parecida.
 
 ## Decisiones aprobadas (plan de la Fase 2)
 
@@ -152,3 +161,27 @@ Interpretaciones (valores iniciales calibrables, todos en `src/engine/palette.ts
 - Los bocetos usan el tono «para letras» cuando un color de marca va como texto sobre el neutro claro, y el neutro más legible
   sobre cada fondo. Los espacios legales salen del nicho (`colombia`/`colombiaUsted` en `niches.json`).
 - «Ajustar» desde un resultado lleva a la pregunta con `?volver=color` (o diagnostico, tipografia, kit) y regresa allí.
+- Los bocetos usan el par tipográfico activo (con su peso de títulos real, para no engrosar de mentira fuentes de un solo peso).
+
+## Tipografía y voz
+
+Valores iniciales calibrables, en `src/engine/typography.ts`, `src/engine/voice.ts` y `src/data/voice.json`:
+
+- **Pares:** 1) el de la familia de la propuesta activa (elegida o recomendada); 2) el de la familia más cercana al punto de la marca,
+  con un par distinto; 3) Inter + Source Serif 4 si C1 incluye 55 a 64 o 65+, o si H1 pone la señalética primero; si no, la siguiente familia
+  cercana. El par elegido (`tipografiaElegida`) se respeta aunque cambien las respuestas, como un color bloqueado.
+- **Escala:** razón 1.25 desde 16 px y 10 pt. Con público de 55+ la base sube un paso (20 px, 12,5 pt). Solo se usan pesos 400 y 700
+  (600 en Cormorant y Outfit; 400 en las de un solo peso).
+- **Trato de la marca:** G1 (tú, usted o vos); sin G1, el de la interfaz. Es distinto del trato de la interfaz, que solo es tú o usted.
+- **Ejes de NN/g (1 a 7):** humor = G2 seria_humor; formalidad = 8 − formal_casual; respeto = 8 − respetuosa_irreverente;
+  entusiasmo = sobria_entusiasta. Registro de las plantillas: formal si formalidad ≥ 5, casual si ≤ 3, si no equilibrado.
+- **Rasgos:** las tres primeras palabras «sí» de E3, en plural con su límite («Cercanos, pero no confianzudos»). Si faltan, se completan
+  con la dimensión de personalidad más alta, sin repetir ni usar palabras «nunca».
+- **«Así sí / Así no»:** los tres ejes de G2 más alejados del centro, cada uno con un ejemplo por nivel (alto, medio, bajo).
+- **Plantillas:** `{quieres}` se conjuga; `{{marca}}` es un dato. Un segmento con un dato vacío se omite y el texto lista la pregunta que falta.
+  El posicionamiento deja el hueco a la vista (`[alternativa]`). Las razones citan solo las respuestas que quedaron en el texto final.
+- **Eslóganes:** arquetipo principal, valor de B5, emoción de F1, rasgo, arquetipo secundario… y frases de respaldo para que siempre haya cinco.
+  Máximo cinco palabras, sin repetir. El elegido (`esloganElegido`) va en la bio y en la firma.
+- **Bio:** máximo 150 caracteres; si no cabe, se quita la línea del medio y luego se corta en una palabra.
+- **Textos editados:** `textosEditados[clave]` reemplaza al sugerido; «Volver al texto sugerido» lo borra. Exportar e importar los conserva.
+- Una prueba recorre los 15 nichos × 3 tratos con eslóganes y otra revisa que con vos o usted no quede ninguna forma de tú.

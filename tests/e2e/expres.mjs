@@ -192,6 +192,41 @@ async function principal() {
   ok('Color: mover el punto y volver al calculado, simular daltonismo, matriz de 10 pares y bocetos');
   await foto('05b-color');
 
+  // 4c. Tipografía y voz (Fase 2)
+  await main.getByRole('link', { name: 'Seguir con tipografía y voz' }).click();
+  await main.getByRole('heading', { level: 1, name: 'Tipografía y voz' }).waitFor();
+  const botonesPar = main.locator('button[aria-pressed]').filter({ hasText: /par/i });
+  if (await botonesPar.count() !== 3) throw new Error(`Debe haber tres pares: ${await botonesPar.allTextContents()}`);
+  await main.getByText('¿Qué pasó, señor Núñez? ¡El pingüino ganó en Cali!').first().waitFor();
+  await page.waitForFunction(() => ![...document.querySelectorAll('main [role="status"]')].some((n) => n.textContent.includes('Cargando la letra')), null, { timeout: 15000 });
+  if (await main.getByText('No se pudo cargar esta letra').count()) throw new Error('Una fuente no cargó');
+  const familias = await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family));
+  if (familias.length < 5) throw new Error(`Faltan fuentes cargadas: ${familias}`);
+  ok(`Tipografía: tres pares con la frase de prueba y sus fuentes cargadas bajo demanda (${[...new Set(familias)].join(', ')})`);
+  await main.getByRole('button', { name: /^Elegir este par/ }).first().click();
+  if (await main.locator('button[aria-pressed="true"]').filter({ hasText: /par/i }).count() !== 1) throw new Error('Debe quedar un solo par elegido');
+  if (await main.getByRole('cell', { name: /^«/ }).count() !== 6) throw new Error('La tabla «Así sí / Así no» no tiene tres ejemplos');
+  const radios = main.getByRole('radio');
+  if (await radios.count() !== 5) throw new Error('No hay cinco eslóganes');
+  await radios.nth(2).check();
+  ok('Tipografía y voz: elegir otro par, «Así sí / Así no» con tres ejemplos y cinco eslóganes');
+  await main.getByRole('button', { name: 'Editar «Bio de Instagram»' }).click();
+  await main.getByLabel('Texto de «Bio de Instagram»').fill('Café de finca, tostado cada semana.');
+  await main.getByRole('button', { name: 'Guardar' }).click();
+  await main.getByText('Café de finca, tostado cada semana.').waitFor();
+  await main.getByText('Editado por usted').first().waitFor();
+  ok('Voz: un texto editado queda guardado y marcado');
+  // Criterio 6: pasar el trato a «vos» desde la pantalla y ver los textos conjugados sin recargar.
+  if (!(await main.getByText(/Escríbanos/).count())) throw new Error('Con trato usted los textos deben decir «Escríbanos»');
+  await main.getByRole('link', { name: 'Ajustar G1 · Trato' }).click();
+  await radio(2);
+  await page.getByRole('button', { name: 'Volver a tipografía y voz' }).click();
+  await main.getByRole('heading', { level: 1, name: 'Tipografía y voz' }).waitFor();
+  await main.getByText(/Escribinos/).first().waitFor();
+  if (await main.getByText(/Escríbanos/).count()) throw new Error('Quedó un «Escríbanos» con trato vos');
+  ok('Voz: al pasar el trato a vos, los textos se conjugan al voseo sin recargar');
+  await foto('05c-tipografia');
+
   // 5. Exportar
   await page.getByRole('link', { name: /Exportar/ }).first().click();
   const [descarga] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar JSON' }).click()]);
@@ -215,6 +250,11 @@ async function principal() {
   await page.getByRole('link', { name: /Color/ }).first().click();
   await main.getByText('#7B2CBF').first().waitFor();
   ok('Sin conexión: el laboratorio de color abre con el color editado');
+  await page.getByRole('link', { name: /Tipografía y voz/ }).first().click();
+  await main.getByText('Café de finca, tostado cada semana.').waitFor();
+  await page.waitForFunction(() => ![...document.querySelectorAll('main [role="status"]')].some((n) => n.textContent.includes('Cargando la letra')), null, { timeout: 15000 });
+  if (await main.getByText('No se pudo cargar esta letra').count()) throw new Error('Sin conexión, una fuente ya vista no cargó');
+  ok('Sin conexión: tipografía y voz abre con las fuentes ya vistas y el texto editado');
   await page.goto(BASE);
   await page.getByRole('heading', { level: 1 }).waitFor();
   await page.getByRole('link', { name: 'Nueva marca' }).click();

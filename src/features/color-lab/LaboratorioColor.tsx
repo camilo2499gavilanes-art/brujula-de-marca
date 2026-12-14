@@ -8,6 +8,7 @@ import type { Estrategia, PropuestaApp } from '../../types';
 import { Aplicacion, Aplicaciones, type DatosPieza, type Pieza } from './Aplicaciones';
 import { Detalle, SelectorVision, verComo } from './Detalle';
 import { Mapa } from './Mapa';
+import { useFuentesPar } from '../typography/cargarFuentes';
 import { BarraProporcion, propuestaActiva, Propuestas } from './Propuestas';
 
 export function LaboratorioColor() {
@@ -20,6 +21,9 @@ export function LaboratorioColor() {
   const nicho = nichoPorId.get(proyecto.nicho);
   const trato = useTrato();
   const legal = trato === 'usted' ? nicho?.colombiaUsted ?? nicho?.colombia : nicho?.colombia;
+  // Los bocetos usan el par tipográfico activo; se descarga al abrir esta pantalla.
+  const fuentes = analisis.tipografia.activo;
+  useFuentesPar(fuentes);
 
   return (
     <div className="space-y-12">
@@ -66,7 +70,7 @@ export function LaboratorioColor() {
             </Aviso>
           </div>
         )}
-        <div className="mt-6"><Aplicaciones datos={datosPieza(activa, vision, proyecto.nombre, proyecto.nicho)} propuesta={nombreActiva} /></div>
+        <div className="mt-6"><Aplicaciones datos={datosPieza(activa, vision, proyecto.nombre, proyecto.nicho, fuentes)} propuesta={nombreActiva} /></div>
       </section>
 
       <section aria-labelledby="t-comparar">
@@ -83,14 +87,14 @@ export function LaboratorioColor() {
   );
 }
 
-export function datosPieza(p: PropuestaApp, vision: Vision, nombre: string, nicho: string): DatosPieza {
+export function datosPieza(p: PropuestaApp, vision: Vision, nombre: string, nicho: string, fuentes?: { titulos: string; texto: string }): DatosPieza {
   const tonos = Object.fromEntries(Object.entries(p.tonosTexto).map(([r, h]) => [r, simular(h!, vision)]));
-  return { colores: verComo(p.colores, vision), tonos, nombre, nicho };
+  return { colores: verComo(p.colores, vision), tonos, nombre, nicho, fuentes };
 }
 
 function Comparador({ propuestas, vision }: { propuestas: PropuestaApp[]; vision: Vision }) {
   const t = useT();
-  const { proyecto } = useProyecto();
+  const { proyecto, analisis } = useProyecto();
   const [a, setA] = useState<Estrategia>(propuestas[0].estrategia);
   const [b, setB] = useState<Estrategia>(propuestas[2].estrategia);
   const [pieza, setPieza] = useState<Pieza>('post');
@@ -122,7 +126,7 @@ function Comparador({ propuestas, vision }: { propuestas: PropuestaApp[]; vision
           return (
             <figure key={l.id} className="space-y-3">
               <figcaption className="font-semibold">{t('color.lab.comparadorLado', { lado: l.id })}: {nombre}</figcaption>
-              <Aplicacion pieza={pieza} datos={datosPieza(p, vision, proyecto.nombre, proyecto.nicho)} propuesta={nombre} />
+              <Aplicacion pieza={pieza} datos={datosPieza(p, vision, proyecto.nombre, proyecto.nicho, analisis.tipografia.activo)} propuesta={nombre} />
               <BarraProporcion p={p} />
             </figure>
           );
