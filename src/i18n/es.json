@@ -21,8 +21,7 @@
     "color": "Color",
     "tipografia": "Tipografía y voz",
     "kit": "Kit",
-    "exportar": "Exportar",
-    "fase2": "Fase 2"
+    "exportar": "Exportar"
   },
   "modo": {
     "guiado": "Guiado",
@@ -252,7 +251,7 @@
       "autoimagen": ["Autoimagen", "Cómo se siente quien la elige"]
     },
     "pendiente": { "tu": "Pendiente: responde {preguntas}.", "usted": "Pendiente: responda {preguntas}." },
-    "fisicoFase2": "El color y la tipografía se completan en la Fase 2.",
+    "fisicoKit": "Paleta {familia} y letras {titulos} con {texto}.",
     "tratoDe": "Trato de {trato}",
     "contradiccionesTitulo": "Tensiones por revisar",
     "sinContradicciones": { "tu": "No encontramos contradicciones entre tus respuestas.", "usted": "No encontramos contradicciones entre sus respuestas." },
@@ -323,15 +322,7 @@
     "titulo": "Exportar",
     "jsonTitulo": "Proyecto en JSON",
     "jsonDesc": "Respuestas, puntajes y versión del esquema. Es el respaldo real: se puede importar en otro navegador.",
-    "jsonBoton": "Descargar JSON",
-    "fase2Titulo": "Llega en la Fase 2",
-    "entregables": ["Brand board en PNG y PDF", "Manual básico en PDF", "Tokens de diseño (CSS, Tailwind, JSON, lista para Canva)", "Brief de logo", "Prompts para generadores de imágenes"]
-  },
-  "fase2": {
-    "color": "Laboratorio de color",
-    "tipografia": "Tipografía y voz",
-    "kit": "Kit de marca",
-    "texto": { "tu": "Esta pantalla llega en la Fase 2. Mientras tanto, revisa el diagnóstico.", "usted": "Esta pantalla llega en la Fase 2. Mientras tanto, revise el diagnóstico." }
+    "jsonBoton": "Descargar JSON"
   },
   "ajustes": {
     "titulo": "Ajustes",
@@ -691,7 +682,6 @@
       "titulo": "Índice de solidez",
       "intro": { "tu": "Los nueve ideales de identidad de Alina Wheeler, revisados con tus respuestas. Solo cuentan las respuestas reales, no los supuestos.", "usted": "Los nueve ideales de identidad de Alina Wheeler, revisados con sus respuestas. Solo cuentan las respuestas reales, no los supuestos." },
       "total": "{cumplidos} de {total}",
-      "totalLargo": "{cumplidos} de {total} ideales cumplidos",
       "enCamino": "{n} en camino",
       "estado": { "cumplido": "Cumplido", "en_camino": "En camino", "pendiente": "Pendiente" },
       "razonCumplido": "Ya está: {hechas}.",
@@ -722,7 +712,8 @@
         "beneficio": "lo que el cliente quiere lograr"
       },
       "ir": { "color": "Ir al laboratorio de color", "tipografia": "Ir a tipografía y voz", "diagnostico": "Ir al diagnóstico" },
-      "fuente": "Fuente: {fuente}"
+      "fuente": "Fuente:",
+      "idealesCumplidos": "ideales cumplidos"
     },
     "pasos": {
       "titulo": "Próximos pasos",
@@ -802,6 +793,37 @@
       "canvaTonos": "Tonos para letras (sobre el neutro claro)",
       "canvaLetras": "Letras: {titulos} (títulos) y {texto} (textos)",
       "canvaAviso": "Antes de diseñar: verificar que las dos letras estén en Canva o subirlas con Canva Pro."
+    },
+    "intro": { "tu": "Tu kit está listo. Muéstralo a dos o tres clientes reales: lo que ellos sientan es tu marca.", "usted": "Su kit está listo. Muéstrelo a dos o tres clientes reales: lo que ellos sientan es su marca." },
+    "pendientesAviso": { "tu": "Hay {n} supuestos o respuestas pendientes. En el manual aparecen marcados y puedes completarlos cuando quieras.", "usted": "Hay {n} supuestos o respuestas pendientes. En el manual aparecen marcados y puede completarlos cuando quiera." },
+    "irExportar": "Ir a exportar",
+    "anterior": "Volver a tipografía y voz",
+    "board": {
+      "titulo": "Brand board",
+      "desc": { "tu": "Tu marca en una sola lámina: nombre, paleta, letras, personalidad y una aplicación. Sale en PNG de 1920 × 1080 y en PDF de una página.", "usted": "Su marca en una sola lámina: nombre, paleta, letras, personalidad y una aplicación. Sale en PNG de 1920 × 1080 y en PDF de una página." },
+      "alt": "Brand board de {marca}: paleta {familia}, letras {titulos} y {texto}, personalidad, personaje de fondo y una tarjeta de presentación.",
+      "logotipo": "Logotipo provisional",
+      "paleta": "Paleta",
+      "letras": "Letras",
+      "titulos": "Títulos",
+      "texto": "Texto",
+      "personalidad": "Personalidad",
+      "personaje": "Personaje de fondo",
+      "aplicacion": "Aplicación",
+      "pie": "Brújula de Marca · {pie}",
+      "descargarPng": "Descargar PNG (1920 × 1080)",
+      "generando": "Generando la imagen…",
+      "listo": "Listo: la imagen se descargó.",
+      "error": { "tu": "No se pudo generar la imagen. Intenta de nuevo.", "usted": "No se pudo generar la imagen. Intente de nuevo." }
+    },
+    "plataforma": {
+      "titulo": "Plataforma de marca",
+      "desc": { "tu": "Lo que la marca es y promete, en un solo lugar. Para cambiar un texto, edítalo en tipografía y voz.", "usted": "Lo que la marca es y promete, en un solo lugar. Para cambiar un texto, edítelo en tipografía y voz." },
+      "vision": "Visión",
+      "valores": "Valores",
+      "eslogan": "Eslogan",
+      "falta": "Falta responder:",
+      "editar": "Editar en tipografía y voz"
     }
   }
 }

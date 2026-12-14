@@ -7,13 +7,13 @@ import { nichoPorId } from '../data';
 import { BotonLink, Titulo } from '../ui/componentes';
 import type { ProyectoGuardado } from '../types';
 
-const PASOS: { ruta: string; clave: string; fase2?: boolean }[] = [
+const PASOS: { ruta: string; clave: string }[] = [
   { ruta: 'configuracion', clave: 'pasos.configuracion' },
   { ruta: 'preguntas', clave: 'pasos.preguntas' },
   { ruta: 'diagnostico', clave: 'pasos.diagnostico' },
   { ruta: 'color', clave: 'pasos.color' },
   { ruta: 'tipografia', clave: 'pasos.tipografia' },
-  { ruta: 'kit', clave: 'pasos.kit', fase2: true },
+  { ruta: 'kit', clave: 'pasos.kit' },
   { ruta: 'exportar', clave: 'pasos.exportar' },
 ];
 
@@ -60,7 +60,6 @@ function ConProyecto({ proyecto }: { proyecto: ProyectoGuardado }) {
               <NavLink to={p.ruta} className={({ isActive }) =>
                 `inline-flex min-h-11 items-center gap-2 border-b-[3px] px-3 no-underline ${isActive ? 'border-acento font-semibold text-texto' : 'border-transparent text-texto-suave hover:text-texto'}`}>
                 <span aria-hidden="true" className="tabular-nums">{i + 1}.</span> {t(p.clave)}
-                {p.fase2 && <span className="rounded bg-superficie-2 px-1.5 text-texto-suave">{t('pasos.fase2')}</span>}
               </NavLink>
             </li>
           ))}

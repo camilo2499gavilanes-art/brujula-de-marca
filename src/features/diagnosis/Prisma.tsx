@@ -1,7 +1,7 @@
 // Prisma de identidad de Kapferer armado con las respuestas. Una cara vacía aparece como tarea pendiente.
 import { Link } from 'react-router';
 import { useProyecto, useT } from '../../app/contexto';
-import { emocionPorId, preguntaPorId } from '../../data';
+import { emocionPorId, paletaPorId, preguntaPorId } from '../../data';
 import { tieneValor } from '../../engine/recorrido';
 import { lista } from '../../i18n';
 import { Muestra } from '../../ui/componentes';
@@ -91,7 +91,11 @@ export function Prisma() {
                   {despues}
                 </p>
               )}
-              {f === 'fisico' && <p className="mt-2 text-texto-suave">{t('diagnostico.fisicoFase2')}</p>}
+              {f === 'fisico' && (
+                <p className="mt-2 text-texto-suave">
+                  {t('diagnostico.fisicoKit', { familia: paletaPorId.get(analisis.color.activa.familiaId)?.nombre ?? '', titulos: analisis.tipografia.activo.titulos, texto: analisis.tipografia.activo.texto })}
+                </p>
+              )}
             </li>
           );
         })}
