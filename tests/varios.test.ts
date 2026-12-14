@@ -87,6 +87,22 @@ describe('textos de la interfaz', () => {
     };
     revisar(es, 'es');
   });
+  it('ningún texto sin variante tú/usted le habla de tú a la persona', () => {
+    // Palabras que delatan el tuteo. Si un texto las necesita, debe tener variantes { tu, usted }.
+    const tuteo = /(^|[^\p{L}])(tú|tu|tus|te|ti|contigo|quieres|puedes|tienes|elige|decide|responde|revisa|haz|hazla|piensa|toca|sube|vuelve|ajusta|mira|usa|escribe|agrega|cambia|sigue|empieza|exporta|importa|eres|estás|vas|elegiste|marcaste|decidiste|respondiste)(?=[^\p{L}]|$)/iu;
+    // Falsos positivos revisados: hablan del cliente o son la etiqueta de la opción.
+    const permitidos = new Set(['es.configuracion.modoEstudioDesc', 'es.configuracion.tratoTu', 'es.diagnostico.faceta.autoimagen[1]', 'es.ajustes.tratoDesc']);
+    const encontrados: string[] = [];
+    const revisar = (nodo: unknown, ruta: string) => {
+      if (typeof nodo === 'string') { if (tuteo.test(nodo) && !permitidos.has(ruta)) encontrados.push(`${ruta}: ${nodo}`); return; }
+      if (Array.isArray(nodo)) { nodo.forEach((x, i) => revisar(x, `${ruta}[${i}]`)); return; }
+      if (!nodo || typeof nodo !== 'object') return;
+      if ('tu' in nodo && 'usted' in nodo) return;
+      for (const [k, v] of Object.entries(nodo)) revisar(v, `${ruta}.${k}`);
+    };
+    revisar(es, 'es');
+    expect(encontrados).toEqual([]);
+  });
   it('cada clave t("…") usada en el código existe en es.json', () => {
     const archivos: string[] = [];
     const recorrer = (dir: string) => { for (const f of readdirSync(dir)) { const p = join(dir, f); if (statSync(p).isDirectory()) recorrer(p); else if (/\.tsx?$/.test(f)) archivos.push(p); } };

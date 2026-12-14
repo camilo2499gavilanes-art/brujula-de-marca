@@ -148,12 +148,12 @@
     "sectorSubir": "Subir una captura del sector",
     "unicidadDe": "Somos la única marca de",
     "unicidadQue": "que",
-    "unicidadCategoria": "tu categoría, p. ej. «almuerzos caseros»",
-    "unicidadDiferencia": "lo que solo tú haces",
+    "unicidadCategoria": { "tu": "tu categoría, p. ej. «almuerzos caseros»", "usted": "su categoría, p. ej. «almuerzos caseros»" },
+    "unicidadDiferencia": { "tu": "lo que solo tú haces", "usted": "lo que solo usted hace" },
     "unicidadVista": "Así se lee",
     "unicidadPrueba": "Prueba del competidor: ¿{competidor} también podría decir esta frase?",
     "unicidadPruebaGeneral": { "tu": "Piensa en tu competidor más cercano: ¿también podría decir esta frase?", "usted": "Piense en su competidor más cercano: ¿también podría decir esta frase?" },
-    "competidorCercano": "tu competidor más cercano",
+    "competidorCercano": { "tu": "tu competidor más cercano", "usted": "su competidor más cercano" },
     "si": "Sí",
     "no": "No",
     "unicidadFalla": { "tu": "Si {competidores} también puede decirla, todavía no es una diferencia. Hazla más concreta.", "usted": "Si {competidores} también puede decirla, todavía no es una diferencia. Hágala más concreta." },
@@ -176,16 +176,16 @@
     "colorRueda": "Elegir en la rueda de color",
     "colorMuestras": "Muestras rápidas",
     "colorAgregar": "Agregar color",
-    "colorInvalido": "Ese código no es un color. Usa el formato #1F3A5F.",
+    "colorInvalido": { "tu": "Ese código no es un color. Usa el formato #1F3A5F.", "usted": "Ese código no es un color. Use el formato #1F3A5F." },
     "colorQuitar": "Quitar {nombre} {hex}",
-    "colorLleno": "Ya elegiste el máximo de colores aquí.",
+    "colorLleno": { "tu": "Ya elegiste el máximo de colores aquí.", "usted": "Ya eligió el máximo de colores aquí." },
     "raicesTexto": { "tu": "Cuéntalo con tus palabras", "usted": "Cuéntelo con sus palabras" },
     "raicesChips": "Referencias",
     "vocabularioSi": "Palabras o expresiones que nos identifican",
     "vocabularioNo": "Palabras prohibidas",
     "vocabularioPlaceholder": "Una palabra o expresión",
-    "rankingElegidos": "Tu orden de importancia",
-    "rankingDisponibles": "Lugares disponibles: toca para agregar",
+    "rankingElegidos": { "tu": "Tu orden de importancia", "usted": "Su orden de importancia" },
+    "rankingDisponibles": { "tu": "Lugares disponibles: toca para agregar", "usted": "Lugares disponibles: toque para agregar" },
     "rankingVacio": "Todavía no hay lugares en la lista.",
     "subir": "Subir {item}",
     "bajar": "Bajar {item}",
@@ -268,7 +268,7 @@
       "texto": { "tu": "Ojo: quieres verte exclusivo, pero tu precio es el más bajo del sector. Puede funcionar como lujo accesible; decide si es a propósito.", "usted": "Ojo: quiere verse exclusivo, pero su precio es el más bajo del sector. Puede funcionar como lujo accesible; decida si es a propósito." }
     },
     "calma_energia": {
-      "titulo": "¿Calma o energía? Elige cuál manda",
+      "titulo": { "tu": "¿Calma o energía? Elige cuál manda", "usted": "¿Calma o energía? Elija cuál manda" },
       "texto": { "tu": "Quieres transmitir calma, pero ubicaste la marca muy enérgica. Pueden convivir si una manda y la otra acompaña.", "usted": "Quiere transmitir calma, pero ubicó la marca muy enérgica. Pueden convivir si una manda y la otra acompaña." }
     },
     "diversion_seria": {
@@ -278,7 +278,7 @@
     "destacar_color_comun": {
       "titulo": "¿Destacar con el color de todos?",
       "texto": { "tu": "Quieres destacar, pero tu color obligatorio ({obligatorio}) es casi igual al más común del sector ({comun}, según {origen}). Piensa en un símbolo propio o en un acento distinto.", "usted": "Quiere destacar, pero su color obligatorio ({obligatorio}) es casi igual al más común del sector ({comun}, según {origen}). Piense en un símbolo propio o en un acento distinto." },
-      "origenD2": "los colores que marcaste en D2",
+      "origenD2": { "tu": "los colores que marcaste en D2", "usted": "los colores que marcó en D2" },
       "origenNicho": "la familia de color más típica del nicho"
     },
     "trato_formal": {
@@ -286,7 +286,7 @@
       "texto": { "tu": "Hablas de {trato}, pero con un tono muy formal. Puede sonar raro: ajusta uno de los dos o confirma la mezcla.", "usted": "Habla de {trato}, pero con un tono muy formal. Puede sonar raro: ajuste uno de los dos o confirme la mezcla." }
     },
     "tension_arquetipos": {
-      "titulo": "Tensión creativa: decide cuál lidera",
+      "titulo": { "tu": "Tensión creativa: decide cuál lidera", "usted": "Tensión creativa: decida cuál lidera" },
       "texto": { "tu": "Tu personaje principal ({principal}) y el secundario ({secundario}) buscan cosas opuestas. Puede ser una tensión creativa, pero uno debe liderar.", "usted": "Su personaje principal ({principal}) y el secundario ({secundario}) buscan cosas opuestas. Puede ser una tensión creativa, pero uno debe liderar." }
     }
   },
