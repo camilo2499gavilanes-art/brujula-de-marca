@@ -19,7 +19,7 @@ export interface DatosPieza {
 }
 
 type Legal = 'alimentos' | 'cosmeticos' | 'turismo' | 'social' | null;
-const legalDe = (nicho: string): Legal =>
+export const legalDe = (nicho: string): Legal =>
   nicho === 'alimentos_empacados' || nicho === 'agro_natural' ? 'alimentos' : nicho === 'belleza_estetica' ? 'cosmeticos' : nicho === 'turismo_eventos' ? 'turismo' : nicho === 'social_publico' ? 'social' : null;
 
 function usarPieza(d: DatosPieza) {

@@ -25,7 +25,7 @@ export const MARGEN = 54;
 export function Pie({ consultor, logo, marca, pagina, color, fuente }: { consultor: string; logo?: string; marca: string; pagina: string; color: string; fuente: string }) {
   return (
     <View fixed style={{ position: 'absolute', left: MARGEN, right: MARGEN, bottom: 24, height: 24, flexDirection: 'row', alignItems: 'center', fontFamily: fuente, fontSize: 8, color }}>
-      {logo && <Image src={logo} style={{ height: 20, maxWidth: 80, objectFit: 'contain', marginRight: 8 }} />}
+      {logo && <Image src={logo} style={{ height: 22, maxWidth: 84, objectFit: 'contain', marginRight: 8, backgroundColor: BLANCO, padding: 2, borderRadius: 3 }} />}
       <Text style={{ flexGrow: 1 }}>{[consultor || 'Brújula de Marca', marca].filter(Boolean).join(' · ')}</Text>
       <Text render={({ pageNumber, totalPages }) => pagina.replace('{n}', String(pageNumber)).replace('{total}', String(totalPages))} />
     </View>

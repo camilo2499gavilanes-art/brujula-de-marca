@@ -143,12 +143,17 @@ describe('tipografía y voz en el store', () => {
     const s = useApp.getState();
     s.elegirTipografia(id, { titulos: 'Lora', texto: 'Nunito Sans' });
     s.editarTexto(id, 'bio', 'Mi bio');
+    s.editarTexto(id, 'mision', 'Mi misión');
+    s.editarTexto(id, 'prompt_midjourney_en', 'A warm logo --ar 1:1');
     s.elegirEslogan(id, 3);
     const r = leerProyecto(serializarProyecto(proyecto(id)));
-    expect(r.ok && r.proyecto).toMatchObject({ tipografiaElegida: { titulos: 'Lora', texto: 'Nunito Sans' }, textosEditados: { bio: 'Mi bio' }, esloganElegido: 3 });
+    expect(r.ok && r.proyecto).toMatchObject({
+      tipografiaElegida: { titulos: 'Lora', texto: 'Nunito Sans' },
+      textosEditados: { bio: 'Mi bio', mision: 'Mi misión', prompt_midjourney_en: 'A warm logo --ar 1:1' }, esloganElegido: 3,
+    });
     const malo = leerProyecto(JSON.stringify({
       id: 'x', versionEsquema: 1, respuestas: {}, tipografiaElegida: { titulos: 'Comic Sans', texto: 'Lora' },
-      textosEditados: { bio: 3, inventada: 'x', pitch: 'Hola' }, esloganElegido: 'dos',
+      textosEditados: { bio: 3, inventada: 'x', pitch: 'Hola', prompt_dalle_en: 'x' }, esloganElegido: 'dos',
     }));
     expect(malo.ok).toBe(true);
     if (!malo.ok) return;

@@ -320,9 +320,56 @@
   },
   "exportar": {
     "titulo": "Exportar",
+    "intro": { "tu": "El kit sale en seis piezas: brand board, manual, brief de logo, prompts, tokens de diseño y el proyecto en JSON. Todo se genera en tu navegador: nada se sube a internet.", "usted": "El kit sale en seis piezas: brand board, manual, brief de logo, prompts, tokens de diseño y el proyecto en JSON. Todo se genera en su navegador: nada se sube a internet." },
+    "canva": { "tu": "Antes de exportar, verifica que {titulos} y {texto} estén en Canva. Si no están, puedes subirlas con Canva Pro.", "usted": "Antes de exportar, verifique que {titulos} y {texto} estén en Canva. Si no están, puede subirlas con Canva Pro." },
+    "pendientes": "El manual marca {n} supuestos o respuestas pendientes en cada página y los lista al final.",
+    "pieConLogo": "El pie del brand board y de los PDF lleva el nombre «{consultor}» y su logo.",
+    "pieSinLogo": "El pie del brand board y de los PDF lleva el nombre «{consultor}», sin logo.",
+    "pieVacio": { "tu": "Aún no pusiste tu nombre ni tu logo para el pie del brand board y de los PDF.", "usted": "Aún no puso su nombre ni su logo para el pie del brand board y de los PDF." },
+    "irAjustes": "Cambiar en Ajustes",
+    "generando": "Preparando el archivo… puede tardar unos segundos.",
+    "listo": "Listo: el archivo se descargó.",
+    "error": { "tu": "No se pudo generar el archivo. Intenta de nuevo.", "usted": "No se pudo generar el archivo. Intente de nuevo." },
+    "respaldo": { "tu": "Una de las letras de la marca no se pudo descargar, así que el PDF usa Helvetica. Con conexión, vuelve a exportarlo.", "usted": "Una de las letras de la marca no se pudo descargar, así que el PDF usa Helvetica. Con conexión, vuelva a exportarlo." },
+    "board": {
+      "desc": "PNG de 1920 × 1080 para presentaciones y redes, y PDF de una página para imprimir o enviar.",
+      "png": "Descargar PNG",
+      "pdf": "Descargar PDF",
+      "tituloPdf": "Brand board · {marca}"
+    },
+    "manual": {
+      "titulo": "Manual básico en PDF",
+      "desc": "De 13 a 14 páginas, tamaño carta: portada, plataforma, público, posicionamiento, personalidad y arquetipo, prisma, paleta con códigos y proporciones, contraste y usos, tipografía, voz, aplicaciones, índice de solidez y próximos pasos.",
+      "boton": "Descargar manual (PDF)"
+    },
+    "brief": {
+      "desc": "Para un diseñador o como base de un generador de imágenes: qué debe comunicar, tipo de marca, estilo, colores, letras, qué evitar y dónde se usará primero.",
+      "textoAria": "Texto del brief de logo",
+      "pdf": "Descargar PDF de una página"
+    },
+    "prompts": {
+      "desc": { "tu": "El brief convertido en prompts para Ideogram, Recraft y Midjourney, en español y en inglés. Puedes editarlos antes de copiarlos.", "usted": "El brief convertido en prompts para Ideogram, Recraft y Midjourney, en español y en inglés. Puede editarlos antes de copiarlos." },
+      "es": "En español",
+      "en": "En inglés"
+    },
+    "tokens": {
+      "titulo": "Tokens de diseño",
+      "desc": "Colores con escalas de 50 a 900 y tonos para letras, tipografías y tamaños, listos para la web, Tailwind y Canva.",
+      "descargar": "Descargar",
+      "ver": "Ver el contenido",
+      "css": { "nombre": "Variables CSS", "desc": "Para cualquier sitio web: colores, letras y tamaños como variables." },
+      "tailwind4": { "nombre": "Tailwind CSS v4", "desc": "Bloque @theme para pegar en el CSS principal." },
+      "tailwind3": { "nombre": "Tailwind CSS v3", "desc": "Archivo tailwind.config.js con los colores y las letras." },
+      "dtcg": {
+        "nombre": "Design Tokens (JSON)",
+        "desc": "Formato estable 2025.10 de la Design Tokens Community Group, para Figma y otras herramientas."
+      },
+      "canva": { "nombre": "Lista para Canva", "desc": "Los HEX de la paleta y las letras, para armar el kit de marca en Canva." }
+    },
     "jsonTitulo": "Proyecto en JSON",
     "jsonDesc": "Respuestas, puntajes y versión del esquema. Es el respaldo real: se puede importar en otro navegador.",
-    "jsonBoton": "Descargar JSON"
+    "jsonBoton": "Descargar JSON",
+    "volverKit": "Volver al kit"
   },
   "ajustes": {
     "titulo": "Ajustes",
@@ -335,8 +382,15 @@
     "pasion": "Mostrar la dimensión Pasión",
     "pasionDesc": "Adaptación cultural: apareció como dimensión propia en un estudio en España. No está validada en Colombia.",
     "consultor": "Nombre del consultor o estudio",
-    "consultorDesc": "Aparecerá en el pie del manual en PDF (Fase 2).",
-    "guardado": "Cambios guardados."
+    "consultorDesc": "Aparece en el pie del brand board y de los PDF.",
+    "guardado": "Cambios guardados.",
+    "logo": "Logo del consultor",
+    "logoDesc": "PNG, JPG, WebP o SVG. Se reduce a 480 × 160 px y aparece junto al nombre en el pie del brand board y de los PDF.",
+    "logoAlt": "Logo del consultor cargado",
+    "logoSubir": "Subir logo",
+    "logoCambiar": "Cambiar logo",
+    "logoQuitar": "Quitar logo",
+    "logoError": { "tu": "No pudimos leer esa imagen. Prueba con un PNG o un JPG.", "usted": "No pudimos leer esa imagen. Pruebe con un PNG o un JPG." }
   },
   "color": {
     "titulo": "Laboratorio de color",

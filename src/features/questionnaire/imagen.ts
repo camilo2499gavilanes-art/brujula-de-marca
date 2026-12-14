@@ -32,3 +32,18 @@ export async function leerImagen(archivo: File): Promise<{ miniatura: string; co
   fctx.fillStyle = '#FFFFFF'; fctx.fillRect(0, 0, fondo.width, fondo.height); fctx.drawImage(mini.c, 0, 0);
   return { miniatura: fondo.toDataURL('image/jpeg', 0.72), colores };
 }
+
+/** Logo del consultor: PNG con transparencia, de máximo 480 × 160 px, para el pie de los PDF y del board. */
+export async function leerLogo(archivo: File): Promise<string> {
+  if (!/^image\/(png|jpeg|webp|svg\+xml)$/.test(archivo.type)) throw new Error('tipo');
+  const img = await cargar(archivo);
+  const ancho = img.naturalWidth || 480, alto = img.naturalHeight || 160;
+  const escala = Math.min(1, 480 / ancho, 160 / alto);
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(ancho * escala));
+  c.height = Math.max(1, Math.round(alto * escala));
+  const ctx = c.getContext('2d');
+  if (!ctx) throw new Error('canvas');
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  return c.toDataURL('image/png');
+}

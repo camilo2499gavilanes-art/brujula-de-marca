@@ -11,6 +11,7 @@ import { nombreDeColor } from '../../engine/colorUtil';
 import { useApp } from '../../store/store';
 import { Aplicacion } from '../color-lab/Aplicaciones';
 import { datosPieza } from '../color-lab/LaboratorioColor';
+import { fechaLarga } from '../export/manual';
 import { pesoTitulo, pilaFuente } from '../typography/cargarFuentes';
 import type { Rol } from '../../types';
 
@@ -19,8 +20,6 @@ export const ALTO_BOARD = 1080;
 const ROLES: Rol[] = ['principal', 'secundario', 'acento', 'neutro_oscuro', 'neutro_claro'];
 const ORDEN_PROPORCION: Rol[] = ['neutro_claro', 'principal', 'acento', 'secundario', 'neutro_oscuro'];
 
-/** Fecha corta en español para pies de página: 14 de diciembre de 2026. */
-export const fechaLarga = (d = new Date()) => d.toLocaleDateString('es-CO', { day: 'numeric', month: 'long', year: 'numeric' });
 
 /** Tamaño de letra para que el nombre quepa en el ancho (hasta tres líneas). */
 function tamanoNombre(nombre: string, ancho: number): number {
@@ -35,6 +34,7 @@ export function useDatosBoard() {
   const t = useT();
   const { proyecto, analisis } = useProyecto();
   const consultor = useApp((s) => s.ajustes.consultor);
+  const logo = useApp((s) => s.ajustes.logoConsultor);
   const p = analisis.color.activa;
   const par = analisis.tipografia.activo;
   const voz = analisis.voz;
@@ -45,6 +45,7 @@ export function useDatosBoard() {
   return {
     nombre: proyecto.nombre || t('kit.sinNombre'), nicho: proyecto.nicho, propuesta: p, par, eslogan, palabras, personaje,
     pie: [consultor.trim(), fechaLarga()].filter(Boolean).join(' · '),
+    logo,
   };
 }
 export type DatosBoard = ReturnType<typeof useDatosBoard>;
@@ -140,7 +141,10 @@ export const BrandBoard = forwardRef<HTMLDivElement, { datos: DatosBoard }>(func
             </div>
           </div>
         </div>
-        <p style={{ margin: '24px 0 0', fontSize: 18, textAlign: 'right' }}>{t('kit.board.pie', { pie: datos.pie })}</p>
+        <div style={{ marginTop: 24, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: 16 }}>
+          {datos.logo && <img src={datos.logo} alt="" style={{ height: 40, maxWidth: 200, objectFit: 'contain' }} />}
+          <p style={{ margin: 0, fontSize: 18 }}>{t('kit.board.pie', { pie: datos.pie })}</p>
+        </div>
       </div>
     </div>
   );

@@ -10,6 +10,8 @@ export interface Ajustes {
   tema: Tema;
   mostrarPasion: boolean;
   consultor: string;
+  /** Logo del consultor para el pie de los PDF y del board: PNG en data URL, reducido al cargarlo. */
+  logoConsultor?: string;
 }
 
 export interface DatosNuevoProyecto {

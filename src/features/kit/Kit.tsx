@@ -1,5 +1,5 @@
 // Pantalla 7 del brief: brand board, plataforma completa, índice de solidez y próximos pasos según el nicho.
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useProyecto, useT } from '../../app/contexto';
 import { paletaPorId, preguntaPorId } from '../../data';
@@ -11,6 +11,7 @@ import { IconoDescargar } from '../../ui/Iconos';
 import type { ValorValores } from '../../types';
 import { rutaAjuste } from '../diagnosis/Origen';
 import { archivoDe } from '../export/descargar';
+import { precargarWoff } from '../export/pdf/fuentesNavegador';
 import { useFuentesPar } from '../typography/cargarFuentes';
 import { useDatosBoard, VistaBoard } from './BrandBoard';
 import { Indicadores, Pasos } from './Pasos';
@@ -23,6 +24,8 @@ export function Kit() {
   const { proyecto, analisis } = useProyecto();
   const datos = useDatosBoard();
   const estadoFuentes = useFuentesPar(analisis.tipografia.activo);
+  // Las letras en WOFF del PDF quedan en caché desde aquí, para exportar después aunque no haya conexión.
+  useEffect(() => { precargarWoff(analisis.tipografia.activo); }, [analisis.tipografia.activo]);
   const board = useRef<HTMLDivElement>(null);
   const [png, setPng] = useState<EstadoPng>('quieto');
   const pendientes = Object.values(analisis.efectivas).filter((r) => r.noSeAun).length + idsSupuestos(analisis.efectivas).length;
