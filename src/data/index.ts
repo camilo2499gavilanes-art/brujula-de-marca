@@ -1,6 +1,6 @@
 // Acceso tipado a los JSON de src/data. Las pruebas de tests/datos.test.ts verifican que cumplen los tipos.
 import type {
-  ArquetipoDef, ColorConNombre, DimensionDef, EmocionDef, FamiliaPaleta, FuenteDef, MarcoConocimiento, NichoDef, PreguntaApp,
+  ArquetipoDef, ColorConNombre, DimensionDef, EmocionDef, FamiliaPaleta, FuenteDef, IdIdeal, MarcoConocimiento, NichoDef, PreguntaApp,
 } from '../types';
 import preguntas from './questions.json';
 import nichos from './niches.json';
@@ -11,6 +11,7 @@ import dimensiones from './dimensions.json';
 import nombresColor from './colorNames.json';
 import conocimiento from './knowledge/marcos.json';
 import fuentes from './fonts.json';
+import kit from './kit.json';
 
 export const PREGUNTAS = preguntas as unknown as PreguntaApp[];
 export const NICHOS = nichos as unknown as NichoDef[];
@@ -27,6 +28,9 @@ export const MARCOS = conocimiento as unknown as {
 export const FUENTES = fuentes.fuentes as FuenteDef[];
 export const CARACTER_FAMILIA = fuentes.caracterPorFamilia as Record<string, string>;
 export const PAR_LEGIBILIDAD = fuentes.legibilidad;
+
+export const KIT = kit;
+export const IDEALES = kit.ideales as { id: IdIdeal; nombre: string; idea: string }[];
 
 export const preguntaPorId = new Map(PREGUNTAS.map((p) => [p.id, p]));
 export const nichoPorId = new Map(NICHOS.map((n) => [n.id, n]));

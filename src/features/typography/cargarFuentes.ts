@@ -4,6 +4,8 @@ import { useEffect, useState } from 'react';
 import { fuentePorNombre } from '../../data';
 import { CARGADORES } from './cargadores';
 
+export { pesoTitulo, pilaFuente } from '../../engine/typography';
+
 export type EstadoFuente = 'cargando' | 'lista' | 'error';
 
 const promesas = new Map<string, Promise<void>>();
@@ -30,13 +32,6 @@ const pesos = (nombre: string, rol: 'titulos' | 'texto') => {
   return rol === 'titulos' ? [f.pesoTitulo] : f.pesosTexto;
 };
 
-/** Familia CSS con un respaldo del mismo tipo, para que nada se vea roto mientras carga o si falla. */
-export function pilaFuente(nombre: string): string {
-  const categoria = fuentePorNombre.get(nombre)?.categoria;
-  return `"${nombre}", ${categoria === 'serif' ? 'Georgia, "Times New Roman", serif' : 'system-ui, "Segoe UI", Roboto, sans-serif'}`;
-}
-
-export const pesoTitulo = (nombre: string) => fuentePorNombre.get(nombre)?.pesoTitulo ?? 700;
 
 /** Carga el par (títulos y texto con sus pesos) al mostrarlo y devuelve en qué va. */
 export function useFuentesPar(par: { titulos: string; texto: string } | undefined): EstadoFuente {

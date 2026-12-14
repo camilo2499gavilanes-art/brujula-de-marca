@@ -1,0 +1,219 @@
+{
+  "_nota": "Datos del kit de marca (Fase 2). Los ideales son los nueve de Alina Wheeler; las condiciones que revisa cada uno están en src/engine/kit.ts y son valores iniciales calibrables. Los indicadores por señal de éxito (I1) son sugerencias de qué medir, no cifras. Las traducciones al inglés solo se usan en los prompts para generadores de imágenes.",
+  "fuenteIdeales": { "texto": "Alina Wheeler, Designing Brand Identity", "url": "https://toc.uni.li/FLMF039378.pdf" },
+  "ideales": [
+    { "id": "vision", "nombre": "Visión", "idea": "Saber para qué existe la marca y a dónde quiere llegar." },
+    {
+      "id": "significado",
+      "nombre": "Significado",
+      "idea": "Representar algo claro: unos valores que se notan y un personaje de fondo."
+    },
+    { "id": "autenticidad", "nombre": "Autenticidad", "idea": "Saber quién es la marca y poder demostrarlo con hechos." },
+    {
+      "id": "diferenciacion",
+      "nombre": "Diferenciación",
+      "idea": "Destacar frente a la competencia con algo que solo ella puede decir."
+    },
+    { "id": "durabilidad", "nombre": "Durabilidad", "idea": "Tomar decisiones que se puedan sostener igual durante años." },
+    { "id": "coherencia", "nombre": "Coherencia", "idea": "Que todo diga lo mismo, sin mensajes que choquen entre sí." },
+    {
+      "id": "flexibilidad",
+      "nombre": "Flexibilidad",
+      "idea": "Que la identidad funcione en todos los soportes y para todas las personas."
+    },
+    { "id": "compromiso", "nombre": "Compromiso", "idea": "Cuidar y proteger los activos de la marca: nombre, dominio y redes." },
+    { "id": "valor", "nombre": "Valor", "idea": "Generar resultados que se puedan medir." }
+  ],
+  "registroMarca": {
+    "texto": "SIC: ruta para el registro de marcas",
+    "url": "https://sedeelectronica.sic.gov.co/sites/default/files/preguntas-frecuentes/rutas%20metodologicas_marcas.pdf"
+  },
+  "activoPropio": {
+    "texto": "Estudio de unicidad en el sector automotor británico",
+    "url": "https://eprints.bournemouth.ac.uk/38862/1/Revised%20Manuscript%20-%20Clean%20Copy.pdf"
+  },
+  "indicadoresI1": {
+    "reconocen": "Personas nuevas que llegan diciendo el nombre de la marca.",
+    "clientes_nuevos": "Clientes nuevos por mes y el canal por el que llegaron.",
+    "cobrar_mejor": "Precio promedio frente al de hace seis meses y cuántos clientes lo aceptan sin pedir descuento.",
+    "recomendaciones": "Clientes que llegan porque otro cliente los recomendó.",
+    "comunidad": "Comentarios, mensajes y publicaciones de los seguidores que mencionan la marca.",
+    "alianzas": "Propuestas de alianza recibidas y cerradas."
+  },
+  "logo": {
+    "_nota": "Tipo de marca sugerido. Sin nombre: símbolo. Nombre corto (hasta 10 letras y 2 palabras, sin contar «de», «la», «y»…): logotipo. Nombre largo (3 palabras o más, o 15 letras o más): monograma. En los demás casos: símbolo con el nombre.",
+    "maxLetrasLogotipo": 10,
+    "maxPalabrasLogotipo": 2,
+    "minPalabrasMonograma": 3,
+    "minLetrasMonograma": 15,
+    "produccionSinDegradados": ["bordado", "serigrafia"]
+  },
+  "prompts": {
+    "herramientas": [
+      { "id": "ideogram", "nombre": "Ideogram" },
+      { "id": "recraft", "nombre": "Recraft" },
+      { "id": "midjourney", "nombre": "Midjourney" }
+    ],
+    "es": {
+      "tipos": {
+        "simbolo": "con un símbolo simple junto al nombre",
+        "monograma": "tipo monograma con las iniciales",
+        "logotipo": "tipo logotipo, solo el nombre con letras de carácter propio",
+        "sinNombre": "con un símbolo simple, sin texto"
+      },
+      "para": {
+        "conNombre": "para «{marca}», una marca de {categoria}",
+        "sinNombre": "para una marca de {categoria} que aún no tiene nombre"
+      },
+      "rolColor": { "principal": "principal", "secundario": "secundario", "acento": "acento" },
+      "sinDegradados": "degradados y detalles muy finos",
+      "parecido": "parecido con logos existentes",
+      "ideogram": ["Logo {tipo} {para}.", "Personalidad: {rasgos}.", "Primera impresión: {emociones}.", "Estilo: {estilo}; formas simples y planas, fondo blanco liso.", "Colores: {colores}.", "Texto exacto del logo: «{marca}».", "Evitar: {evitar}."],
+      "recraft": ["Logo vectorial {tipo} {para}.", "Debe sentirse {rasgos} y transmitir {emociones}.", "Estilo: {estilo}; líneas limpias, pocos elementos, fondo blanco.", "Paleta: {colores}.", "Evitar: {evitar}."],
+      "midjourney": ["logo {tipo} {para}", "{rasgos}", "transmite {emociones}", "estilo {estilo}", "diseño plano vectorial, fondo blanco", "colores {colores}"],
+      "midjourneyParametros": "--no {evitar} --ar 1:1"
+    },
+    "en": {
+      "tipos": {
+        "simbolo": "combination mark: a simple symbol next to the name",
+        "monograma": "monogram with the initials",
+        "logotipo": "wordmark: just the name in distinctive lettering",
+        "sinNombre": "a simple symbol, no text"
+      },
+      "para": { "conNombre": "for \"{marca}\", a {categoria} brand", "sinNombre": "for a {categoria} brand that has no name yet" },
+      "rolColor": { "principal": "primary", "secundario": "secondary", "acento": "accent" },
+      "sinDegradados": "gradients and very fine details",
+      "parecido": "resemblance to existing logos",
+      "ideogram": ["Logo, {tipo}, {para}.", "Personality: {rasgos}.", "First impression: {emociones}.", "Style: {estilo}; simple flat shapes, plain white background.", "Colors: {colores}.", "Exact logo text: \"{marca}\".", "Avoid: {evitar}."],
+      "recraft": ["Vector logo, {tipo}, {para}.", "It should feel {rasgos} and convey {emociones}.", "Style: {estilo}; clean lines, few elements, white background.", "Palette: {colores}.", "Avoid: {evitar}."],
+      "midjourney": ["logo, {tipo}, {para}", "{rasgos}", "conveys {emociones}", "{estilo} style", "flat vector design, white background", "colors {colores}"],
+      "midjourneyParametros": "--no {evitar} --ar 1:1"
+    }
+  },
+  "ingles": {
+    "palabras": {
+      "cercana": "approachable",
+      "confiable": "trustworthy",
+      "divertida": "fun",
+      "elegante": "elegant",
+      "atrevida": "bold",
+      "tranquila": "calm",
+      "experta": "expert",
+      "calida": "warm",
+      "moderna": "modern",
+      "clasica": "classic",
+      "autentica": "authentic",
+      "sencilla": "simple",
+      "lujosa": "luxurious",
+      "juvenil": "youthful",
+      "madura": "mature",
+      "natural": "natural",
+      "tecnologica": "tech-savvy",
+      "artesanal": "handcrafted",
+      "rebelde": "rebellious",
+      "protectora": "protective",
+      "optimista": "optimistic",
+      "sofisticada": "sophisticated",
+      "practica": "practical",
+      "apasionada": "passionate",
+      "curiosa": "curious",
+      "serena": "serene",
+      "energica": "energetic",
+      "honesta": "honest",
+      "creativa": "creative",
+      "local": "local",
+      "global": "global",
+      "segura": "confident",
+      "inclusiva": "inclusive",
+      "sobria": "understated",
+      "alegre": "cheerful",
+      "valiente": "brave",
+      "minimalista": "minimalist",
+      "colorida": "colorful",
+      "seria": "serious",
+      "irreverente": "irreverent"
+    },
+    "emociones": {
+      "confianza": "trust",
+      "calma": "calm",
+      "energia": "energy",
+      "alegria": "joy",
+      "calidez": "warmth",
+      "exclusividad": "exclusivity",
+      "frescura": "freshness",
+      "elegancia": "elegance",
+      "orgullo_raices": "pride in its roots",
+      "innovacion": "innovation",
+      "inspiracion": "inspiration",
+      "ternura": "tenderness",
+      "fuerza": "strength",
+      "naturalidad": "naturalness",
+      "diversion": "fun",
+      "profesionalismo": "professionalism"
+    },
+    "evitar": {
+      "barato": "cheap",
+      "frio": "cold",
+      "infantil": "childish",
+      "aburrido": "boring",
+      "agresivo": "aggressive",
+      "anticuado": "outdated",
+      "caotico": "chaotic",
+      "pretencioso": "pretentious",
+      "generico": "generic"
+    },
+    "nichos": {
+      "_general": "small business",
+      "restaurantes": "restaurant and prepared food",
+      "alimentos_empacados": "packaged food and beverage",
+      "salud_bienestar": "health and wellness",
+      "deporte_fitness": "sports and fitness",
+      "belleza_estetica": "beauty and aesthetics",
+      "moda": "fashion",
+      "tecnologia": "technology",
+      "servicios_profesionales": "professional services",
+      "educacion_infancia": "education and childhood",
+      "arte_cultura": "arts and culture",
+      "turismo_eventos": "tourism and events",
+      "agro_natural": "farm and natural products",
+      "hogar_oficios": "home services and trades",
+      "mascotas": "pet products",
+      "social_publico": "social impact"
+    },
+    "caracter": {
+      "confianza_solida": "solid, editorial",
+      "energia_movimiento": "dynamic, sporty",
+      "calma_bienestar": "soft, human",
+      "naturaleza_origen": "handcrafted, organic",
+      "lujo_exclusividad": "refined, airy",
+      "cercania_calida": "warm, appetizing",
+      "juego_alegria": "rounded, friendly",
+      "innovacion_digital": "technical, precise",
+      "creatividad_expresiva": "bold, experimental",
+      "raiz_tropical": "festive, characterful",
+      "frescura_limpia": "clean, light",
+      "fuerza_robusta": "heavy, sturdy",
+      "romantico_delicado": "romantic, elegant",
+      "elegancia_serena": "serene, classic",
+      "legibilidad": "highly legible"
+    },
+    "polos": {
+      "seria": "serious",
+      "divertida": "playful",
+      "clasica": "classic",
+      "moderna": "modern",
+      "tranquila": "calm",
+      "energica": "energetic",
+      "cercana": "approachable",
+      "exclusiva": "exclusive",
+      "minimalista": "minimalist",
+      "expresiva": "expressive",
+      "racional": "rational",
+      "emocional": "emotional",
+      "delicada": "delicate",
+      "robusta": "robust",
+      "local": "rooted in local culture",
+      "global": "global"
+    }
+  }
+}

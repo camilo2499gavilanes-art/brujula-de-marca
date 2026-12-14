@@ -122,7 +122,7 @@ export interface Proyecto {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// AGREGADO en la Fase 1. No cambia los tipos del brief: solo suma campos opcionales
+// AGREGADO en las Fases 1 y 2. No cambia los tipos del brief: solo suma campos opcionales
 // y tipos para los archivos de datos. Si cambia la forma de un proyecto guardado,
 // sube VERSION_ESQUEMA y agrega una migración en src/store/importar.ts.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -233,6 +233,63 @@ export interface VozApp {
   saludoPropio?: string;
   razonesPerfil: Razon[];
 }
+
+// ───────── Fase 2: kit ─────────
+
+/** Estado de cada ideal de Wheeler en el índice de solidez. */
+export type EstadoIdeal = 'cumplido' | 'en_camino' | 'pendiente';
+export type IdIdeal =
+  | 'vision' | 'significado' | 'autenticidad' | 'diferenciacion' | 'durabilidad'
+  | 'coherencia' | 'flexibilidad' | 'compromiso' | 'valor';
+
+/** Una condición de un ideal. `ruta` lleva a la pantalla donde se resuelve si no sale de una pregunta (p. ej. "color"). */
+export interface ParteIdeal { id: string; etiqueta: string; hecha: boolean; preguntas: string[]; ruta?: string }
+
+export interface IdealSolidez {
+  id: IdIdeal;
+  nombre: string;
+  idea: string;
+  estado: EstadoIdeal;
+  partes: ParteIdeal[];
+  razon: Razon;
+}
+
+export interface IndiceSolidez { ideales: IdealSolidez[]; cumplidos: number; enCamino: number; total: number }
+
+/** Un próximo paso del kit. `ruta` lleva a una pantalla de la app (p. ej. "diagnostico"). */
+export interface PasoKit {
+  id: string;
+  texto: string;
+  hecho: boolean;
+  preguntas: string[];
+  enlace?: { texto: string; url: string };
+  ruta?: string;
+}
+
+export interface IndicadorKit { id: string; senal: string; indicador: string }
+
+export type TipoLogo = 'simbolo' | 'monograma' | 'logotipo';
+
+export interface BriefLogo {
+  marca: string;
+  comunicar: string[];
+  tipo: TipoLogo;
+  razonesTipo: Razon[];
+  estilo: string[];
+  colores: { rol: Rol; nombre: string; hex: string }[];
+  tipografia: { titulos: string; texto: string };
+  evitar: string[];
+  aplicaciones: string[];
+  aviso: string;
+  /** Todo el brief en texto plano, para copiar. */
+  texto: string;
+}
+
+export type IdiomaPrompt = 'es' | 'en';
+export interface PromptLogo { herramienta: string; nombre: string; idioma: IdiomaPrompt; texto: string }
+
+/** Archivos de tokens de diseño: nombre de archivo y contenido. */
+export interface ArchivoTokens { id: 'css' | 'tailwind4' | 'tailwind3' | 'dtcg' | 'canva'; archivo: string; tipo: string; contenido: string }
 
 export interface ObjetivoColor {
   punto: PuntoMapa;

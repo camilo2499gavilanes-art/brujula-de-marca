@@ -9,6 +9,7 @@ import { calcularObjetivo } from '../engine/colorTarget';
 import { generarPropuestas, propuestaActiva } from '../engine/palette';
 import { escalaTipografica, parActivo, proponerPares, publicoMayor } from '../engine/typography';
 import { generarVoz } from '../engine/voice';
+import { generarKit, type ContextoKit } from '../engine/kit';
 import type { ProyectoGuardado } from '../types';
 
 export function analizar(p: ProyectoGuardado) {
@@ -25,11 +26,19 @@ export function analizar(p: ProyectoGuardado) {
     respuestas: efectivas, nombre: p.nombre, nicho: p.nicho, personalidad, tratoUI: trato,
     editados: p.textosEditados, esloganElegido: p.esloganElegido,
   });
+  const tipografia = { pares, activo: parActivo(pares, p.tipografiaElegida, trato), escala: escalaTipografica(mayor), mayor };
+  // El kit reúne todo lo anterior; tokens y prompts se arman con este mismo contexto al exportar.
+  const contextoKit: ContextoKit = {
+    nombre: p.nombre, nicho: p.nicho, efectivas, personalidad, contradicciones, mantenidas: p.contradiccionesMantenidas,
+    propuestaElegida: p.propuestaElegidaId, tipografiaElegida: p.tipografiaElegida, activa, par: tipografia.activo,
+    escala: tipografia.escala, voz, trato,
+  };
   return {
     efectivas, personalidad, contradicciones, avance: calcularAvance(p, PREGUNTAS), recorrido: preguntasDelRecorrido(p, PREGUNTAS),
     color: { objetivo, propuestas, activa },
-    tipografia: { pares, activo: parActivo(pares, p.tipografiaElegida, trato), escala: escalaTipografica(mayor), mayor },
+    tipografia,
     voz,
+    kit: { ...generarKit(contextoKit), contexto: contextoKit },
   };
 }
 

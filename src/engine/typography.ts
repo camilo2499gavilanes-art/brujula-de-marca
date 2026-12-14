@@ -6,7 +6,7 @@
 // - Par 3: el de máxima legibilidad (Inter + Source Serif 4) si el público tiene 55 años o más (C1) o si la marca
 //   vive sobre todo en señalética (H1 en primer lugar); si no, el de la siguiente familia más cercana.
 // - Escala modular 1.25 desde 16 px (pantalla) y 10 pt (impreso). Con público de 55+ la base sube un paso (× 1.25).
-import { CARACTER_FAMILIA, PAR_LEGIBILIDAD, PALETAS, paletaPorId } from '../data';
+import { CARACTER_FAMILIA, PAR_LEGIBILIDAD, PALETAS, fuentePorNombre, paletaPorId } from '../data';
 import { traducir, type TratoUI } from '../i18n';
 import type { IdPasoEscala, ParTipografico, PasoTipografico, PropuestaApp, PuntoMapa, Razon, Respuesta, ValorCliente } from '../types';
 import { distanciaMapa } from './palette';
@@ -29,6 +29,20 @@ export function viveEnSenaletica(respuestas: Record<string, Respuesta>): boolean
   const h1 = valorDe(respuestas, 'H1');
   return Array.isArray(h1) && h1[0] === 'senaletica';
 }
+
+/** Letras de respaldo del mismo tipo, para que nada se vea roto mientras carga o si falla. */
+export function respaldosFuente(nombre: string): string[] {
+  return fuentePorNombre.get(nombre)?.categoria === 'serif' ? ['Georgia', 'Times New Roman', 'serif'] : ['system-ui', 'Segoe UI', 'Roboto', 'sans-serif'];
+}
+
+const GENERICAS = new Set(['serif', 'sans-serif', 'system-ui']);
+
+/** Familia CSS con sus respaldos: "Lora", "Georgia", "Times New Roman", serif. */
+export function pilaFuente(nombre: string): string {
+  return [nombre, ...respaldosFuente(nombre)].map((f) => (GENERICAS.has(f) ? f : `"${f}"`)).join(', ');
+}
+
+export const pesoTitulo = (nombre: string) => fuentePorNombre.get(nombre)?.pesoTitulo ?? 700;
 
 const redondear = (n: number, decimales: number) => Math.round(n * 10 ** decimales) / 10 ** decimales;
 

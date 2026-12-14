@@ -683,5 +683,125 @@
     "anterior": "Volver al color",
     "siguiente": "Ir al kit de marca",
     "duracionLarga": { "tu": "Pasa de 30 segundos: recórtalo para que quepa en una conversación corta.", "usted": "Pasa de 30 segundos: recórtelo para que quepa en una conversación corta." }
+  },
+  "kit": {
+    "titulo": "Kit de marca",
+    "sinNombre": "Marca sin nombre",
+    "solidez": {
+      "titulo": "Índice de solidez",
+      "intro": { "tu": "Los nueve ideales de identidad de Alina Wheeler, revisados con tus respuestas. Solo cuentan las respuestas reales, no los supuestos.", "usted": "Los nueve ideales de identidad de Alina Wheeler, revisados con sus respuestas. Solo cuentan las respuestas reales, no los supuestos." },
+      "total": "{cumplidos} de {total}",
+      "totalLargo": "{cumplidos} de {total} ideales cumplidos",
+      "enCamino": "{n} en camino",
+      "estado": { "cumplido": "Cumplido", "en_camino": "En camino", "pendiente": "Pendiente" },
+      "razonCumplido": "Ya está: {hechas}.",
+      "razonEnCamino": "Ya está: {hechas}. Falta: {faltan}.",
+      "razonPendiente": "Falta: {faltan}.",
+      "parte": {
+        "proposito": "el propósito",
+        "vision": "la visión a futuro",
+        "valores": "tres valores o más",
+        "comoSeNota": "cómo se nota cada valor",
+        "personaje": "el personaje de fondo",
+        "historia": "la historia de la marca",
+        "pruebas": "razones para creer",
+        "unicidad": "la frase de unicidad",
+        "unicidadPropia": "una frase que ningún competidor podría decir",
+        "colorPropio": "un color principal distinto al de la competencia",
+        "paletaElegida": "una paleta elegida",
+        "letrasElegidas": "un par de letras elegido",
+        "sinTensiones": "respuestas sin tensiones entre sí",
+        "tension": "decidir la tensión «{tension}»",
+        "dondeSeVe": "dónde se verá la marca",
+        "produccion": "cómo se van a producir las piezas",
+        "legible": "una paleta con buen contraste que también se distingue con daltonismo",
+        "registro": "la marca registrada ante la SIC",
+        "dominio": "el dominio web",
+        "redes": "las redes con el mismo nombre",
+        "senales": "las señales de éxito",
+        "beneficio": "lo que el cliente quiere lograr"
+      },
+      "ir": { "color": "Ir al laboratorio de color", "tipografia": "Ir a tipografía y voz", "diagnostico": "Ir al diagnóstico" },
+      "fuente": "Fuente: {fuente}"
+    },
+    "pasos": {
+      "titulo": "Próximos pasos",
+      "hecho": "Hecho",
+      "porHacer": "Por hacer",
+      "registro": { "tu": "Consulta antecedentes y registra tu marca ante la SIC: el registro la protege durante 10 años renovables.", "usted": "Consulte antecedentes y registre su marca ante la SIC: el registro la protege durante 10 años renovables." },
+      "dominio": { "tu": "Compra el dominio web con el nombre de la marca.", "usted": "Compre el dominio web con el nombre de la marca." },
+      "redes": { "tu": "Abre usuarios con el mismo nombre en todas tus redes.", "usted": "Abra usuarios con el mismo nombre en todas sus redes." },
+      "pendientes": { "tu": "Resuelve lo pendiente del diagnóstico ({n}): respuestas que faltan y supuestos del modo Exprés.", "usted": "Resuelva lo pendiente del diagnóstico ({n}): respuestas que faltan y supuestos del modo Exprés." },
+      "canva": { "tu": "Antes de diseñar en Canva, verifica que {titulos} y {texto} estén disponibles o súbelas con Canva Pro.", "usted": "Antes de diseñar en Canva, verifique que {titulos} y {texto} estén disponibles o súbalas con Canva Pro." },
+      "unaTinta": { "tu": "Pregunta a tu proveedor de {tecnicas} cuántos colores admite y prepara una versión del logo a una tinta.", "usted": "Pregunte a su proveedor de {tecnicas} cuántos colores admite y prepare una versión del logo a una tinta." },
+      "puntosContacto": { "tu": "Aplica la identidad primero en lo que más ve tu cliente: {puntos}.", "usted": "Aplique la identidad primero en lo que más ve su cliente: {puntos}." },
+      "errores": { "tu": "Evita los errores más comunes del sector: {errores}.", "usted": "Evite los errores más comunes del sector: {errores}." },
+      "probar": { "tu": "Muestra el kit a dos o tres clientes reales: lo que ellos sientan es tu marca.", "usted": "Muestre el kit a dos o tres clientes reales: lo que ellos sientan es su marca." }
+    },
+    "indicadores": {
+      "titulo": "Cómo saber si funciona",
+      "intro": { "tu": "Mide esto durante los próximos seis meses, según las señales de éxito que elegiste.", "usted": "Mida esto durante los próximos seis meses, según las señales de éxito que eligió." },
+      "delNicho": "Lo que suele medir el sector: {indicadores}.",
+      "supuesto": "Señales tomadas del supuesto del sector (I1).",
+      "sinSenales": { "tu": "Aún no elegiste señales de éxito (I1).", "usted": "Aún no eligió señales de éxito (I1)." }
+    },
+    "logo": {
+      "titulo": "Brief de logo",
+      "tituloDoc": "Brief de logo · {marca}",
+      "secciones": {
+        "comunicar": "Qué debe comunicar",
+        "tipo": "Tipo de marca sugerido",
+        "estilo": "Estilo",
+        "colores": "Colores",
+        "tipografia": "Tipografía de referencia",
+        "evitar": "Qué evitar",
+        "aplicaciones": "Aplicaciones prioritarias",
+        "aviso": "Antes de usarlo:"
+      },
+      "comunicar": {
+        "rasgos": "Personalidad: {rasgos}.",
+        "personaje": "Personaje de fondo: {personaje}, {descripcion}.",
+        "emociones": "Primera impresión: {emociones}."
+      },
+      "tipo": { "simbolo": "Símbolo con el nombre", "monograma": "Monograma", "logotipo": "Logotipo" },
+      "razonTipo": {
+        "logotipo": "El nombre es corto ({letras} letras): puede ser el logo por sí solo, con letras de carácter propio.",
+        "monograma": "El nombre es largo ({palabras} palabras, {letras} letras): las iniciales funcionan en espacios pequeños y el nombre completo en piezas grandes.",
+        "simbolo": "Un símbolo junto al nombre ayuda a reconocer la marca cuando el nombre no se alcanza a leer.",
+        "sinNombre": { "tu": "Tu marca aún no tiene nombre: un símbolo deja el espacio listo para sumarlo después.", "usted": "Su marca aún no tiene nombre: un símbolo deja el espacio listo para sumarlo después." }
+      },
+      "razonCompacta": { "tu": "Prepara también una versión compacta que se lea pequeña en {donde}.", "usted": "Prepare también una versión compacta que se lea pequeña en {donde}." },
+      "estilo": {
+        "caracter": "Carácter de las letras: {caracter}.",
+        "polos": "Escalas de personalidad más marcadas: {polos}.",
+        "unaTinta": "Debe funcionar a una tinta, en negro o en blanco.",
+        "activoPropio": { "tu": "Además del logo, busca un activo propio (forma, patrón o personaje): el color solo rara vez basta para que te reconozcan.", "usted": "Además del logo, busque un activo propio (forma, patrón o personaje): el color solo rara vez basta para que lo reconozcan." }
+      },
+      "tipografia": "{titulos} para títulos y {texto} para textos.",
+      "evitar": {
+        "impresiones": "Verse {lista}.",
+        "nunca": "Palabras que nunca serían la marca: {lista}.",
+        "vetados": "Colores vetados: {lista}.",
+        "codigos": "Copiar los códigos del sector: {codigos}.",
+        "errores": "Errores comunes del sector: {errores}.",
+        "degradados": "Degradados y detalles muy finos, difíciles de bordar o estampar.",
+        "parecido": "Parecerse a logos que ya existen."
+      },
+      "aviso": { "tu": "Un logo generado con IA es un punto de partida. Antes de usarlo, revisa que no se parezca a marcas existentes y consulta antecedentes en la SIC, cuyo registro protege la marca durante 10 años renovables.", "usted": "Un logo generado con IA es un punto de partida. Antes de usarlo, revise que no se parezca a marcas existentes y consulte antecedentes en la SIC, cuyo registro protege la marca durante 10 años renovables." }
+    },
+    "prompts": {
+      "titulo": "Prompts para generadores de imágenes",
+      "idioma": { "es": "Español", "en": "Inglés" }
+    },
+    "tokens": {
+      "cabecera": "Tokens de diseño de {marca} · Brújula de Marca · {fecha} · Paleta {familia} · Letras {titulos} y {texto}",
+      "notaTexto": "tono para letras sobre el neutro claro",
+      "usoTailwind4": "Uso: pegar en el CSS principal, después de @import \"tailwindcss\";",
+      "usoTailwind3": "Uso: reemplazar o combinar con el tailwind.config.js del proyecto.",
+      "canvaTitulo": "Colores de {marca} para Canva",
+      "canvaTonos": "Tonos para letras (sobre el neutro claro)",
+      "canvaLetras": "Letras: {titulos} (títulos) y {texto} (textos)",
+      "canvaAviso": "Antes de diseñar: verificar que las dos letras estén en Canva o subirlas con Canva Pro."
+    }
   }
 }
