@@ -126,5 +126,25 @@
   {
     "nombre": "Plateado",
     "hex": "#B8BCC2"
+  },
+  {
+    "nombre": "Topo",
+    "hex": "#726455"
+  },
+  {
+    "nombre": "Verde salvia",
+    "hex": "#9DAA94"
+  },
+  {
+    "nombre": "Gris pizarra",
+    "hex": "#37474F"
+  },
+  {
+    "nombre": "Durazno",
+    "hex": "#E8B4A0"
+  },
+  {
+    "nombre": "Ocre",
+    "hex": "#B08D57"
   }
 ]

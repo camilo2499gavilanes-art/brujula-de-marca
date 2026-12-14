@@ -3,7 +3,7 @@
 App web estática en español que convierte las respuestas de un emprendedor en un kit de identidad de marca.
 El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el código y qué se decidió.
 
-**Estado:** Fase 1 (cuestionario y diagnóstico) terminada. Fase 2 (color, tipografía, voz y kit) pendiente de plan.
+**Estado:** Fase 1 (cuestionario y diagnóstico) terminada. Fase 2 (color, tipografía, voz y kit) en curso: motor de color listo.
 
 ## Comandos
 
@@ -43,6 +43,11 @@ src/
     recorrido.ts        Qué preguntas tocan según duración/etapa, avance y validación
     defaults.ts         Supuestos del modo Exprés por nicho (respuestasEfectivas)
     colorUtil.ts · extraerColores.ts
+    oklch.ts            Operaciones en OKLCH (siempre dentro del gamut) y formatos HEX, RGB, HSL, OKLCH, CMYK aproximado
+    colorTarget.ts      Posición objetivo T en el mapa (E, P, A, N) y sus razones
+    palette.ts          Puntaje de las 14 familias, cuatro propuestas y adaptación a la marca
+    contrast.ts         Contraste WCAG, matriz de pares y tono "para letras"
+    cvd.ts              Simulación de daltonismo y escala de grises
   i18n/es.json          Todos los textos de la interfaz; los que hablan a la persona llevan { tu, usted }
   store/                Zustand (proyectos, ajustes), guardado seguro, importar/exportar JSON, useAnalisis
   app/                  App (rutas), Layout, ProyectoLayout (pasos), Ajustes, Fase2 (pantallas pendientes)
@@ -100,3 +105,35 @@ las imágenes subidas se guardan como miniatura + colores extraídos; la librer�
 `scripts/sinConexion.ts` genera `dist/sw.js` en cada build con la lista exacta de archivos (versión = huella de esa lista).
 Navegación: red primero y, sin red, la página guardada. Archivos: caché primero (con `ignoreVary`, porque algunos servidores
 mandan `Vary: Origin`). Solo se registra en producción. El e2e lo comprueba apagando el servidor y recorriendo la app.
+
+## Decisiones aprobadas (plan de la Fase 2)
+
+Respuestas a las dudas del plan:
+
+1. **Publicación:** repositorio público con GitHub Pages (`.github/workflows/pages.yml` prueba, construye y publica en cada push a `main`).
+2. **Índice de solidez:** los 9 ideales de Wheeler como cumplido / en camino / pendiente, cada uno con su razón y enlace a la pregunta, y un total «X de 9».
+3. **Tercer par tipográfico:** el de la 3.ª familia más cercana. Inter + Source Serif 4 solo si el público tiene 55 años o más (C1 incluye r55_64 o r65)
+   o si la marca vive sobre todo en señalética.
+4. **Eslóganes:** cinco con plantillas, de menos de 6 palabras, editables y marcados como punto de partida.
+
+Interpretaciones (valores iniciales calibrables, todos en `src/engine/palette.ts` y `colorTarget.ts`):
+
+- **Objetivo T:** P = (0, 0, 0.5) + desplazamientos de E2, D6 y F3 (los pares de F3 también mueven el punto). Cada polo de E2 aplica su
+  desplazamiento × |valor − 4| / 3. Si falta un componente (p. ej. sin F1), su peso se reparte entre los demás. «Genérico» en F2 baja N a la mitad.
+- **Puntaje:** −d + 0.15 si es afín al nicho + bonos de familia (F5) − 0.25 por cada palabra de F2 que aplica − 0.5 si un color vetado
+  se parece al principal de la familia (0.2 si se parece al secundario o al acento).
+- **Recomendada:** «Tu diferencia» si D3 ≥ 6 o F2 incluye «genérico»; si no, «Equilibrio».
+- **Tu diferencia:** 60° o más de tono frente al color común del sector; un principal casi gris (croma OKLCH < 0.03) también cuenta como distinto.
+- **Obligatorio:** el de F4 o, si se renueva y conserva colores (A5), el primero de A5. Reemplaza al principal en las cuatro propuestas;
+  secundario y acento giran el mismo ángulo de tono y conservan su L y C. Si el principal de la familia es gris, no giran.
+- **Ajustes de E2:** Enérgica/Tranquila multiplica el croma de 0.8 a 1.2; Exclusiva oscurece y Cercana aclara hasta 0.08 de L;
+  Delicada aclara secundario y acento. Solo a colores no fijados.
+- **Fijos:** obligatorio, favorito (ΔE OK < 0.08) o bloqueado a mano. Editar un color lo bloquea. Nunca se modifican, aunque cambien las respuestas.
+  «Otra opción» pasa a la siguiente familia candidata de esa estrategia (`edicionesColor[estrategia].variante`) y conserva los bloqueados.
+- **Vetados:** un color libre a ΔE OK < 0.10 de uno vetado gira su tono (±30°, ±60°…) hasta alejarse, con aviso.
+- **Criterio 3:** los pares recomendados para texto son neutro oscuro sobre neutro claro y el neutro con más contraste sobre el principal.
+  Si no llegan a 4.5:1, se mueve lo mínimo la L de un neutro libre (el oscuro solo baja, el claro solo sube). Si los dos están fijados, aviso.
+  Los tonos «para letras» se calculan contra el neutro claro. Una prueba recorre los 15 nichos con 30 juegos de respuestas al azar.
+- **Mockups con espacios legales:** alimentos (INVIMA, tabla nutricional y sellos, con aviso de verificar la norma vigente),
+  turismo (RNT), cosméticos (NSO), social o público (logos de entidades financiadoras).
+- **Ajustes:** logo del consultor para el pie del PDF.

@@ -133,6 +133,50 @@ export const VERSION_ESQUEMA = 1;
 export interface ProyectoExtra {
   /** Ids de contradicciones que el usuario decidió "Mantener". */
   contradiccionesMantenidas?: string[];
+  /** Fase 2: punto de la marca movido a mano en el mapa; reemplaza al calculado hasta que se restablezca. */
+  objetivoManual?: PuntoMapa;
+  /** Fase 2: colores fijados a mano y alternativa elegida en cada propuesta. Se respetan al cambiar respuestas. */
+  edicionesColor?: Partial<Record<Estrategia, EdicionPropuesta>>;
+}
+
+// ───────── Fase 2: color ─────────
+
+export type Estrategia = Propuesta['estrategia'];
+
+/** Lo que la persona cambió en una propuesta: colores bloqueados (con su valor) y cuántas veces pidió otra opción. */
+export interface EdicionPropuesta {
+  bloqueados: Partial<Record<Rol, string>>;
+  variante: number;
+}
+
+/** Por qué un color quedó fijo: lo pidió en F4/A5, era un favorito cercano o lo bloqueó a mano. */
+export type OrigenFijo = 'obligatorio' | 'favorito' | 'bloqueado';
+
+export type PasoEscala = 50 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900;
+
+/** Propuesta completa que calcula el motor: la del brief más lo que la interfaz y el kit necesitan explicar. */
+export interface PropuestaApp extends Propuesta {
+  estrategia: Estrategia;
+  puntaje: number;
+  recomendada: boolean;
+  fijos: Partial<Record<Rol, OrigenFijo>>;
+  /** Rol de neutro que se usa para el texto sobre el principal, y su nivel de contraste. */
+  textoSobrePrincipal: 'neutro_oscuro' | 'neutro_claro';
+  escalas: Partial<Record<Rol, Record<PasoEscala, string>>>;
+  /** Favoritos de F4 que no se parecían a ningún color de la familia: se ofrecen como acento alternativo. */
+  acentosAlternativos: string[];
+  /** Razones de cada color (criterio 4: cada color dice de qué respuesta sale). */
+  razonesColor: Partial<Record<Rol, Razon[]>>;
+  /** Avisos: parecido con la competencia, colores vetados evitados, contraste bajo. */
+  avisos: Razon[];
+}
+
+export interface ObjetivoColor {
+  punto: PuntoMapa;
+  calculado: PuntoMapa;
+  manual: boolean;
+  pesos: { E: number; P: number; A: number; N: number };
+  razones: Razon[];
 }
 export type ProyectoGuardado = Proyecto & ProyectoExtra;
 

@@ -340,5 +340,82 @@
     "consultor": "Nombre del consultor o estudio",
     "consultorDesc": "Aparecerá en el pie del manual en PDF (Fase 2).",
     "guardado": "Cambios guardados."
+  },
+  "color": {
+    "titulo": "Laboratorio de color",
+    "objetivo": {
+      "emociones": { "tu": "Quieres que tu marca transmita {emociones}.", "usted": "Quiere que su marca transmita {emociones}." },
+      "personaje": { "tu": "El personaje de fondo de tu marca ({personajes}) suma su propia zona de color.", "usted": "El personaje de fondo de su marca ({personajes}) suma su propia zona de color." },
+      "sector": { "tu": "Tomamos en cuenta los colores habituales de tu sector: {familias}.", "usted": "Tomamos en cuenta los colores habituales de su sector: {familias}." },
+      "sectorEncajar": { "tu": "Quieres encajar en tu sector, así que sus colores habituales ({familias}) pesan más.", "usted": "Quiere encajar en su sector, así que sus colores habituales ({familias}) pesan más." },
+      "sectorDestacar": { "tu": "Quieres destacar en tu sector, así que sus colores habituales ({familias}) pesan menos.", "usted": "Quiere destacar en su sector, así que sus colores habituales ({familias}) pesan menos." },
+      "generico": { "tu": "No quieres que tu marca se vea genérica: los colores del sector pesan la mitad y te recomendamos «Tu diferencia».", "usted": "No quiere que su marca se vea genérica: los colores del sector pesan la mitad y le recomendamos «Su diferencia»." },
+      "escalas": { "tu": "En tus escalas marcaste {polos}, y eso mueve el punto en el mapa.", "usted": "En sus escalas marcó {polos}, y eso mueve el punto en el mapa." },
+      "manual": { "tu": "Moviste el punto a mano. Puedes volver al calculado cuando quieras.", "usted": "Movió el punto a mano. Puede volver al calculado cuando quiera." }
+    },
+    "zona": {
+      "calida": "cálida",
+      "templada": "templada",
+      "fria": "fría",
+      "suave": "suave",
+      "media": "de firmeza media",
+      "firme": "firme",
+      "grisacea": "de color sobrio",
+      "intermedia": "de intensidad media",
+      "viva": "de color vivo"
+    },
+    "estrategia": {
+      "nombre": {
+        "sector": { "tu": "Fiel a tu sector", "usted": "Fiel a su sector" },
+        "diferencia": { "tu": "Tu diferencia", "usted": "Su diferencia" },
+        "equilibrio": "Equilibrio",
+        "atrevida": "Atrevida"
+      },
+      "sectorRazon": { "tu": "Es la familia afín a {nicho} que más se acerca a tu marca.", "usted": "Es la familia afín a {nicho} que más se acerca a su marca." },
+      "sectorSinNicho": { "tu": "Ninguna familia afín a {nicho} quedaba libre; esta es la siguiente que más se acerca a tu marca.", "usted": "Ninguna familia afín a {nicho} quedaba libre; esta es la siguiente que más se acerca a su marca." },
+      "diferenciaD2": { "tu": "Su principal está a {grados}° de tono del color que más usan tus competidores ({color}).", "usted": "Su principal está a {grados}° de tono del color que más usan sus competidores ({color})." },
+      "diferenciaNicho": "Sin colores de competidores, la comparamos con el color típico del sector ({color}): su principal queda a {grados}° de tono.",
+      "diferenciaGris": "El color típico del sector ({color}) es casi gris: esta familia se distingue con un principal que sí tiene color.",
+      "diferenciaFijo": { "tu": "Tu principal es fijo y se parece al color típico del sector ({color}): aquí la diferencia la ponen el secundario, el acento y los neutros.", "usted": "Su principal es fijo y se parece al color típico del sector ({color}): aquí la diferencia la ponen el secundario, el acento y los neutros." },
+      "diferenciaSinDatos": "No hay datos del sector para comparar: es la mejor familia entre las que quedan.",
+      "equilibrioRazon": { "tu": "Es la familia que mejor suma todas tus respuestas.", "usted": "Es la familia que mejor suma todas sus respuestas." },
+      "atrevidaRazon": { "tu": "Una de las familias que mejor encajan con tu marca, con 20 % más de intensidad y un acento complementario.", "usted": "Una de las familias que mejor encajan con su marca, con 20 % más de intensidad y un acento complementario." }
+    },
+    "razon": {
+      "obligatorioF4": { "tu": "Es el color que pediste mantener.", "usted": "Es el color que pidió mantener." },
+      "obligatorioA5": { "tu": "Es el color actual de tu marca, que quieres conservar.", "usted": "Es el color actual de su marca, que quiere conservar." },
+      "giro": "Gira junto con el principal para mantener la armonía de la familia.",
+      "bloqueado": { "tu": "Lo fijaste a mano: no cambia aunque cambies respuestas.", "usted": "Lo fijó a mano: no cambia aunque cambie respuestas." },
+      "favorito": { "tu": "Es uno de tus colores favoritos y encaja con la familia.", "usted": "Es uno de sus colores favoritos y encaja con la familia." },
+      "energica": { "tu": "Más intenso, porque quieres una marca enérgica.", "usted": "Más intenso, porque quiere una marca enérgica." },
+      "tranquila": { "tu": "Menos intenso, porque quieres una marca tranquila.", "usted": "Menos intenso, porque quiere una marca tranquila." },
+      "exclusiva": { "tu": "Más oscuro, porque quieres una marca exclusiva.", "usted": "Más oscuro, porque quiere una marca exclusiva." },
+      "cercana": { "tu": "Más claro, porque quieres una marca cercana.", "usted": "Más claro, porque quiere una marca cercana." },
+      "delicada": { "tu": "Más claro, porque quieres una marca delicada.", "usted": "Más claro, porque quiere una marca delicada." },
+      "complementario": "Opuesto al principal en la rueda de color: es la apuesta de la propuesta atrevida.",
+      "transmite": "La familia {familia} transmite {transmite}.",
+      "raices": { "tu": "Tus raíces suman puntos a la familia {familia}.", "usted": "Sus raíces suman puntos a la familia {familia}." },
+      "rol": {
+        "principal": "Principal de la familia {familia}: el color que más identifica a la marca.",
+        "secundario": "Secundario de la familia {familia}: acompaña al principal.",
+        "acento": "Acento de la familia {familia}: para llamar la atención en pocos lugares.",
+        "neutro_oscuro": "Neutro oscuro de la familia {familia}: para textos largos.",
+        "neutro_claro": "Neutro claro de la familia {familia}: para fondos."
+      }
+    },
+    "aviso": {
+      "vetadoEvitado": { "tu": "Cambiamos {antes} por {ahora} porque se parecía a un color que no quieres.", "usted": "Cambiamos {antes} por {ahora} porque se parecía a un color que no quiere." },
+      "contrastePrincipal": { "tu": "Ningún texto llega a 4.5:1 sobre el principal ({color}). Úsalo solo con letras grandes, de 24 px o más.", "usted": "Ningún texto llega a 4.5:1 sobre el principal ({color}). Úselo solo con letras grandes, de 24 px o más." },
+      "contrasteNeutros": { "tu": "Los dos neutros que fijaste no llegan a 4.5:1 entre sí: no los uses juntos para texto.", "usted": "Los dos neutros que fijó no llegan a 4.5:1 entre sí: no los use juntos para texto." },
+      "competencia": { "tu": "Tu principal se parece a un color de tu competencia ({color}). Mira la propuesta «Tu diferencia».", "usted": "Su principal se parece a un color de su competencia ({color}). Mire la propuesta «Su diferencia»." },
+      "daltonismo": { "tu": "Con {vision}, el principal y el acento se confunden: no uses solo el color para distinguir cosas.", "usted": "Con {vision}, el principal y el acento se confunden: no use solo el color para distinguir cosas." }
+    },
+    "vision": {
+      "normal": "visión típica",
+      "protanopia": "protanopia",
+      "deuteranopia": "deuteranopia",
+      "tritanopia": "tritanopia",
+      "grises": "escala de grises"
+    }
   }
 }
