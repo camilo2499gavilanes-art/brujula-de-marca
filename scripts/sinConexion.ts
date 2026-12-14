@@ -3,20 +3,32 @@
 // precargan: se descargan al previsualizarlas y quedan en una caché aparte que sobrevive a las actualizaciones.
 // Sin dependencias: la lista de archivos sale del propio bundle y su huella define la versión de la caché.
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Plugin } from 'vite';
 
 /** Fuentes que se cargan bajo demanda: todas menos Inter variable, la letra de la interfaz. */
 export const esFuenteDeMarca = (archivo: string) => /\.(woff2?|ttf)$/.test(archivo) && !/(^|\/)inter-[a-z-]+-wght-normal/.test(archivo);
 
 export function sinConexion(): Plugin {
+  let lista: string[] = [];
   return {
     name: 'brujula-sin-conexion',
     apply: 'build',
+    // Al final: Vite borra en su generateBundle los .js vacíos que deja importar solo CSS (p. ej. cada fuente).
+    // Si la lista se armara antes, nombraría archivos que no existen y la instalación del service worker fallaría.
+    enforce: 'post',
     generateBundle(_opciones, bundle) {
-      const archivos = Object.keys(bundle).filter((f) => !f.endsWith('.map') && !esFuenteDeMarca(f));
-      const lista = ['./', ...archivos.map((f) => `./${f}`), './favicon.svg'];
+      const archivos = Object.keys(bundle).filter((f) => !f.endsWith('.map') && f !== 'index.html' && !esFuenteDeMarca(f));
+      lista = ['./', ...archivos.map((f) => `./${f}`), './favicon.svg'];
       const version = createHash('sha256').update(lista.join('\n')).digest('hex').slice(0, 12);
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: plantilla(version, lista) });
+    },
+    // Comprobación: cada archivo de la precarga existe en dist/. Si no, el build falla en vez de publicar un sw.js roto.
+    writeBundle(opciones) {
+      const dir = opciones.dir ?? 'dist';
+      const faltan = lista.filter((f) => f !== './' && !existsSync(join(dir, f)));
+      if (faltan.length) throw new Error(`sw.js precarga archivos que no existen: ${faltan.join(', ')}`);
     },
   };
 }
@@ -46,7 +58,7 @@ self.addEventListener('fetch', (e) => {
   // Archivos: primero la caché; lo que no esté (p. ej. fuentes que se cargan bajo demanda) se guarda al pedirlo.
   // Las fuentes van a su propia caché, que no se borra al actualizar la app.
   // ignoreVary: el servidor puede mandar «Vary: Origin» y los scripts de módulo piden con otras cabeceras.
-  const fuente = /\.(woff2?|ttf)$/.test(new URL(req.url).pathname);
+  const fuente = /\\.(woff2?|ttf)$/.test(new URL(req.url).pathname);
   e.respondWith(caches.match(req, { ignoreVary: true }).then((guardado) => guardado || fetch(req).then((res) => {
     if (res.ok) { const copia = res.clone(); caches.open(fuente ? FUENTES : CACHE).then((c) => c.put(req, copia)); }
     return res;

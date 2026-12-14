@@ -115,6 +115,8 @@ mandan `Vary: Origin`). Solo se registra en producción. El e2e lo comprueba apa
 Las fuentes de marca no entran en la precarga (serían más de 100 archivos): se descargan al previsualizarlas y el service worker
 las guarda en la caché `fuentes-de-marca`, que no se borra al cambiar de versión. Inter, la letra de la app, sí se precarga.
 Si una fuente nunca se vio con conexión, la vista previa avisa y usa una letra parecida.
+La lista de precarga se arma al final del build (`enforce: 'post'`), después de que Vite borra los `.js` vacíos que deja importar
+solo CSS; el build falla si la lista nombra un archivo que no está en `dist/` (`vite preview` respondería con el index.html y lo ocultaría).
 
 ## Decisiones aprobadas (plan de la Fase 2)
 
