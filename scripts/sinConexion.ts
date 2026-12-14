@@ -1,15 +1,19 @@
-// Plugin de Vite que genera sw.js en el build: guarda en caché todos los archivos del build
-// (HTML, JS, CSS, fuentes) para que la app funcione sin conexión después de la primera carga.
+// Plugin de Vite que genera sw.js en el build: guarda en caché los archivos del build (HTML, JS, CSS y la
+// fuente de la app) para que funcione sin conexión después de la primera carga. Las fuentes de marca no se
+// precargan: se descargan al previsualizarlas y quedan en una caché aparte que sobrevive a las actualizaciones.
 // Sin dependencias: la lista de archivos sale del propio bundle y su huella define la versión de la caché.
 import { createHash } from 'node:crypto';
 import type { Plugin } from 'vite';
+
+/** Fuentes que se cargan bajo demanda: todas menos Inter variable, la letra de la interfaz. */
+export const esFuenteDeMarca = (archivo: string) => /\.(woff2?|ttf)$/.test(archivo) && !/(^|\/)inter-[a-z-]+-wght-normal/.test(archivo);
 
 export function sinConexion(): Plugin {
   return {
     name: 'brujula-sin-conexion',
     apply: 'build',
     generateBundle(_opciones, bundle) {
-      const archivos = Object.keys(bundle).filter((f) => !f.endsWith('.map'));
+      const archivos = Object.keys(bundle).filter((f) => !f.endsWith('.map') && !esFuenteDeMarca(f));
       const lista = ['./', ...archivos.map((f) => `./${f}`), './favicon.svg'];
       const version = createHash('sha256').update(lista.join('\n')).digest('hex').slice(0, 12);
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: plantilla(version, lista) });
@@ -20,6 +24,7 @@ export function sinConexion(): Plugin {
 function plantilla(version: string, lista: string[]) {
   return `// Generado en el build por scripts/sinConexion.ts. No editar a mano.
 const CACHE = 'brujula-${version}';
+const FUENTES = 'fuentes-de-marca';
 const ARCHIVOS = ${JSON.stringify(lista)};
 
 self.addEventListener('install', (e) => {
@@ -39,9 +44,11 @@ self.addEventListener('fetch', (e) => {
     return;
   }
   // Archivos: primero la caché; lo que no esté (p. ej. fuentes que se cargan bajo demanda) se guarda al pedirlo.
+  // Las fuentes van a su propia caché, que no se borra al actualizar la app.
   // ignoreVary: el servidor puede mandar «Vary: Origin» y los scripts de módulo piden con otras cabeceras.
+  const fuente = /\.(woff2?|ttf)$/.test(new URL(req.url).pathname);
   e.respondWith(caches.match(req, { ignoreVary: true }).then((guardado) => guardado || fetch(req).then((res) => {
-    if (res.ok) { const copia = res.clone(); caches.open(CACHE).then((c) => c.put(req, copia)); }
+    if (res.ok) { const copia = res.clone(); caches.open(fuente ? FUENTES : CACHE).then((c) => c.put(req, copia)); }
     return res;
   })));
 });

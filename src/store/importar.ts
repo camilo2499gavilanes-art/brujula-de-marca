@@ -1,6 +1,7 @@
 // Exportar e importar proyectos en JSON. Lógica pura: la usa el store y la prueban los tests.
-import { VERSION_ESQUEMA, type Duracion, type EdicionPropuesta, type Estrategia, type Modo, type ProyectoGuardado, type PuntoMapa, type Respuesta, type Rol } from '../types';
+import { VERSION_ESQUEMA, type ClaveTexto, type Duracion, type EdicionPropuesta, type Estrategia, type Modo, type ProyectoGuardado, type PuntoMapa, type Respuesta, type Rol } from '../types';
 import { normalizarHex } from '../engine/colorUtil';
+import { fuentePorNombre } from '../data';
 
 export const APP_ID = 'brujula-de-marca';
 
@@ -51,6 +52,9 @@ export function leerProyecto(texto: string, ahora = new Date()): ResultadoImport
     ...(leerPunto(datos.objetivoManual) ? { objetivoManual: leerPunto(datos.objetivoManual) } : {}),
     ...(leerEdiciones(datos.edicionesColor) ? { edicionesColor: leerEdiciones(datos.edicionesColor) } : {}),
     ...(ESTRATEGIAS.includes(datos.propuestaElegidaId as Estrategia) ? { propuestaElegidaId: datos.propuestaElegidaId as Estrategia } : {}),
+    ...(leerTipografia(datos.tipografiaElegida) ? { tipografiaElegida: leerTipografia(datos.tipografiaElegida) } : {}),
+    ...(leerTextos(datos.textosEditados) ? { textosEditados: leerTextos(datos.textosEditados) } : {}),
+    ...(numero(datos.esloganElegido, 0, 4) !== null ? { esloganElegido: Math.floor(numero(datos.esloganElegido, 0, 4)!) } : {}),
     creado: typeof datos.creado === 'string' ? datos.creado : iso,
     actualizado: typeof datos.actualizado === 'string' ? datos.actualizado : iso,
   };
@@ -77,6 +81,24 @@ function leerEdiciones(v: unknown): Partial<Record<Estrategia, EdicionPropuesta>
     if (esObjeto(ed.bloqueados)) for (const r of ROLES) { const h = typeof ed.bloqueados[r] === 'string' ? normalizarHex(ed.bloqueados[r] as string) : null; if (h) bloqueados[r] = h; }
     res[e] = { bloqueados, variante: Math.floor(numero(ed.variante, 0, 1000) ?? 0) };
   }
+  return Object.keys(res).length ? res : undefined;
+}
+
+function leerTipografia(v: unknown): { titulos: string; texto: string } | undefined {
+  if (!esObjeto(v) || typeof v.titulos !== 'string' || typeof v.texto !== 'string') return undefined;
+  if (!fuentePorNombre.has(v.titulos) || !fuentePorNombre.has(v.texto)) return undefined;
+  return { titulos: v.titulos, texto: v.texto };
+}
+
+const CLAVES_TEXTO: ClaveTexto[] = [
+  'proposito', 'promesa', 'posicionamiento', 'unicidad', 'pitch', 'eslogan0', 'eslogan1', 'eslogan2', 'eslogan3', 'eslogan4',
+  'bio', 'whatsapp', 'queja', 'lanzamiento', 'firma',
+];
+
+function leerTextos(v: unknown): Partial<Record<ClaveTexto, string>> | undefined {
+  if (!esObjeto(v)) return undefined;
+  const res: Partial<Record<ClaveTexto, string>> = {};
+  for (const c of CLAVES_TEXTO) if (typeof v[c] === 'string') res[c] = (v[c] as string).slice(0, 5000);
   return Object.keys(res).length ? res : undefined;
 }
 

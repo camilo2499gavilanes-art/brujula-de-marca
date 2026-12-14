@@ -2,6 +2,7 @@
 import { useProyecto, useT } from '../../app/contexto';
 import { paletaPorId } from '../../data';
 import { idsSupuestos } from '../../engine/defaults';
+import { propuestaActiva } from '../../engine/palette';
 import { useApp } from '../../store/store';
 import { Aviso, Boton, Muestra, Tarjeta } from '../../ui/componentes';
 import type { PropuestaApp, Razon, Rol } from '../../types';
@@ -9,18 +10,15 @@ import { Origen } from '../diagnosis/Origen';
 
 export const ROLES: Rol[] = ['principal', 'secundario', 'acento', 'neutro_oscuro', 'neutro_claro'];
 
-/** La propuesta que se muestra en detalle: la elegida o, si no hay, la recomendada. */
-export function propuestaActiva(propuestas: PropuestaApp[], elegida?: string): PropuestaApp {
-  return propuestas.find((p) => p.estrategia === elegida) ?? propuestas.find((p) => p.recomendada) ?? propuestas[0];
-}
+export { propuestaActiva };
 
 /** Razones en lista y, al final, un solo enlace a las preguntas de todas ellas. */
-export function Razones({ razones, supuestas }: { razones: Razon[]; supuestas: string[] }) {
+export function Razones({ razones, supuestas, volver = 'color' }: { razones: Razon[]; supuestas: string[]; volver?: string }) {
   const preguntas = [...new Set(razones.flatMap((r) => r.preguntas))];
   return (
     <div className="mt-3">
       <ul className="list-disc space-y-1 pl-5">{razones.map((r) => <li key={r.texto}>{r.texto}</li>)}</ul>
-      <Origen preguntas={preguntas} supuestas={supuestas} volver="color" />
+      <Origen preguntas={preguntas} supuestas={supuestas} volver={volver} />
     </div>
   );
 }

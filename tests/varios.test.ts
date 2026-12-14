@@ -91,7 +91,7 @@ describe('textos de la interfaz', () => {
     // Palabras que delatan el tuteo. Si un texto las necesita, debe tener variantes { tu, usted }.
     const tuteo = /(^|[^\p{L}])(tú|tu|tus|te|ti|contigo|quieres|puedes|tienes|elige|decide|responde|revisa|haz|hazla|piensa|toca|sube|vuelve|ajusta|mira|usa|escribe|agrega|cambia|sigue|empieza|exporta|importa|eres|estás|vas|elegiste|marcaste|decidiste|respondiste)(?=[^\p{L}]|$)/iu;
     // Falsos positivos revisados: hablan del cliente o son la etiqueta de la opción.
-    const permitidos = new Set(['es.configuracion.modoEstudioDesc', 'es.configuracion.tratoTu', 'es.diagnostico.faceta.autoimagen[1]', 'es.ajustes.tratoDesc']);
+    const permitidos = new Set(['es.configuracion.modoEstudioDesc', 'es.configuracion.tratoTu', 'es.diagnostico.faceta.autoimagen[1]', 'es.ajustes.tratoDesc', 'es.voz.trato.tu']);
     const encontrados: string[] = [];
     const revisar = (nodo: unknown, ruta: string) => {
       if (typeof nodo === 'string') { if (tuteo.test(nodo) && !permitidos.has(ruta)) encontrados.push(`${ruta}: ${nodo}`); return; }

@@ -1,0 +1,195 @@
+{
+  "_nota": "Clave = forma de tú en minúsculas. Valor = [tú, usted, vos]. En las plantillas se escribe {clave}; si empieza en mayúscula, el resultado también.",
+  "formas": {
+    "quieres": [
+      "quieres",
+      "quiere",
+      "querés"
+    ],
+    "tienes": [
+      "tienes",
+      "tiene",
+      "tenés"
+    ],
+    "mira": [
+      "mira",
+      "mire",
+      "mirá"
+    ],
+    "escríbenos": [
+      "escríbenos",
+      "escríbanos",
+      "escribinos"
+    ],
+    "ven": [
+      "ven",
+      "venga",
+      "vení"
+    ],
+    "puedes": [
+      "puedes",
+      "puede",
+      "podés"
+    ],
+    "eres": [
+      "eres",
+      "es",
+      "sos"
+    ],
+    "sabes": [
+      "sabes",
+      "sabe",
+      "sabés"
+    ],
+    "buscas": [
+      "buscas",
+      "busca",
+      "buscás"
+    ],
+    "necesitas": [
+      "necesitas",
+      "necesita",
+      "necesitás"
+    ],
+    "estás": [
+      "estás",
+      "está",
+      "estás"
+    ],
+    "mereces": [
+      "mereces",
+      "merece",
+      "merecés"
+    ],
+    "escribes": [
+      "escribes",
+      "escribe",
+      "escribís"
+    ],
+    "llegaste": [
+      "llegaste",
+      "llegó",
+      "llegaste"
+    ],
+    "descubre": [
+      "descubre",
+      "descubra",
+      "descubrí"
+    ],
+    "conoce": [
+      "conoce",
+      "conozca",
+      "conocé"
+    ],
+    "prueba": [
+      "prueba",
+      "pruebe",
+      "probá"
+    ],
+    "pide": [
+      "pide",
+      "pida",
+      "pedí"
+    ],
+    "imagina": [
+      "imagina",
+      "imagine",
+      "imaginá"
+    ],
+    "corre": [
+      "corre",
+      "corra",
+      "corré"
+    ],
+    "cuéntanos": [
+      "cuéntanos",
+      "cuéntenos",
+      "contanos"
+    ],
+    "visítanos": [
+      "visítanos",
+      "visítenos",
+      "visitanos"
+    ],
+    "síguenos": [
+      "síguenos",
+      "síganos",
+      "seguinos"
+    ],
+    "déjanos": [
+      "déjanos",
+      "déjenos",
+      "dejanos"
+    ],
+    "supérate": [
+      "supérate",
+      "supérese",
+      "superate"
+    ],
+    "atrévete": [
+      "atrévete",
+      "atrévase",
+      "atrevete"
+    ],
+    "únete": [
+      "únete",
+      "únase",
+      "unite"
+    ],
+    "tú": [
+      "tú",
+      "usted",
+      "vos"
+    ],
+    "ti": [
+      "ti",
+      "usted",
+      "vos"
+    ],
+    "te": [
+      "te",
+      "le",
+      "te"
+    ],
+    "tu": [
+      "tu",
+      "su",
+      "tu"
+    ],
+    "tus": [
+      "tus",
+      "sus",
+      "tus"
+    ],
+    "tuyos": [
+      "tuyos",
+      "suyos",
+      "tuyos"
+    ],
+    "contigo": [
+      "contigo",
+      "con usted",
+      "con vos"
+    ],
+    "ayudarte": [
+      "ayudarte",
+      "ayudarle",
+      "ayudarte"
+    ],
+    "leerte": [
+      "leerte",
+      "leerle",
+      "leerte"
+    ],
+    "atenderte": [
+      "atenderte",
+      "atenderle",
+      "atenderte"
+    ],
+    "te llevas": [
+      "te llevas",
+      "se lleva",
+      "te llevás"
+    ]
+  }
+}

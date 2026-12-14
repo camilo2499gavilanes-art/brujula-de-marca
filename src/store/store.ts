@@ -1,7 +1,7 @@
 // Estado de la app: proyectos y ajustes, persistidos en localStorage en cada cambio.
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { VERSION_ESQUEMA, type Duracion, type Estrategia, type Modo, type ProyectoGuardado, type PuntoMapa, type Rol } from '../types';
+import { VERSION_ESQUEMA, type ClaveTexto, type Duracion, type Estrategia, type Modo, type ProyectoGuardado, type PuntoMapa, type Rol } from '../types';
 import { almacenamientoSeguro } from './almacenamiento';
 
 export type Tema = 'sistema' | 'claro' | 'oscuro';
@@ -41,6 +41,11 @@ interface EstadoApp {
   /** Pasa a la siguiente familia candidata de esa estrategia, conservando los colores fijados. */
   otraOpcion: (id: string, estrategia: Estrategia) => void;
   elegirPropuesta: (id: string, estrategia: Estrategia) => void;
+  /** Elige el par tipográfico; con null vuelve al primero de la lista. */
+  elegirTipografia: (id: string, par: { titulos: string; texto: string } | null) => void;
+  /** Reescribe un texto de marca; con null vuelve al texto sugerido. */
+  editarTexto: (id: string, clave: ClaveTexto, texto: string | null) => void;
+  elegirEslogan: (id: string, indice: number) => void;
 }
 
 export function nuevoId(): string {
@@ -164,6 +169,24 @@ export const useApp = create<EstadoApp>()(
       elegirPropuesta: (id, estrategia) => {
         if (!get().proyectos[id]) return;
         get().actualizarProyecto(id, { propuestaElegidaId: estrategia });
+      },
+
+      elegirTipografia: (id, par) => {
+        if (!get().proyectos[id]) return;
+        get().actualizarProyecto(id, { tipografiaElegida: par ? { titulos: par.titulos, texto: par.texto } : undefined });
+      },
+
+      editarTexto: (id, clave, texto) => {
+        const p = get().proyectos[id];
+        if (!p) return;
+        const textosEditados = { ...p.textosEditados };
+        if (texto === null) delete textosEditados[clave]; else textosEditados[clave] = texto;
+        get().actualizarProyecto(id, { textosEditados });
+      },
+
+      elegirEslogan: (id, indice) => {
+        if (!get().proyectos[id]) return;
+        get().actualizarProyecto(id, { esloganElegido: Math.max(0, Math.min(4, Math.floor(indice))) });
       },
     }),
     {

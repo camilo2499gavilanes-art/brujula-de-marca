@@ -1,0 +1,552 @@
+{
+  "_nota": "Plantillas de voz. Valores iniciales calibrables. {x} se conjuga con conjugaciones.json; {{x}} es un dato de la marca. Un segmento con un dato vacío se omite.",
+  "rasgos": {
+    "cercana": {
+      "plural": "Cercanos",
+      "limite": "confianzudos"
+    },
+    "confiable": {
+      "plural": "Confiables",
+      "limite": "rígidos"
+    },
+    "divertida": {
+      "plural": "Divertidos",
+      "limite": "payasos"
+    },
+    "elegante": {
+      "plural": "Elegantes",
+      "limite": "distantes"
+    },
+    "atrevida": {
+      "plural": "Atrevidos",
+      "limite": "ofensivos"
+    },
+    "tranquila": {
+      "plural": "Tranquilos",
+      "limite": "apagados"
+    },
+    "experta": {
+      "plural": "Expertos",
+      "limite": "sabelotodo"
+    },
+    "calida": {
+      "plural": "Cálidos",
+      "limite": "empalagosos"
+    },
+    "moderna": {
+      "plural": "Modernos",
+      "limite": "pasajeros"
+    },
+    "clasica": {
+      "plural": "Clásicos",
+      "limite": "anticuados"
+    },
+    "autentica": {
+      "plural": "Auténticos",
+      "limite": "descuidados"
+    },
+    "sencilla": {
+      "plural": "Sencillos",
+      "limite": "simplones"
+    },
+    "lujosa": {
+      "plural": "Lujosos",
+      "limite": "ostentosos"
+    },
+    "juvenil": {
+      "plural": "Juveniles",
+      "limite": "infantiles"
+    },
+    "madura": {
+      "plural": "Maduros",
+      "limite": "aburridos"
+    },
+    "natural": {
+      "plural": "Naturales",
+      "limite": "desordenados"
+    },
+    "tecnologica": {
+      "plural": "Tecnológicos",
+      "limite": "fríos"
+    },
+    "artesanal": {
+      "plural": "Artesanales",
+      "limite": "improvisados"
+    },
+    "rebelde": {
+      "plural": "Rebeldes",
+      "limite": "groseros"
+    },
+    "protectora": {
+      "plural": "Protectores",
+      "limite": "controladores"
+    },
+    "optimista": {
+      "plural": "Optimistas",
+      "limite": "ingenuos"
+    },
+    "sofisticada": {
+      "plural": "Sofisticados",
+      "limite": "pretenciosos"
+    },
+    "practica": {
+      "plural": "Prácticos",
+      "limite": "secos"
+    },
+    "apasionada": {
+      "plural": "Apasionados",
+      "limite": "exagerados"
+    },
+    "curiosa": {
+      "plural": "Curiosos",
+      "limite": "dispersos"
+    },
+    "serena": {
+      "plural": "Serenos",
+      "limite": "indiferentes"
+    },
+    "energica": {
+      "plural": "Enérgicos",
+      "limite": "atropellados"
+    },
+    "honesta": {
+      "plural": "Honestos",
+      "limite": "bruscos"
+    },
+    "creativa": {
+      "plural": "Creativos",
+      "limite": "confusos"
+    },
+    "local": {
+      "plural": "Locales",
+      "limite": "cerrados"
+    },
+    "global": {
+      "plural": "Globales",
+      "limite": "ajenos"
+    },
+    "segura": {
+      "plural": "Seguros",
+      "limite": "arrogantes"
+    },
+    "inclusiva": {
+      "plural": "Inclusivos",
+      "limite": "forzados"
+    },
+    "sobria": {
+      "plural": "Sobrios",
+      "limite": "grises"
+    },
+    "alegre": {
+      "plural": "Alegres",
+      "limite": "ruidosos"
+    },
+    "valiente": {
+      "plural": "Valientes",
+      "limite": "imprudentes"
+    },
+    "minimalista": {
+      "plural": "Minimalistas",
+      "limite": "vacíos"
+    },
+    "colorida": {
+      "plural": "Coloridos",
+      "limite": "recargados"
+    },
+    "seria": {
+      "plural": "Serios",
+      "limite": "acartonados"
+    },
+    "irreverente": {
+      "plural": "Irreverentes",
+      "limite": "irrespetuosos"
+    }
+  },
+  "rasgosPorDimension": {
+    "sinceridad": [
+      "honesta",
+      "cercana",
+      "autentica"
+    ],
+    "emocion": [
+      "energica",
+      "atrevida",
+      "creativa"
+    ],
+    "competencia": [
+      "confiable",
+      "experta",
+      "segura"
+    ],
+    "sofisticacion": [
+      "elegante",
+      "sofisticada",
+      "serena"
+    ],
+    "rudeza": [
+      "valiente",
+      "practica",
+      "segura"
+    ],
+    "pasion": [
+      "apasionada",
+      "calida",
+      "alegre"
+    ]
+  },
+  "ejemplos": {
+    "humor": {
+      "situacion": "Avisar que se agotó un producto",
+      "alto": {
+        "si": "Se agotó. Sí, otra vez. {Escríbenos} y {te} avisamos apenas vuelva.",
+        "no": "Jajaja, se acabó todo. De malas, {llegaste} tarde."
+      },
+      "medio": {
+        "si": "Se agotó, ¡gracias por la acogida! {Escríbenos} y {te} avisamos cuando vuelva.",
+        "no": "Producto no disponible."
+      },
+      "bajo": {
+        "si": "Este producto está agotado. {Escríbenos} y {te} avisamos cuando vuelva a estar disponible.",
+        "no": "Uy, se nos voló todo, jeje."
+      }
+    },
+    "formalidad": {
+      "situacion": "Responder el primer mensaje de un cliente",
+      "alto": {
+        "si": "Buenos días. Gracias por escribirnos. ¿En qué podemos {ayudarte}?",
+        "no": "Holi, ¿qué más pues?"
+      },
+      "medio": {
+        "si": "Hola, gracias por escribirnos. ¿En qué {te} podemos ayudar?",
+        "no": "Señor usuario: su solicitud fue radicada con éxito."
+      },
+      "bajo": {
+        "si": "¡Hola! Qué bueno que nos {escribes}. ¿En qué {te} ayudamos?",
+        "no": "Estimado cliente: hemos recibido su solicitud y será atendida a la brevedad."
+      }
+    },
+    "respeto": {
+      "situacion": "Hablar de la competencia",
+      "alto": {
+        "si": "Hay muchas opciones buenas. La nuestra se distingue por cómo {te} atendemos.",
+        "no": "Los demás no saben lo que hacen."
+      },
+      "medio": {
+        "si": "Sabemos que {tienes} opciones. Por eso {te} contamos qué nos hace distintos.",
+        "no": "Somos los mejores y los demás no existen."
+      },
+      "bajo": {
+        "si": "Nada de lo mismo de siempre: aquí las cosas se hacen distinto.",
+        "no": "Los demás son unos chambones."
+      }
+    },
+    "entusiasmo": {
+      "situacion": "Contar una novedad",
+      "alto": {
+        "si": "¡Llegó lo nuevo! {Ven} a conocerlo esta semana.",
+        "no": "¡¡¡INCREÍBLE!!! ¡¡¡LO MEJOR DEL MUNDO!!!"
+      },
+      "medio": {
+        "si": "Llegó lo nuevo y nos encanta. {Ven} a verlo.",
+        "no": "Nuevo producto disponible."
+      },
+      "bajo": {
+        "si": "Ya está disponible lo nuevo. {Puedes} verlo en nuestra tienda.",
+        "no": "¡¡¡Imperdible!!! ¡¡¡{Corre} ya!!!"
+      }
+    }
+  },
+  "nichos": {
+    "_general": {
+      "unidad": "detalle",
+      "categoria": "servicios"
+    },
+    "restaurantes": {
+      "unidad": "plato",
+      "categoria": "comida"
+    },
+    "alimentos_empacados": {
+      "unidad": "bocado",
+      "categoria": "alimentos"
+    },
+    "salud_bienestar": {
+      "unidad": "sesión",
+      "categoria": "salud y bienestar"
+    },
+    "deporte_fitness": {
+      "unidad": "entrenamiento",
+      "categoria": "deporte"
+    },
+    "belleza_estetica": {
+      "unidad": "detalle",
+      "categoria": "belleza"
+    },
+    "moda": {
+      "unidad": "prenda",
+      "categoria": "moda"
+    },
+    "tecnologia": {
+      "unidad": "proyecto",
+      "categoria": "tecnología"
+    },
+    "servicios_profesionales": {
+      "unidad": "caso",
+      "categoria": "servicios profesionales"
+    },
+    "educacion_infancia": {
+      "unidad": "clase",
+      "categoria": "educación"
+    },
+    "arte_cultura": {
+      "unidad": "función",
+      "categoria": "arte y cultura"
+    },
+    "turismo_eventos": {
+      "unidad": "viaje",
+      "categoria": "turismo"
+    },
+    "agro_natural": {
+      "unidad": "cosecha",
+      "categoria": "productos del campo"
+    },
+    "hogar_oficios": {
+      "unidad": "obra",
+      "categoria": "servicios para el hogar"
+    },
+    "mascotas": {
+      "unidad": "visita",
+      "categoria": "productos para mascotas"
+    },
+    "social_publico": {
+      "unidad": "paso",
+      "categoria": "impacto social"
+    }
+  },
+  "esloganes": {
+    "arquetipos": {
+      "inocente": [
+        "Lo simple, bien hecho.",
+        "La vida, más sencilla."
+      ],
+      "explorador": [
+        "{Descubre} lo que sigue.",
+        "Más allá de lo conocido."
+      ],
+      "sabio": [
+        "Entender para decidir mejor.",
+        "Respuestas claras, siempre."
+      ],
+      "heroe": [
+        "{Supérate} cada día.",
+        "Hecho para quienes no paran."
+      ],
+      "rebelde": [
+        "Sin reglas que sobren.",
+        "Distintos a propósito."
+      ],
+      "mago": [
+        "Lo imposible, hecho realidad.",
+        "{Imagina} más. Nosotros lo hacemos."
+      ],
+      "persona_comun": [
+        "Hecho para gente como {tú}.",
+        "De aquí, para todos."
+      ],
+      "amante": [
+        "Belleza que se siente.",
+        "Hecho para enamorar."
+      ],
+      "bufon": [
+        "Más alegría, menos rutina.",
+        "{Tu} día, más divertido."
+      ],
+      "cuidador": [
+        "Cuidamos de {ti} y los {tuyos}.",
+        "Cuidado en cada detalle."
+      ],
+      "creador": [
+        "Creamos lo que no existía.",
+        "Hecho con ideas propias."
+      ],
+      "gobernante": [
+        "Excelencia sin excusas.",
+        "El estándar lo ponemos nosotros."
+      ]
+    },
+    "emociones": {
+      "confianza": "Confianza que se nota.",
+      "calma": "Un respiro en {tu} día.",
+      "energia": "Energía para todo el día.",
+      "alegria": "Alegría que se comparte.",
+      "calidez": "Como en casa.",
+      "exclusividad": "Para pocos, a propósito.",
+      "frescura": "Siempre fresco, siempre nuevo.",
+      "elegancia": "Elegancia sin esfuerzo.",
+      "orgullo_raices": "Orgullo de nuestra tierra.",
+      "innovacion": "Lo nuevo empieza aquí.",
+      "inspiracion": "Ideas que mueven.",
+      "ternura": "Hecho con ternura.",
+      "fuerza": "Fuerza que no se rinde.",
+      "naturalidad": "Natural, como debe ser.",
+      "diversion": "La diversión va primero.",
+      "profesionalismo": "Bien hecho, a tiempo."
+    },
+    "valor": "{{valor}} en cada {{unidad}}.",
+    "rasgo": [
+      "{{rasgo}} por naturaleza.",
+      "{{rasgo}} de verdad."
+    ],
+    "respaldo": [
+      "Hecho con cuidado.",
+      "Lo nuestro, bien hecho.",
+      "Siempre cerca.",
+      "Calidad que se nota.",
+      "Hecho para durar."
+    ]
+  },
+  "plataforma": {
+    "proposito": [
+      "Existimos para {{proposito}}."
+    ],
+    "promesa": [
+      "Lo que {te llevas}: {{beneficio}}.",
+      "Lo que nadie más {te} da: {{extranarian}}."
+    ],
+    "posicionamiento": [
+      "Para {{publico}}, cuyo problema es {{necesidad}}, {{marca}} es una marca de {{categoria}} que ofrece {{beneficio}}.",
+      "A diferencia de {{alternativa}}, {{marca}} {{diferencia}}."
+    ],
+    "unicidad": [
+      "Somos la única marca de {{categoria}} que {{diferencia}}."
+    ],
+    "pitch": {
+      "formal": [
+        "Buenos días. Somos {{marca}}.",
+        "Existimos para {{proposito}}.",
+        "Trabajamos para {{publico}}.",
+        "Resolvemos esto: {{necesidad}}.",
+        "Somos la única marca de {{categoria}} que {{diferencia}}.",
+        "Nos respaldan: {{pruebas}}.",
+        "Con gusto {te} contamos más: {escríbenos}."
+      ],
+      "neutro": [
+        "Hola, somos {{marca}}.",
+        "Existimos para {{proposito}}.",
+        "Trabajamos para {{publico}}.",
+        "Resolvemos esto: {{necesidad}}.",
+        "Somos la única marca de {{categoria}} que {{diferencia}}.",
+        "Nos respaldan: {{pruebas}}.",
+        "{Escríbenos} y {te} contamos más."
+      ],
+      "casual": [
+        "¡Hola! Somos {{marca}}.",
+        "Existimos para {{proposito}}.",
+        "Trabajamos para {{publico}}.",
+        "Resolvemos esto: {{necesidad}}.",
+        "Somos la única marca de {{categoria}} que {{diferencia}}.",
+        "Nos respaldan: {{pruebas}}.",
+        "{Escríbenos}, que {te} contamos todo."
+      ]
+    }
+  },
+  "muestras": {
+    "bio": {
+      "separador": "\n",
+      "formal": [
+        "{{eslogan}}",
+        "La única marca de {{categoria}} que {{diferencia}}.",
+        "Pedidos e información: {escríbenos} por WhatsApp."
+      ],
+      "neutro": [
+        "{{eslogan}}",
+        "La única marca de {{categoria}} que {{diferencia}}.",
+        "{Escríbenos} por WhatsApp."
+      ],
+      "casual": [
+        "{{eslogan}}",
+        "La única marca de {{categoria}} que {{diferencia}}.",
+        "{Escríbenos} y {cuéntanos} qué {buscas}."
+      ]
+    },
+    "whatsapp": {
+      "separador": " ",
+      "formal": [
+        "Buenos días, gracias por escribir a {{marca}}.",
+        "Mi nombre es [nombre] y con gusto {te} atiendo.",
+        "¿Qué {necesitas}?"
+      ],
+      "neutro": [
+        "¡Hola! Gracias por escribir a {{marca}}.",
+        "Soy [nombre].",
+        "¿En qué {te} puedo ayudar?"
+      ],
+      "casual": [
+        "¡Hola! Qué alegría {leerte}.",
+        "Soy [nombre], de {{marca}}.",
+        "¿Qué {estás} buscando hoy?"
+      ]
+    },
+    "queja": {
+      "separador": " ",
+      "formal": [
+        "Lamentamos mucho lo ocurrido y {te} pedimos disculpas.",
+        "Ya estamos revisando el caso.",
+        "¿{Puedes} escribirnos por mensaje privado los datos de {tu} pedido?",
+        "{Te} respondemos hoy mismo."
+      ],
+      "neutro": [
+        "Gracias por contarnos, y qué pena lo que pasó.",
+        "{Tienes} razón en esperar más de nosotros.",
+        "{Escríbenos} por mensaje privado y lo resolvemos hoy mismo."
+      ],
+      "casual": [
+        "¡Uy, qué pena! No es lo que queremos para {ti}.",
+        "{Escríbenos} por mensaje privado y lo arreglamos hoy mismo."
+      ]
+    },
+    "lanzamiento": {
+      "separador": " ",
+      "formal": [
+        "Nos complace presentar {{marca}}.",
+        "Somos la única marca de {{categoria}} que {{diferencia}}.",
+        "Existimos para {{proposito}}.",
+        "{Conoce} más y {escríbenos} para recibir información."
+      ],
+      "neutro": [
+        "¡Llegó {{marca}}!",
+        "Somos la única marca de {{categoria}} que {{diferencia}}.",
+        "Existimos para {{proposito}}.",
+        "{Escríbenos} y {cuéntanos} qué {buscas}."
+      ],
+      "casual": [
+        "¡Por fin! {{marca}} ya está aquí.",
+        "Somos la única marca de {{categoria}} que {{diferencia}}.",
+        "{Ven}, {mira} y {cuéntanos} qué {te} parece."
+      ]
+    },
+    "firma": {
+      "separador": "\n",
+      "formal": [
+        "Cordialmente,",
+        "[Nombre y apellido]",
+        "[Cargo] · {{marca}}",
+        "{{eslogan}}",
+        "WhatsApp: [número]"
+      ],
+      "neutro": [
+        "Saludos,",
+        "[Nombre y apellido]",
+        "[Cargo] · {{marca}}",
+        "{{eslogan}}",
+        "WhatsApp: [número]"
+      ],
+      "casual": [
+        "Un abrazo,",
+        "[Nombre]",
+        "{{marca}}",
+        "{{eslogan}}",
+        "WhatsApp: [número]"
+      ]
+    }
+  }
+}

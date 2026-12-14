@@ -137,6 +137,10 @@ export interface ProyectoExtra {
   objetivoManual?: PuntoMapa;
   /** Fase 2: colores fijados a mano y alternativa elegida en cada propuesta. Se respetan al cambiar respuestas. */
   edicionesColor?: Partial<Record<Estrategia, EdicionPropuesta>>;
+  /** Fase 2: textos de la plataforma verbal y de ejemplo que la persona reescribió (clave → texto). */
+  textosEditados?: Partial<Record<ClaveTexto, string>>;
+  /** Fase 2: índice del eslogan elegido entre los cinco propuestos (0 a 4). */
+  esloganElegido?: number;
 }
 
 // ───────── Fase 2: color ─────────
@@ -169,6 +173,65 @@ export interface PropuestaApp extends Propuesta {
   razonesColor: Partial<Record<Rol, Razon[]>>;
   /** Avisos: parecido con la competencia, colores vetados evitados, contraste bajo. */
   avisos: Razon[];
+}
+
+// ───────── Fase 2: tipografía y voz ─────────
+
+export type CategoriaFuente = 'serif' | 'sans' | 'redondeada';
+
+export interface FuenteDef {
+  /** Nombre tal como lo usa CSS (font-family) y Google Fonts. */
+  nombre: string;
+  /** Paquete de Fontsource sin el prefijo @fontsource/. */
+  paquete: string;
+  categoria: CategoriaFuente;
+  pesoTitulo: number;
+  pesosTexto: number[];
+}
+
+/** De dónde sale cada par: la familia de la paleta, la siguiente más cercana o el par de máxima legibilidad. */
+export type TipoPar = 'paleta' | 'cercana' | 'legibilidad';
+
+export interface ParTipografico {
+  id: string;
+  tipo: TipoPar;
+  titulos: string;
+  texto: string;
+  familiaId?: string;
+  caracter: string;
+  razones: Razon[];
+}
+
+export type IdPasoEscala = 'display' | 'h1' | 'h2' | 'h3' | 'h4' | 'cuerpo';
+export interface PasoTipografico { id: IdPasoEscala; px: number; pt: number }
+
+export type RegistroVoz = 'formal' | 'neutro' | 'casual';
+
+export type ClaveTexto =
+  | 'proposito' | 'promesa' | 'posicionamiento' | 'unicidad' | 'pitch'
+  | 'eslogan0' | 'eslogan1' | 'eslogan2' | 'eslogan3' | 'eslogan4'
+  | 'bio' | 'whatsapp' | 'queja' | 'lanzamiento' | 'firma';
+
+/**
+ * Un texto de marca: el que se muestra (editado o sugerido), la versión de plantilla, sus razones
+ * y las preguntas que faltan para completarlo.
+ */
+export interface TextoMarca { clave: ClaveTexto; texto: string; sugerido: string; editado: boolean; razones: Razon[]; faltan: string[] }
+
+export interface RasgoVoz { id: string; texto: string; razones: Razon[] }
+export interface EjemploVoz { eje: keyof PerfilVoz['ejes']; situacion: string; si: string; no: string; razones: Razon[] }
+
+export interface VozApp {
+  perfil: PerfilVoz;
+  registro: RegistroVoz;
+  rasgos: RasgoVoz[];
+  ejemplos: EjemploVoz[];
+  plataforma: TextoMarca[];
+  esloganes: TextoMarca[];
+  muestras: TextoMarca[];
+  /** El saludo que la persona escribió en G3, tal cual. */
+  saludoPropio?: string;
+  razonesPerfil: Razon[];
 }
 
 export interface ObjetivoColor {

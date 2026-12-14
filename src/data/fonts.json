@@ -1,0 +1,292 @@
+{
+  "fuentes": [
+    {
+      "nombre": "Libre Franklin",
+      "paquete": "libre-franklin",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Source Serif 4",
+      "paquete": "source-serif-4",
+      "categoria": "serif",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Barlow Condensed",
+      "paquete": "barlow-condensed",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Barlow",
+      "paquete": "barlow",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Lora",
+      "paquete": "lora",
+      "categoria": "serif",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Nunito Sans",
+      "paquete": "nunito-sans",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Fraunces",
+      "paquete": "fraunces",
+      "categoria": "serif",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Work Sans",
+      "paquete": "work-sans",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Cormorant Garamond",
+      "paquete": "cormorant-garamond",
+      "categoria": "serif",
+      "pesoTitulo": 600,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Montserrat",
+      "paquete": "montserrat",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "DM Serif Display",
+      "paquete": "dm-serif-display",
+      "categoria": "serif",
+      "pesoTitulo": 400,
+      "pesosTexto": [
+        400
+      ]
+    },
+    {
+      "nombre": "DM Sans",
+      "paquete": "dm-sans",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Baloo 2",
+      "paquete": "baloo-2",
+      "categoria": "redondeada",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Nunito",
+      "paquete": "nunito",
+      "categoria": "redondeada",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Space Grotesk",
+      "paquete": "space-grotesk",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Inter",
+      "paquete": "inter",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Syne",
+      "paquete": "syne",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Manrope",
+      "paquete": "manrope",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Bricolage Grotesque",
+      "paquete": "bricolage-grotesque",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Karla",
+      "paquete": "karla",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Outfit",
+      "paquete": "outfit",
+      "categoria": "sans",
+      "pesoTitulo": 600,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Archivo Black",
+      "paquete": "archivo-black",
+      "categoria": "sans",
+      "pesoTitulo": 400,
+      "pesosTexto": [
+        400
+      ]
+    },
+    {
+      "nombre": "Archivo",
+      "paquete": "archivo",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Playfair Display",
+      "paquete": "playfair-display",
+      "categoria": "serif",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Lato",
+      "paquete": "lato",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    },
+    {
+      "nombre": "Marcellus",
+      "paquete": "marcellus",
+      "categoria": "serif",
+      "pesoTitulo": 400,
+      "pesosTexto": [
+        400
+      ]
+    },
+    {
+      "nombre": "Mulish",
+      "paquete": "mulish",
+      "categoria": "sans",
+      "pesoTitulo": 700,
+      "pesosTexto": [
+        400,
+        700
+      ]
+    }
+  ],
+  "caracterPorFamilia": {
+    "confianza_solida": "sólida, editorial",
+    "energia_movimiento": "dinámica, deportiva",
+    "calma_bienestar": "suave, humana",
+    "naturaleza_origen": "artesanal, orgánica",
+    "lujo_exclusividad": "refinada, con aire",
+    "cercania_calida": "cálida, apetitosa",
+    "juego_alegria": "redonda, amable",
+    "innovacion_digital": "técnica, precisa",
+    "creatividad_expresiva": "audaz, experimental",
+    "raiz_tropical": "festiva, con carácter",
+    "frescura_limpia": "limpia, ligera",
+    "fuerza_robusta": "pesada, resistente",
+    "romantico_delicado": "romántica, elegante",
+    "elegancia_serena": "serena, clásica"
+  },
+  "legibilidad": {
+    "titulos": "Inter",
+    "texto": "Source Serif 4",
+    "caracter": "máxima legibilidad"
+  }
+}

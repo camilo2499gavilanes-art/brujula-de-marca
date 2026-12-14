@@ -505,7 +505,7 @@
         "falla": "No sirve para texto"
       },
       "aplicacionesTitulo": "Aplicaciones",
-      "aplicacionesDesc": "Bocetos de la propuesta en piezas reales, vistos con {vision}. El logo, las fotos y la tipografía definitiva llegan después.",
+      "aplicacionesDesc": "Bocetos de la propuesta en piezas reales, vistos con {vision} y con la letra del par tipográfico elegido. El logo y las fotos llegan después.",
       "legalTitulo": "Espacios obligatorios en {nicho}:",
       "comparadorTitulo": "Comparar dos propuestas",
       "comparadorDesc": { "tu": "Pon dos propuestas lado a lado en la misma pieza.", "usted": "Ponga dos propuestas lado a lado en la misma pieza." },
@@ -549,5 +549,139 @@
       "rnt": "RNT 00000",
       "entidad": "Logo de la entidad"
     }
+  },
+  "tipografia": {
+    "titulo": "Tipografía y voz",
+    "intro": { "tu": "Tres pares de letras para tu marca y la forma en que habla. Todo sale de tus respuestas y puedes ajustarlo.", "usted": "Tres pares de letras para su marca y la forma en que habla. Todo sale de sus respuestas y puede ajustarlo." },
+    "pares": {
+      "titulo": "Tres pares de letras",
+      "intro": { "tu": "Cada par trae una letra para títulos y otra para textos. Elige el que mejor vista a tu marca.", "usted": "Cada par trae una letra para títulos y otra para textos. Elija el que mejor vista a su marca." }
+    },
+    "tipo": {
+      "paleta": { "tu": "El de tu paleta", "usted": "El de su paleta" },
+      "cercana": "De una familia cercana",
+      "legibilidad": "Máxima legibilidad"
+    },
+    "titulos": "Títulos: {fuente}",
+    "texto": "Texto: {fuente}",
+    "caracter": "Carácter: {caracter}",
+    "elegir": "Elegir este par",
+    "elegido": "Par elegido",
+    "cargando": "Cargando la letra…",
+    "error": { "tu": "No se pudo cargar esta letra. Revisa tu conexión; mientras tanto se ve con una parecida.", "usted": "No se pudo cargar esta letra. Revise su conexión; mientras tanto se ve con una parecida." },
+    "frasePrueba": "Prueba de caracteres del español",
+    "muestraParrafo": "Así se ve un párrafo con esta letra. Tiene que leerse fácil en el celular, en una etiqueta y en un aviso.",
+    "escala": {
+      "titulo": "Tamaños",
+      "intro": "Cada tamaño es 1.25 veces el anterior. Nunca menos de 16 px en pantalla ni de 10 pt en impreso.",
+      "mayor": { "tu": "Los tamaños subieron un paso porque tu público incluye personas de 55 años o más.", "usted": "Los tamaños subieron un paso porque su público incluye personas de 55 años o más." },
+      "uso": "Uso",
+      "pantalla": "Pantalla",
+      "impreso": "Impreso",
+      "paso": { "display": "Título grande", "h1": "Título 1", "h2": "Título 2", "h3": "Título 3", "h4": "Subtítulo", "cuerpo": "Texto" }
+    },
+    "reglas": {
+      "titulo": "Reglas para usar las letras",
+      "dosFamilias": { "tu": "Usa máximo dos familias. Una tercera, de acento, solo para palabras sueltas.", "usted": "Use máximo dos familias. Una tercera, de acento, solo para palabras sueltas." },
+      "pesos": { "tu": "Evita los pesos finos en textos pequeños.", "usted": "Evite los pesos finos en textos pequeños." },
+      "vestir": "La letra debe vestir al producto: su carácter tiene que coincidir con el de la marca.",
+      "vestirFuente": "Doyle y Bottomley (2006)",
+      "licencia": "Todas vienen de Google Fonts, con licencia abierta (OFL) que permite uso comercial.",
+      "canva": { "tu": "Antes de exportar, revisa que la letra esté en Canva. Si no está, puedes subirla con Canva Pro.", "usted": "Antes de exportar, revise que la letra esté en Canva. Si no está, puede subirla con Canva Pro." }
+    },
+    "razon": {
+      "paleta": { "tu": "Es el par de la familia «{familia}», la de tu paleta «{estrategia}». Su carácter ({caracter}) acompaña a esos colores.", "usted": "Es el par de la familia «{familia}», la de su paleta «{estrategia}». Su carácter ({caracter}) acompaña a esos colores." },
+      "segunda": { "tu": "Viene de «{familia}», la familia más cercana al punto de tu marca en el mapa de color.", "usted": "Viene de «{familia}», la familia más cercana al punto de su marca en el mapa de color." },
+      "tercera": { "tu": "Viene de «{familia}», otra familia cercana al punto de tu marca en el mapa de color.", "usted": "Viene de «{familia}», otra familia cercana al punto de su marca en el mapa de color." },
+      "mayor": { "tu": "Tu público incluye personas de 55 años o más: este par se lee muy bien en cualquier tamaño.", "usted": "Su público incluye personas de 55 años o más: este par se lee muy bien en cualquier tamaño." },
+      "senaletica": { "tu": "Tu marca vivirá sobre todo en señalética: este par se lee bien de lejos.", "usted": "Su marca vivirá sobre todo en señalética: este par se lee bien de lejos." },
+      "elegidaAntes": { "tu": "Lo elegiste antes. Se mantiene aunque cambien tus respuestas.", "usted": "Lo eligió antes. Se mantiene aunque cambien sus respuestas." }
+    },
+    "parNombre": "{titulos} y {texto}"
+  },
+  "voz": {
+    "titulo": "Perfil de voz",
+    "intro": { "tu": "Así habla tu marca. Los textos de más abajo ya vienen con este tono.", "usted": "Así habla su marca. Los textos de más abajo ya vienen con este tono." },
+    "tratoTitulo": "Trato",
+    "trato": { "tu": "tú", "usted": "usted", "vos": "vos" },
+    "tonoTitulo": "Tono",
+    "eje": {
+      "humor": { "nombre": "Humor", "izquierda": "Seria", "derecha": "Con humor" },
+      "formalidad": { "nombre": "Formalidad", "izquierda": "Casual", "derecha": "Formal" },
+      "respeto": { "nombre": "Respeto", "izquierda": "Irreverente", "derecha": "Respetuosa" },
+      "entusiasmo": { "nombre": "Entusiasmo", "izquierda": "Sobria", "derecha": "Entusiasta" }
+    },
+    "registro": { "formal": "formal", "neutro": "equilibrado", "casual": "casual" },
+    "rasgosTitulo": "Tres rasgos con su límite",
+    "ejemplosTitulo": "Así sí, así no",
+    "situacion": "Situación",
+    "asiSi": "Así sí",
+    "asiNo": "Así no",
+    "vocabularioTitulo": "Vocabulario",
+    "palabrasSi": "Palabras que sí",
+    "palabrasNo": "Palabras que no",
+    "sinPalabras": "Aún no hay palabras.",
+    "razon": {
+      "rasgoE3": { "tu": "Elegiste «{palabra}» entre las palabras que sí son tu marca.", "usted": "Eligió «{palabra}» entre las palabras que sí son su marca." },
+      "rasgoDimension": { "tu": "Sale de tu personalidad más marcada: {dimension}.", "usted": "Sale de su personalidad más marcada: {dimension}." },
+      "ejemploPolo": { "tu": "Porque ubicaste tu forma de hablar hacia «{polo}».", "usted": "Porque ubicó su forma de hablar hacia «{polo}»." },
+      "ejemploMedio": { "tu": "Porque ubicaste tu forma de hablar entre «{izquierda}» y «{derecha}».", "usted": "Porque ubicó su forma de hablar entre «{izquierda}» y «{derecha}»." },
+      "esloganArquetipo": { "tu": "Sale de tu personaje de fondo: {arquetipo}.", "usted": "Sale de su personaje de fondo: {arquetipo}." },
+      "esloganValor": { "tu": "Sale de tu valor «{valor}».", "usted": "Sale de su valor «{valor}»." },
+      "esloganEmocion": { "tu": "Sale de lo que quieres que sientan: {emocion}.", "usted": "Sale de lo que quiere que sientan: {emocion}." },
+      "esloganRasgo": { "tu": "Sale de tu rasgo de voz «{rasgo}».", "usted": "Sale de su rasgo de voz «{rasgo}»." },
+      "esloganRespaldo": { "tu": "Es una opción general. Se vuelve más tuya cuanto más respondas.", "usted": "Es una opción general. Se vuelve más suya cuanto más responda." },
+      "texto": { "tu": "Sale de tus respuestas: {temas}.", "usted": "Sale de sus respuestas: {temas}." },
+      "registro": { "tu": "El tono es {registro} por cómo ubicaste tu forma de hablar.", "usted": "El tono es {registro} por cómo ubicó su forma de hablar." },
+      "tratoG1": { "tu": "Le hablas a tu cliente de {trato}.", "usted": "Le habla a su cliente de {trato}." },
+      "tratoInterfaz": { "tu": "Aún no elegiste el trato con tus clientes: por ahora usamos {trato}, el mismo de la app.", "usted": "Aún no eligió el trato con sus clientes: por ahora usamos {trato}, el mismo de la app." }
+    },
+    "valorDe7": "{valor} de 7"
+  },
+  "verbal": {
+    "titulo": "Plataforma verbal",
+    "intro": { "tu": "Las frases base de tu marca. Son un punto de partida: edítalas con tus palabras.", "usted": "Las frases base de su marca. Son un punto de partida: edítelas con sus palabras." },
+    "clave": {
+      "proposito": "Propósito",
+      "promesa": "Promesa",
+      "posicionamiento": "Posicionamiento",
+      "unicidad": "Frase de unicidad",
+      "pitch": "Pitch de 30 segundos",
+      "bio": "Bio de Instagram",
+      "whatsapp": "Saludo de WhatsApp",
+      "queja": "Respuesta a una queja",
+      "lanzamiento": "Post de lanzamiento",
+      "firma": "Firma de correo",
+      "eslogan": "Eslogan {n}"
+    },
+    "editar": "Editar",
+    "editarAria": "Editar «{nombre}»",
+    "guardar": "Guardar",
+    "cancelar": "Cancelar",
+    "restablecer": "Volver al texto sugerido",
+    "editado": { "tu": "Editado por ti", "usted": "Editado por usted" },
+    "copiar": "Copiar",
+    "copiarAria": "Copiar «{nombre}»",
+    "copiado": "Copiado",
+    "campoAria": "Texto de «{nombre}»",
+    "faltan": "Para completarlo falta responder:",
+    "vacio": { "tu": "Aún no hay datos para este texto. Responde las preguntas de la lista para armarlo.", "usted": "Aún no hay datos para este texto. Responda las preguntas de la lista para armarlo." },
+    "duracion": "Se dice en unos {segundos} segundos.",
+    "caracteres": "{n} de 150 caracteres",
+    "caracteresExcede": { "tu": "Pasa de 150 caracteres: Instagram no la acepta así. Recórtala.", "usted": "Pasa de 150 caracteres: Instagram no la acepta así. Recórtela." },
+    "esloganes": {
+      "titulo": "Cinco eslóganes",
+      "intro": { "tu": "Menos de seis palabras y sin rimas forzadas. Son un punto de partida: elige uno o escribe el tuyo.", "usted": "Menos de seis palabras y sin rimas forzadas. Son un punto de partida: elija uno o escriba el suyo." },
+      "grupo": "Eslogan que va en la bio y en la firma",
+      "usar": "Usar este"
+    },
+    "muestras": {
+      "titulo": "Textos de ejemplo",
+      "intro": { "tu": "Listos para copiar y adaptar, con el trato y el tono de tu marca.", "usted": "Listos para copiar y adaptar, con el trato y el tono de su marca." },
+      "saludoPropio": { "tu": "Tu saludo, tal cual lo escribiste", "usted": "Su saludo, tal cual lo escribió" }
+    },
+    "anterior": "Volver al color",
+    "siguiente": "Ir al kit de marca",
+    "duracionLarga": { "tu": "Pasa de 30 segundos: recórtalo para que quepa en una conversación corta.", "usted": "Pasa de 30 segundos: recórtelo para que quepa en una conversación corta." }
   }
 }

@@ -76,3 +76,84 @@ describe('laboratorio de color en el store', () => {
     expect(r.proyecto.propuestaElegidaId).toBeUndefined();
   });
 });
+
+describe('tipografía y voz en el store', () => {
+  beforeEach(() => useApp.setState({ proyectos: {} }));
+
+  it('el análisis trae tres pares, escala, perfil de voz y textos', () => {
+    const a = analizar(proyecto(crear()));
+    expect(a.tipografia.pares).toHaveLength(3);
+    expect(a.tipografia.activo).toBe(a.tipografia.pares[0]);
+    expect(a.tipografia.escala[0].px).toBe(16);
+    expect(a.voz.esloganes).toHaveLength(5);
+    expect(a.voz.plataforma.map((p) => p.clave)).toEqual(['proposito', 'promesa', 'posicionamiento', 'unicidad', 'pitch']);
+  });
+
+  it('elegir la propuesta de color cambia el primer par tipográfico', () => {
+    const id = crear();
+    useApp.getState().elegirPropuesta(id, 'atrevida');
+    const a = analizar(proyecto(id));
+    expect(a.tipografia.pares[0].familiaId).toBe(a.color.propuestas[3].familiaId);
+  });
+
+  it('elegir un par lo vuelve el activo; con null vuelve al primero', () => {
+    const id = crear();
+    const segundo = analizar(proyecto(id)).tipografia.pares[1];
+    useApp.getState().elegirTipografia(id, segundo);
+    expect(proyecto(id).tipografiaElegida).toEqual({ titulos: segundo.titulos, texto: segundo.texto });
+    expect(analizar(proyecto(id)).tipografia.activo.id).toBe(segundo.id);
+    useApp.getState().elegirTipografia(id, null);
+    expect(analizar(proyecto(id)).tipografia.activo.id).toBe('paleta');
+  });
+
+  it('un público de 55+ sube la escala y trae el par de legibilidad', () => {
+    const id = crear();
+    useApp.getState().responder(id, 'C1', { rangos: ['r65'], texto: '' });
+    const a = analizar(proyecto(id));
+    expect(a.tipografia.mayor).toBe(true);
+    expect(a.tipografia.escala[0].px).toBe(20);
+    expect(a.tipografia.pares[2].tipo).toBe('legibilidad');
+  });
+
+  it('editar un texto, volver al sugerido y elegir eslogan', () => {
+    const id = crear();
+    const s = useApp.getState();
+    s.editarTexto(id, 'eslogan1', 'Sabor de casa.');
+    s.elegirEslogan(id, 1);
+    let a = analizar(proyecto(id));
+    expect(a.voz.esloganes[1]).toMatchObject({ texto: 'Sabor de casa.', editado: true });
+    expect(a.voz.muestras.find((m) => m.clave === 'firma')!.texto).toContain('Sabor de casa.');
+    s.editarTexto(id, 'eslogan1', null);
+    a = analizar(proyecto(id));
+    expect(a.voz.esloganes[1].editado).toBe(false);
+    s.elegirEslogan(id, 9);
+    expect(proyecto(id).esloganElegido).toBe(4);
+  });
+
+  it('cambiar G1 a vos conjuga todos los textos al voseo sin recargar', () => {
+    const id = crear();
+    useApp.getState().responder(id, 'G1', 'vos');
+    const a = analizar(proyecto(id));
+    expect(a.voz.perfil.trato).toBe('vos');
+    expect(a.voz.muestras.map((m) => m.texto).join(' ')).toMatch(/Escribinos/);
+  });
+
+  it('par, textos y eslogan sobreviven a exportar e importar; lo inválido se descarta', () => {
+    const id = crear();
+    const s = useApp.getState();
+    s.elegirTipografia(id, { titulos: 'Lora', texto: 'Nunito Sans' });
+    s.editarTexto(id, 'bio', 'Mi bio');
+    s.elegirEslogan(id, 3);
+    const r = leerProyecto(serializarProyecto(proyecto(id)));
+    expect(r.ok && r.proyecto).toMatchObject({ tipografiaElegida: { titulos: 'Lora', texto: 'Nunito Sans' }, textosEditados: { bio: 'Mi bio' }, esloganElegido: 3 });
+    const malo = leerProyecto(JSON.stringify({
+      id: 'x', versionEsquema: 1, respuestas: {}, tipografiaElegida: { titulos: 'Comic Sans', texto: 'Lora' },
+      textosEditados: { bio: 3, inventada: 'x', pitch: 'Hola' }, esloganElegido: 'dos',
+    }));
+    expect(malo.ok).toBe(true);
+    if (!malo.ok) return;
+    expect(malo.proyecto.tipografiaElegida).toBeUndefined();
+    expect(malo.proyecto.textosEditados).toEqual({ pitch: 'Hola' });
+    expect(malo.proyecto.esloganElegido).toBeUndefined();
+  });
+});

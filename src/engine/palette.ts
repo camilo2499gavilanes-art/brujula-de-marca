@@ -410,3 +410,8 @@ export function generarPropuestas(ctx: ContextoColor): PropuestaApp[] {
     return armarPropuesta(estrategia, elegido, ctx, comun, edicion, estrategia === recomendada);
   });
 }
+
+/** La propuesta que manda en el resto del kit: la elegida o, si no hay, la recomendada. */
+export function propuestaActiva(propuestas: PropuestaApp[], elegida?: string): PropuestaApp {
+  return propuestas.find((p) => p.estrategia === elegida) ?? propuestas.find((p) => p.recomendada) ?? propuestas[0];
+}
