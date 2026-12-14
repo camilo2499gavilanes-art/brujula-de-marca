@@ -826,5 +826,62 @@
       "falta": "Falta responder:",
       "editar": "Editar en tipografía y voz"
     }
+  },
+  "manual": {
+    "titulo": "Manual básico de marca",
+    "preparadoPor": "Preparado por {consultor}",
+    "nota": { "tu": "Este manual tiene {supuestos} supuestos del sector y {pendientes} preguntas por responder. Van marcados en cada página y listados al final: revísalos antes de imprimir.", "usted": "Este manual tiene {supuestos} supuestos del sector y {pendientes} preguntas por responder. Van marcados en cada página y listados al final: revíselos antes de imprimir." },
+    "falta": "Falta responder: {preguntas}",
+    "marca": { "supuesto": "Supuesto", "pendiente": "Pendiente" },
+    "pagina": "Página {n} de {total}",
+    "contenido": "Contenido",
+    "seccion": {
+      "plataforma": "Plataforma de marca",
+      "publico": "Público",
+      "posicionamiento": "Posicionamiento y unicidad",
+      "personalidad": "Personalidad y arquetipo",
+      "prisma": "Prisma de identidad",
+      "paleta": "Paleta de color",
+      "usos": "Contraste y usos del color",
+      "tipografia": "Tipografía",
+      "voz": "Voz y tono",
+      "aplicaciones": "Aplicaciones",
+      "solidez": "Índice de solidez",
+      "pasos": "Próximos pasos",
+      "pendientes": "Supuestos y pendientes"
+    },
+    "intro": {
+      "plataforma": "Para qué existe la marca, qué hace, a dónde quiere llegar y en qué cree.",
+      "publico": "A quién le habla la marca, según las respuestas del cuestionario.",
+      "posicionamiento": "El lugar que la marca quiere ocupar frente a su competencia y la frase que solo ella puede decir.",
+      "personalidad": "Cómo sería la marca si fuera una persona: las dimensiones de personalidad de Aaker, de 0 a 100, y su personaje de fondo según Mark y Pearson.",
+      "prisma": "Las seis caras de la identidad según Kapferer: lo que la marca emite y lo que percibe quien la recibe.",
+      "paleta": "Los cinco colores de la marca, con sus códigos para pantalla e impresión y la proporción de cada uno.",
+      "usos": "Qué combinaciones se leen bien y cuáles no, según WCAG 2.2: 4.5:1 o más para texto normal y 3:1 o más para texto grande.",
+      "tipografia": "El par de letras de la marca: una para títulos y otra para textos, con sus tamaños.",
+      "voz": "Cómo habla la marca: el trato, el tono y ejemplos de lo que sí y lo que no.",
+      "aplicaciones": "La identidad en piezas reales. Son bocetos: el logo y las fotos llegan después.",
+      "pasos": "Lo que viene para proteger la marca y ponerla a trabajar.",
+      "pendientes": { "tu": "Lo que se completó con supuestos del sector y lo que falta por responder. Cuando lo completes, vuelve a exportar el manual.", "usted": "Lo que se completó con supuestos del sector y lo que falta por responder. Cuando lo complete, vuelva a exportar el manual." }
+    },
+    "paleta": { "escalas": "Escalas de 50 a 900", "paraLetras": "Para letras" },
+    "usos": {
+      "correctos": "Así sí: combinaciones que se leen bien",
+      "incorrectos": "Así no: combinaciones que no sirven para texto",
+      "muestra": "Texto de ejemplo",
+      "reglas": ["Los colores se usan siempre con los códigos de este manual, sin ajustar los tonos a ojo.", "El neutro claro es el fondo principal y el acento solo resalta lo importante.", "Ningún texto va sobre una combinación que no llegue a 4.5:1.", "El color nunca va solo para dar un mensaje: se acompaña de texto o de un ícono."]
+    },
+    "voz": { "trato": "Trato: {trato}. Registro: {registro}.", "muestras": "Textos de ejemplo" },
+    "aplicaciones": {
+      "primero": "Dónde se verá primero",
+      "puntos": "Puntos de contacto clave del sector",
+      "legal": "Espacios obligatorios en Colombia",
+      "sinImagen": "Boceto no disponible en esta exportación."
+    },
+    "solidez": {
+      "total": "{cumplidos} de {total} ideales cumplidos · {enCamino} en camino",
+      "fuente": "Fuente: Alina Wheeler, Designing Brand Identity."
+    },
+    "pendientes": { "supuestos": "Supuestos del sector ({nicho})", "faltan": "Preguntas por responder" }
   }
 }
