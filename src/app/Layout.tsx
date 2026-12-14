@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { TratoContexto, useT } from './contexto';
 import { useApp, type Tema } from '../store/store';
@@ -56,11 +56,13 @@ export function Layout() {
   const { pathname } = useLocation();
   useTemaAplicado(ajustes.tema);
 
-  // Al cambiar de pantalla, el foco va al título principal (lectores de pantalla y teclado).
+  // Al cambiar de pantalla, el foco va al título principal (lectores de pantalla y teclado) y la vista vuelve arriba.
+  // En la primera carga no se mueve el foco: la persona aún no ha hecho nada y el lector empieza por arriba.
+  const primeraCarga = useRef(true);
   useEffect(() => {
-    const h1 = document.querySelector<HTMLElement>('main h1');
-    h1?.focus({ preventScroll: true });
-    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) window.scrollTo({ top: 0 });
+    if (primeraCarga.current) { primeraCarga.current = false; return; }
+    document.querySelector<HTMLElement>('main h1')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0 });
   }, [pathname]);
 
   return (

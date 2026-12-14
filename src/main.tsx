@@ -11,8 +11,8 @@ createRoot(document.getElementById('root')!).render(
 );
 
 // Funcionamiento sin conexión: el service worker solo existe en el build (ver scripts/sinConexion.ts).
-// Si el navegador no lo permite (p. ej. dentro de un marco aislado), la app sigue funcionando en línea.
-if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+// Dentro de un marco (p. ej. una vista previa) no se registra: esos marcos no lo permiten. Si falla, la app sigue en línea.
+if (import.meta.env.PROD && 'serviceWorker' in navigator && window.self === window.top) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(() => undefined);
   });
