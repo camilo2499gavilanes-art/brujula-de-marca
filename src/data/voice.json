@@ -408,6 +408,10 @@
     "proposito": [
       "Existimos para {{proposito}}."
     ],
+    "mision": [
+      "Ofrecemos {{beneficio}} a {{publico}}.",
+      "Resolvemos esto: {{necesidad}}."
+    ],
     "promesa": [
       "Lo que {te llevas}: {{beneficio}}.",
       "Lo que nadie más {te} da: {{extranarian}}."

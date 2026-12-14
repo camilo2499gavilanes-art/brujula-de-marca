@@ -207,8 +207,12 @@ export interface PasoTipografico { id: IdPasoEscala; px: number; pt: number }
 
 export type RegistroVoz = 'formal' | 'neutro' | 'casual';
 
+/** Prompts del brief de logo, editables: herramienta y idioma. */
+export type ClavePrompt = `prompt_${'ideogram' | 'recraft' | 'midjourney'}_${'es' | 'en'}`;
+
 export type ClaveTexto =
-  | 'proposito' | 'promesa' | 'posicionamiento' | 'unicidad' | 'pitch'
+  | ClavePrompt
+  | 'proposito' | 'mision' | 'promesa' | 'posicionamiento' | 'unicidad' | 'pitch'
   | 'eslogan0' | 'eslogan1' | 'eslogan2' | 'eslogan3' | 'eslogan4'
   | 'bio' | 'whatsapp' | 'queja' | 'lanzamiento' | 'firma';
 

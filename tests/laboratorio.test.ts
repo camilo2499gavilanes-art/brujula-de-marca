@@ -86,7 +86,7 @@ describe('tipografía y voz en el store', () => {
     expect(a.tipografia.activo).toBe(a.tipografia.pares[0]);
     expect(a.tipografia.escala[0].px).toBe(16);
     expect(a.voz.esloganes).toHaveLength(5);
-    expect(a.voz.plataforma.map((p) => p.clave)).toEqual(['proposito', 'promesa', 'posicionamiento', 'unicidad', 'pitch']);
+    expect(a.voz.plataforma.map((p) => p.clave)).toEqual(['proposito', 'mision', 'promesa', 'posicionamiento', 'unicidad', 'pitch']);
   });
 
   it('elegir la propuesta de color cambia el primer par tipográfico', () => {

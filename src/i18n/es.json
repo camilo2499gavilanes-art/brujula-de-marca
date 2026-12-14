@@ -634,6 +634,7 @@
     "intro": { "tu": "Las frases base de tu marca. Son un punto de partida: edítalas con tus palabras.", "usted": "Las frases base de su marca. Son un punto de partida: edítelas con sus palabras." },
     "clave": {
       "proposito": "Propósito",
+      "mision": "Misión",
       "promesa": "Promesa",
       "posicionamiento": "Posicionamiento",
       "unicidad": "Frase de unicidad",

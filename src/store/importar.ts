@@ -91,8 +91,9 @@ function leerTipografia(v: unknown): { titulos: string; texto: string } | undefi
 }
 
 const CLAVES_TEXTO: ClaveTexto[] = [
-  'proposito', 'promesa', 'posicionamiento', 'unicidad', 'pitch', 'eslogan0', 'eslogan1', 'eslogan2', 'eslogan3', 'eslogan4',
+  'proposito', 'mision', 'promesa', 'posicionamiento', 'unicidad', 'pitch', 'eslogan0', 'eslogan1', 'eslogan2', 'eslogan3', 'eslogan4',
   'bio', 'whatsapp', 'queja', 'lanzamiento', 'firma',
+  ...(['ideogram', 'recraft', 'midjourney'] as const).flatMap((h) => (['es', 'en'] as const).map((i) => `prompt_${h}_${i}` as const)),
 ];
 
 function leerTextos(v: unknown): Partial<Record<ClaveTexto, string>> | undefined {

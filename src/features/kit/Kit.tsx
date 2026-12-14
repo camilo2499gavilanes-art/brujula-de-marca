@@ -126,6 +126,7 @@ function Plataforma() {
     <div className="max-w-4xl">
       <dl>
         {fila(t('verbal.clave.proposito'), deVoz('proposito'))}
+        {fila(t('verbal.clave.mision'), deVoz('mision'))}
         {fila(t('kit.plataforma.vision'), esReal(ef, 'B6') ? String(valorDe(ef, 'B6')) : falta('B6'))}
         {fila(t('kit.plataforma.valores'), valores.length
           ? <ul className="space-y-1">{valores.map((v) => <li key={v.etiqueta}><strong>{v.etiqueta}</strong>{v.como ? `: ${v.como}` : ''}</li>)}</ul>

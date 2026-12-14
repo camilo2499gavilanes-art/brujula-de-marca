@@ -315,6 +315,7 @@ export function generarVoz(ctx: ContextoVoz): VozApp {
 
   const plataforma = [
     armar('proposito', voz.plataforma.proposito),
+    armar('mision', voz.plataforma.mision),
     armar('promesa', voz.plataforma.promesa),
     armar('posicionamiento', voz.plataforma.posicionamiento, { completar: true }),
     armar('unicidad', voz.plataforma.unicidad),

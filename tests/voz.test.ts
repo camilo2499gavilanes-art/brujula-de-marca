@@ -116,6 +116,7 @@ describe('textos generados', () => {
       'Café La Montaña es una marca de café que ofrece un café rico para empezar el día sin complicarse. ' +
       'A diferencia de Café del Parque y Tostadora Central, Café La Montaña tuesta cada semana en la misma finca.',
     );
+    expect(por.mision.texto).toBe('Ofrecemos un café rico para empezar el día sin complicarse a profesionales de Cali que toman café todos los días. Resolvemos esto: no encontrar café fresco y de origen en la ciudad.');
     expect(por.promesa.texto).toBe('Lo que te llevás: un café rico para empezar el día sin complicarse. Lo que nadie más te da: el olor del café recién tostado y saber de qué finca viene.');
     for (const p of v.plataforma) {
       expect(p.faltan, p.clave).toEqual([]);
@@ -129,6 +130,8 @@ describe('textos generados', () => {
     expect(por.proposito.texto).toBe('');
     expect(por.proposito.faltan).toEqual(['B1']);
     expect(por.unicidad.faltan).toEqual(['D4']);
+    expect(por.mision.texto).toBe('');
+    expect(por.mision.faltan).toEqual(['C3', 'C1', 'B3']);
     expect(por.posicionamiento.texto).toContain('[público]');
     expect(por.posicionamiento.faltan).toEqual(expect.arrayContaining(['C1', 'B3', 'C3', 'D1', 'D4']));
   });
