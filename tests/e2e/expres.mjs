@@ -163,6 +163,35 @@ async function principal() {
   if (antes === despues) throw new Error('El radar no cambió al ajustar E2');
   ok(`Ajustar E2 desde el diagnóstico cambia el radar: ${despues}`);
 
+  // 4b. Laboratorio de color (Fase 2)
+  await page.getByRole('link', { name: /Color/ }).first().click();
+  await main.getByRole('heading', { level: 1, name: 'Laboratorio de color' }).waitFor();
+  const tarjetas = main.getByRole('heading', { level: 3, name: /^(Fiel a (tu|su) sector|(Tu|Su) diferencia|Equilibrio|Atrevida)$/ });
+  if (await tarjetas.count() !== 4) throw new Error(`No aparecen las cuatro propuestas: ${await tarjetas.allTextContents()}`);
+  if (await main.getByText('Recomendada', { exact: true }).count() !== 1) throw new Error('Debe haber una sola propuesta recomendada');
+  ok('Color: cuatro propuestas, una recomendada');
+  const familiaAtrevida = async () => (await main.getByRole('heading', { level: 3, name: 'Atrevida' }).locator('xpath=../following-sibling::p').textContent());
+  const fam0 = await familiaAtrevida();
+  await main.getByRole('button', { name: /Otra opción para «Atrevida»/ }).click();
+  if (await familiaAtrevida() === fam0) throw new Error('«Otra opción» no cambió la familia');
+  ok(`Color: «Otra opción» cambia la familia (${fam0.trim()} → ${(await familiaAtrevida()).trim()})`);
+  await main.getByRole('button', { name: 'Elegir esta' }).first().click();
+  await main.getByRole('heading', { level: 2, name: /Detalle de «Fiel a (tu|su) sector»/ }).waitFor();
+  await main.getByRole('button', { name: 'Fijar el Acento' }).click();
+  await main.getByRole('button', { name: 'Liberar el Acento' }).waitFor();
+  await main.getByRole('button', { name: 'Editar' }).first().click();
+  await main.getByLabel('Código HEX').fill('#7B2CBF');
+  await main.getByRole('button', { name: 'Aplicar' }).click();
+  await main.getByText('#7B2CBF').first().waitFor();
+  ok('Color: elegir, fijar y editar un color (queda fijo)');
+  await main.getByLabel('Temperatura').fill('90');
+  await main.getByRole('button', { name: 'Volver al punto calculado' }).click();
+  await main.getByLabel('Deuteranopia').check();
+  if (await main.getByRole('img', { name: /: boceto con los colores/ }).count() < 8) throw new Error('Faltan bocetos de aplicaciones');
+  if (await main.getByRole('cell', { name: /:1$/ }).count() !== 10) throw new Error('La matriz de contraste no tiene diez pares');
+  ok('Color: mover el punto y volver al calculado, simular daltonismo, matriz de 10 pares y bocetos');
+  await foto('05b-color');
+
   // 5. Exportar
   await page.getByRole('link', { name: /Exportar/ }).first().click();
   const [descarga] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar JSON' }).click()]);
@@ -182,6 +211,12 @@ async function principal() {
   await page.getByRole('heading', { level: 1 }).waitFor();
   await main.getByText('Café La Montaña').first().waitFor();
   ok('Sin conexión: la app recarga y el proyecto sigue ahí');
+  await main.getByRole('link', { name: /Café La Montaña/ }).first().click();
+  await page.getByRole('link', { name: /Color/ }).first().click();
+  await main.getByText('#7B2CBF').first().waitFor();
+  ok('Sin conexión: el laboratorio de color abre con el color editado');
+  await page.goto(BASE);
+  await page.getByRole('heading', { level: 1 }).waitFor();
   await page.getByRole('link', { name: 'Nueva marca' }).click();
   await page.locator('#nombre').fill('Prueba sin red');
   await marcar('input[name="nicho"][value="mascotas"]');

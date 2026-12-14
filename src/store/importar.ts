@@ -1,5 +1,6 @@
 // Exportar e importar proyectos en JSON. Lógica pura: la usa el store y la prueban los tests.
-import { VERSION_ESQUEMA, type Duracion, type Modo, type ProyectoGuardado, type Respuesta } from '../types';
+import { VERSION_ESQUEMA, type Duracion, type EdicionPropuesta, type Estrategia, type Modo, type ProyectoGuardado, type PuntoMapa, type Respuesta, type Rol } from '../types';
+import { normalizarHex } from '../engine/colorUtil';
 
 export const APP_ID = 'brujula-de-marca';
 
@@ -47,10 +48,36 @@ export function leerProyecto(texto: string, ahora = new Date()): ResultadoImport
     respuestas,
     propuestas: Array.isArray(datos.propuestas) ? (datos.propuestas as ProyectoGuardado['propuestas']) : [],
     contradiccionesMantenidas: Array.isArray(datos.contradiccionesMantenidas) ? datos.contradiccionesMantenidas.filter((x): x is string => typeof x === 'string') : [],
+    ...(leerPunto(datos.objetivoManual) ? { objetivoManual: leerPunto(datos.objetivoManual) } : {}),
+    ...(leerEdiciones(datos.edicionesColor) ? { edicionesColor: leerEdiciones(datos.edicionesColor) } : {}),
+    ...(ESTRATEGIAS.includes(datos.propuestaElegidaId as Estrategia) ? { propuestaElegidaId: datos.propuestaElegidaId as Estrategia } : {}),
     creado: typeof datos.creado === 'string' ? datos.creado : iso,
     actualizado: typeof datos.actualizado === 'string' ? datos.actualizado : iso,
   };
   return { ok: true, proyecto };
+}
+
+const ESTRATEGIAS: Estrategia[] = ['sector', 'diferencia', 'equilibrio', 'atrevida'];
+const ROLES: Rol[] = ['principal', 'secundario', 'acento', 'neutro_oscuro', 'neutro_claro'];
+const numero = (v: unknown, min: number, max: number) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, v)) : null);
+
+function leerPunto(v: unknown): PuntoMapa | undefined {
+  if (!esObjeto(v)) return undefined;
+  const x = numero(v.x, -1, 1), y = numero(v.y, -1, 1), croma = numero(v.croma, 0, 1);
+  return x === null || y === null || croma === null ? undefined : { x, y, croma };
+}
+
+function leerEdiciones(v: unknown): Partial<Record<Estrategia, EdicionPropuesta>> | undefined {
+  if (!esObjeto(v)) return undefined;
+  const res: Partial<Record<Estrategia, EdicionPropuesta>> = {};
+  for (const e of ESTRATEGIAS) {
+    const ed = v[e];
+    if (!esObjeto(ed)) continue;
+    const bloqueados: Partial<Record<Rol, string>> = {};
+    if (esObjeto(ed.bloqueados)) for (const r of ROLES) { const h = typeof ed.bloqueados[r] === 'string' ? normalizarHex(ed.bloqueados[r] as string) : null; if (h) bloqueados[r] = h; }
+    res[e] = { bloqueados, variante: Math.floor(numero(ed.variante, 0, 1000) ?? 0) };
+  }
+  return Object.keys(res).length ? res : undefined;
 }
 
 /** Nombre de archivo para descargar: brujula-<marca>-<fecha>.json */

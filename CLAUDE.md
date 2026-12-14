@@ -3,7 +3,7 @@
 App web estática en español que convierte las respuestas de un emprendedor en un kit de identidad de marca.
 El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el código y qué se decidió.
 
-**Estado:** Fase 1 (cuestionario y diagnóstico) terminada. Fase 2 (color, tipografía, voz y kit) en curso: motor de color listo.
+**Estado:** Fase 1 (cuestionario y diagnóstico) terminada. Fase 2 (color, tipografía, voz y kit) en curso: laboratorio de color listo.
 
 ## Comandos
 
@@ -15,7 +15,7 @@ El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el 
 | `npm run typecheck` | TypeScript estricto sin emitir. |
 | `npm run build` | Typecheck + build de producción en `dist/` (incluye `sw.js` para uso sin conexión). |
 | `npm run preview` | Sirve `dist/` en http://localhost:4173 |
-| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright, incluida la parte sin conexión. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
+| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright, incluidos el laboratorio de color y la parte sin conexión. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
 | `npm run efectos` | Regenera `docs/efectos-calibrables.md` desde `questions.json`. |
 
 ## Pila
@@ -50,12 +50,13 @@ src/
     cvd.ts              Simulación de daltonismo y escala de grises
   i18n/es.json          Todos los textos de la interfaz; los que hablan a la persona llevan { tu, usted }
   store/                Zustand (proyectos, ajustes), guardado seguro, importar/exportar JSON, useAnalisis
-  app/                  App (rutas), Layout, ProyectoLayout (pasos), Ajustes, Fase2 (pantallas pendientes)
+  app/                  App (rutas), Layout, ProyectoLayout (pasos), Ajustes, Fase2 (tipografía y kit, pendientes)
   features/
     projects/           Inicio (lista, importar, exportar, eliminar) y Configuración
     questionnaire/      Cuestionario, entradas por tipo de pregunta, pares visuales SVG, selector de color, vista previa
     studio/             Panel de puntajes en vivo (modo Estudio)
     diagnosis/          Radar SVG, personaje de fondo, prisma de Kapferer, tensiones, pendientes
+    color-lab/          Laboratorio de color: mapa, propuestas, detalle editable, contraste, daltonismo, bocetos SVG y comparador
     export/             Descarga de JSON y pantalla Exportar
   ui/                   Componentes base e íconos SVG
 scripts/sinConexion.ts  Plugin de Vite que genera sw.js con la lista de archivos del build
@@ -137,3 +138,17 @@ Interpretaciones (valores iniciales calibrables, todos en `src/engine/palette.ts
 - **Mockups con espacios legales:** alimentos (INVIMA, tabla nutricional y sellos, con aviso de verificar la norma vigente),
   turismo (RNT), cosméticos (NSO), social o público (logos de entidades financiadoras).
 - **Ajustes:** logo del consultor para el pie del PDF.
+- **Principal y texto:** si los ajustes de E2 dejan el principal sin 4.5:1 con el neutro que la familia le pone encima, el principal
+  devuelve lo mínimo de luminosidad (hasta 0.12). Así se conserva el diseño de la familia sin llevar los neutros a negro o blanco.
+
+## Laboratorio de color (pantalla)
+
+- El análisis (`analizar` en `src/store/useAnalisis.ts`) calcula `color.objetivo` y `color.propuestas` en cada cambio; no se guardan.
+  Se guarda solo lo que decide la persona: `objetivoManual`, `edicionesColor` y `propuestaElegidaId` (acciones `moverObjetivo`,
+  `fijarColor`, `otraOpcion`, `elegirPropuesta` del store). Exportar e importar los conserva y valida.
+- El mapa se arrastra con el puntero; tres deslizadores (temperatura, firmeza, intensidad) hacen lo mismo con teclado.
+- El detalle muestra la propuesta elegida o, si no hay, la recomendada. «Ver los colores como» simula daltonismo y grises en
+  el detalle, la matriz y los bocetos.
+- Los bocetos usan el tono «para letras» cuando un color de marca va como texto sobre el neutro claro, y el neutro más legible
+  sobre cada fondo. Los espacios legales salen del nicho (`colombia`/`colombiaUsted` en `niches.json`).
+- «Ajustar» desde un resultado lleva a la pregunta con `?volver=color` (o diagnostico, tipografia, kit) y regresa allí.

@@ -236,6 +236,8 @@ export interface NichoDef {
   errores: string;
   familiasAfinesTexto: string;
   colombia?: string;
+  /** El mismo texto conjugado en usted. */
+  colombiaUsted?: string;
   fuentes?: { texto: string; url: string }[];
   indicadores: string;
 }

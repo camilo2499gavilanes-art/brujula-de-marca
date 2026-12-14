@@ -250,6 +250,15 @@ export function adaptar(familia: FamiliaPaleta, ctx: ContextoColor, estrategia: 
   // 8. Criterio 3: los pares que se recomiendan para texto (neutro oscuro sobre neutro claro, y un neutro sobre el
   //    principal) llegan a 4.5:1. Si no, se mueve lo mínimo la luminosidad de un neutro libre: el oscuro solo se
   //    oscurece y el claro solo se aclara, así el otro par nunca empeora.
+  // Primero se cuida el diseño de la familia: si los ajustes de E2 dejaron el principal sin 4.5:1 con el neutro que
+  // la familia le pone encima, el principal devuelve lo mínimo de luminosidad (los ajustes son "hasta 0.08").
+  if (!fijos.principal) {
+    const texto = c[familia.textoSobrePrincipal];
+    if (contraste(texto, c.principal) < MINIMO_TEXTO) {
+      const ajustado = moverLHastaCumplir(c.principal, texto, aOk(texto).l > aOk(c.principal).l ? -1 : 1, LIMITE_L_PRINCIPAL);
+      if (ajustado) c.principal = ajustado;
+    }
+  }
   if (contraste(c.neutro_oscuro, c.neutro_claro) < MINIMO_TEXTO) {
     for (const rol of NEUTROS) {
       if (fijos[rol]) continue;
@@ -273,26 +282,33 @@ export const textoSobre = (c: Record<Rol, string>): 'neutro_oscuro' | 'neutro_cl
   contraste(c.neutro_claro, c.principal) >= contraste(c.neutro_oscuro, c.principal) ? 'neutro_claro' : 'neutro_oscuro';
 
 /**
- * Variante del neutro (mismo tono y croma) que llega a 4.5:1 contra `otro` con el menor cambio de luminosidad:
- * el neutro oscuro solo baja y el claro solo sube. Null si ni en el extremo (negro o blanco) llega.
+ * Mueve la luminosidad OKLCH de un color (mismo tono y croma) en una dirección, lo mínimo para llegar a 4.5:1
+ * contra `otro`, sin pasar de `limite`. Null si ni en el límite llega.
  */
-export function neutroQueCumple(hex: string, otro: string, rol: Rol): string | null {
+export function moverLHastaCumplir(hex: string, otro: string, direccion: -1 | 1, limite = 1): string | null {
   if (contraste(hex, otro) >= MINIMO_TEXTO) return hex;
   const o = aOk(hex);
-  const extremo = rol === 'neutro_oscuro' ? 0 : 1;
-  if (contraste(aHex({ ...o, l: extremo }), otro) < MINIMO_TEXTO) return null;
-  let cumple = extremo, falla = o.l;
+  const fin = Math.min(1, Math.max(0, o.l + direccion * limite));
+  if (contraste(aHex({ ...o, l: fin }), otro) < MINIMO_TEXTO) return null;
+  let cumple = fin, falla = o.l;
   for (let i = 0; i < 30; i++) {
     const medio = (cumple + falla) / 2;
     if (contraste(aHex({ ...o, l: medio }), otro) >= MINIMO_TEXTO) cumple = medio; else falla = medio;
   }
+  // El paso a HEX redondea: si quedó justo por debajo, se corre un poco más.
   let candidato = aHex({ ...o, l: cumple });
   for (let paso = 0; paso < 40 && contraste(candidato, otro) < MINIMO_TEXTO; paso++) {
-    cumple = extremo === 0 ? Math.max(0, cumple - 0.005) : Math.min(1, cumple + 0.005);
+    cumple = Math.min(1, Math.max(0, cumple + direccion * 0.005));
     candidato = aHex({ ...o, l: cumple });
   }
-  return contraste(candidato, otro) >= MINIMO_TEXTO ? candidato : (extremo === 0 ? '#000000' : '#FFFFFF');
+  return contraste(candidato, otro) >= MINIMO_TEXTO ? candidato : null;
 }
+
+/** Variante del neutro que llega a 4.5:1 contra `otro`: el neutro oscuro solo baja y el claro solo sube. */
+export const neutroQueCumple = (hex: string, otro: string, rol: Rol) => moverLHastaCumplir(hex, otro, rol === 'neutro_oscuro' ? -1 : 1);
+
+/** Cuánto puede devolverse la luminosidad del principal para conservar el texto que la familia le pone encima. */
+export const LIMITE_L_PRINCIPAL = 0.12;
 
 function armarPropuesta(
   estrategia: Estrategia, elegido: PuntajeFamilia, ctx: ContextoColor, comun: ReturnType<typeof colorComunDelSector>,

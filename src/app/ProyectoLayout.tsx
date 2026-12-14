@@ -11,7 +11,7 @@ const PASOS: { ruta: string; clave: string; fase2?: boolean }[] = [
   { ruta: 'configuracion', clave: 'pasos.configuracion' },
   { ruta: 'preguntas', clave: 'pasos.preguntas' },
   { ruta: 'diagnostico', clave: 'pasos.diagnostico' },
-  { ruta: 'color', clave: 'pasos.color', fase2: true },
+  { ruta: 'color', clave: 'pasos.color' },
   { ruta: 'tipografia', clave: 'pasos.tipografia', fase2: true },
   { ruta: 'kit', clave: 'pasos.kit', fase2: true },
   { ruta: 'exportar', clave: 'pasos.exportar' },

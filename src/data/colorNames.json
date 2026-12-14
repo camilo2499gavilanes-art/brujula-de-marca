@@ -146,5 +146,9 @@
   {
     "nombre": "Ocre",
     "hex": "#B08D57"
+  },
+  {
+    "nombre": "Ocre oscuro",
+    "hex": "#926200"
   }
 ]

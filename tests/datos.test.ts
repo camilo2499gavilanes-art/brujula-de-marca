@@ -82,6 +82,13 @@ describe('banco de preguntas', () => {
     expect(d6.opciones!.find((o) => o.id === 'exclusivo')!.efectos).toMatchObject({ personalidad: { sofisticacion: 3 }, mapa: { y: 0.3, croma: -0.2 } });
   });
 
+  it('los textos legales de Colombia por nicho traen su versión en usted', () => {
+    for (const n of NICHOS.filter((x) => x.colombia)) {
+      expect(n.colombiaUsted, n.id).toBeTruthy();
+      expect(n.colombiaUsted, n.id).not.toMatch(/\b(reserva|verifica|vendes|tienes|puedes)\b/);
+    }
+  });
+
   it('los ejemplos por nicho cubren los 15 nichos', () => {
     for (const p of PREGUNTAS) {
       if (!p.ejemplosPorNicho) continue;

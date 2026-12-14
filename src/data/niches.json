@@ -35,6 +35,7 @@
     "errores": "no dejar espacio para la información obligatoria y usar demasiados colores por referencia.",
     "indicadores": "rotación en el punto de venta, reconocimiento en estante y recompra.",
     "colombia": "reserva espacio para el registro, permiso o notificación sanitaria del INVIMA, la tabla nutricional y los sellos octagonales negros de advertencia cuando apliquen (Resolución 810 de 2021, modificada por la Resolución 2492 de 2022). En 2026 MinSalud publicó un proyecto que las reemplazaría: verifica la norma vigente antes de imprimir.",
+    "colombiaUsted": "reserve espacio para el registro, permiso o notificación sanitaria del INVIMA, la tabla nutricional y los sellos octagonales negros de advertencia cuando apliquen (Resolución 810 de 2021, modificada por la Resolución 2492 de 2022). En 2026 MinSalud publicó un proyecto que las reemplazaría: verifique la norma vigente antes de imprimir.",
     "fuentes": [
       {
         "texto": "Resolución 810 de 2021",
@@ -100,6 +101,7 @@
     "errores": "copiar la estética de la competencia y usar filtros que prometen más de lo real.",
     "indicadores": "ocupación de la agenda, ticket promedio y clientes recurrentes.",
     "colombia": "si vendes cosméticos de marca propia, necesitan Notificación Sanitaria Obligatoria ante el INVIMA, bajo la Decisión Andina 833 de 2018.",
+    "colombiaUsted": "si vende cosméticos de marca propia, necesitan Notificación Sanitaria Obligatoria ante el INVIMA, bajo la Decisión Andina 833 de 2018.",
     "fuentes": [
       {
         "texto": "Notificación Sanitaria Obligatoria ante el INVIMA",
@@ -196,6 +198,7 @@
     "errores": "que cada pieza parezca de una marca distinta.",
     "indicadores": "asistencia, boletas vendidas, alcance y comunidad.",
     "colombia": "con financiación pública, el manual de imagen de la entidad define qué logos van y dónde; reserva ese espacio desde el diseño.",
+    "colombiaUsted": "con financiación pública, el manual de imagen de la entidad define qué logos van y dónde; reserve ese espacio desde el diseño.",
     "fuentes": []
   },
   {
@@ -216,6 +219,7 @@
     "errores": "fotos que no corresponden al lugar y promesas que la experiencia no cumple.",
     "indicadores": "reservas directas, calificación promedio y ocupación.",
     "colombia": "el Registro Nacional de Turismo es obligatorio y su número debe ir en toda la publicidad del prestador; la plantilla de piezas debe tener ese campo.",
+    "colombiaUsted": "el Registro Nacional de Turismo es obligatorio y su número debe ir en toda la publicidad del prestador; la plantilla de piezas debe tener ese campo.",
     "fuentes": [
       {
         "texto": "Registro Nacional de Turismo",
@@ -241,6 +245,7 @@
     "errores": "decir \"sostenible\" sin pruebas y usar sellos de certificación que no se tienen.",
     "indicadores": "ventas por canal, precio frente al promedio del mercado y clientes recurrentes.",
     "colombia": "si es alimento empacado, aplican las mismas reglas de etiquetado del nicho 2.",
+    "colombiaUsted": "si es alimento empacado, aplican las mismas reglas de etiquetado del nicho 2.",
     "fuentes": []
   },
   {
@@ -296,6 +301,7 @@
     "errores": "piezas que compiten con el logo de la entidad, letra pequeña y jerga institucional.",
     "indicadores": "participación, alcance y percepción de la comunidad.",
     "colombia": "el manual de imagen de la entidad financiadora manda sobre logos y colores; la marca del programa debe convivir con él.",
+    "colombiaUsted": "el manual de imagen de la entidad financiadora manda sobre logos y colores; la marca del programa debe convivir con él.",
     "fuentes": []
   }
 ]

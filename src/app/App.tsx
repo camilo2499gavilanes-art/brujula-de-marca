@@ -8,6 +8,7 @@ import { Configuracion } from '../features/projects/Configuracion';
 import { Cuestionario, IrAPrimeraPendiente } from '../features/questionnaire/Cuestionario';
 import { Diagnostico } from '../features/diagnosis/Diagnostico';
 import { Exportar } from '../features/export/Exportar';
+import { LaboratorioColor } from '../features/color-lab/LaboratorioColor';
 
 // HashRouter: funciona en GitHub Pages y abriendo el archivo sin servidor que reescriba rutas.
 export function App() {
@@ -24,7 +25,7 @@ export function App() {
             <Route path="preguntas" element={<IrAPrimeraPendiente />} />
             <Route path="preguntas/:pid" element={<Cuestionario />} />
             <Route path="diagnostico" element={<Diagnostico />} />
-            <Route path="color" element={<Fase2 pantalla="color" />} />
+            <Route path="color" element={<LaboratorioColor />} />
             <Route path="tipografia" element={<Fase2 pantalla="tipografia" />} />
             <Route path="kit" element={<Fase2 pantalla="kit" />} />
             <Route path="exportar" element={<Exportar />} />

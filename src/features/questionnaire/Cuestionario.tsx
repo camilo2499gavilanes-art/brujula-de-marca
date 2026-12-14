@@ -25,11 +25,15 @@ export function Cuestionario() {
   return <PantallaPregunta key={pid} pid={pid} />;
 }
 
+const VOLVER_PERMITIDO = ['diagnostico', 'color', 'tipografia', 'kit'] as const;
+
 function PantallaPregunta({ pid }: { pid: string }) {
   const t = useT();
   const navegar = useNavigate();
   const [params] = useSearchParams();
-  const volverADiagnostico = params.get('volver') === 'diagnostico';
+  // "Ajustar" desde un resultado vuelve a la pantalla de donde salió.
+  const volverA = VOLVER_PERMITIDO.find((v) => v === params.get('volver'));
+  
   const { proyecto, analisis } = useProyecto();
   const responder = useApp((s) => s.responder);
   const marcarNoSe = useApp((s) => s.marcarNoSe);
@@ -63,7 +67,8 @@ function PantallaPregunta({ pid }: { pid: string }) {
     // Guardados implícitos: un deslizador sin mover queda en el centro; una lista múltiple vacía significa "ninguna".
     if (!respuesta && p.tipo === 'deslizador') cambiar(Object.fromEntries((p.deslizadores ?? []).map((d) => [d.id, 4])));
     if (!respuesta && p.tipo === 'multiple') cambiar([]);
-    if (volverADiagnostico || !siguiente) navegar('../diagnostico');
+    if (volverA) navegar(`../${volverA}`);
+    else if (!siguiente) navegar('../diagnostico');
     else navegar(`../preguntas/${siguiente.id}`);
   }
 
@@ -121,12 +126,12 @@ function PantallaPregunta({ pid }: { pid: string }) {
         </section>
 
         <nav aria-label={t('pasos.preguntas')} className="flex flex-wrap items-center justify-between gap-3 border-t border-borde-suave pt-5">
-          {anterior && !volverADiagnostico
+          {anterior && !volverA
             ? <BotonLink to={`../preguntas/${anterior.id}`}><IconoFlechaIzq /> {t('cuestionario.anterior')}</BotonLink>
             : <span />}
           <div className="flex flex-wrap gap-3">
             <Boton variante="primario" onClick={avanzar}>
-              {volverADiagnostico ? t('cuestionario.volverDiagnostico') : siguiente ? t('cuestionario.siguiente') : t('cuestionario.verDiagnostico')} <IconoFlechaDer />
+              {volverA ? t(`cuestionario.volver.${volverA}`) : siguiente ? t('cuestionario.siguiente') : t('cuestionario.verDiagnostico')} <IconoFlechaDer />
             </Boton>
           </div>
         </nav>

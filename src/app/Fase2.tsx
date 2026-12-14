@@ -1,7 +1,7 @@
 import { useT } from './contexto';
 import { Aviso, BotonLink, Titulo } from '../ui/componentes';
 
-export function Fase2({ pantalla }: { pantalla: 'color' | 'tipografia' | 'kit' }) {
+export function Fase2({ pantalla }: { pantalla: 'tipografia' | 'kit' }) {
   const t = useT();
   return (
     <div className="max-w-2xl">

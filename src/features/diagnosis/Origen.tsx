@@ -4,9 +4,9 @@ import { useProyecto, useT } from '../../app/contexto';
 import { preguntaPorId } from '../../data';
 import { BotonLink } from '../../ui/componentes';
 
-export const rutaAjuste = (idProyecto: string, pregunta: string) => `/p/${idProyecto}/preguntas/${pregunta}?volver=diagnostico`;
+export const rutaAjuste = (idProyecto: string, pregunta: string, volver = 'diagnostico') => `/p/${idProyecto}/preguntas/${pregunta}?volver=${volver}`;
 
-export function Origen({ preguntas, supuestas = [] }: { preguntas: string[]; supuestas?: string[] }) {
+export function Origen({ preguntas, supuestas = [], volver = 'diagnostico' }: { preguntas: string[]; supuestas?: string[]; volver?: string }) {
   const t = useT();
   const { proyecto } = useProyecto();
   if (preguntas.length === 0) return null;
@@ -18,13 +18,13 @@ export function Origen({ preguntas, supuestas = [] }: { preguntas: string[]; sup
         <ul className="mt-1 list-disc pl-5">
           {preguntas.map((id) => (
             <li key={id}>
-              <Link to={rutaAjuste(proyecto.id, id)} className="inline-block py-2">{id} · {preguntaPorId.get(id)?.titulo}</Link>
+              <Link to={rutaAjuste(proyecto.id, id, volver)} className="inline-block py-2">{id} · {preguntaPorId.get(id)?.titulo}</Link>
               {supuestas.includes(id) && <span className="text-texto-suave"> ({t('diagnostico.supuesto')})</span>}
             </li>
           ))}
         </ul>
       </details>
-      <BotonLink to={rutaAjuste(proyecto.id, preguntas[0])} variante="fantasma" className="-ml-2" aria-label={t('diagnostico.ajustarPregunta', { pregunta: `${preguntas[0]} · ${preguntaPorId.get(preguntas[0])?.titulo ?? ''}` })}>
+      <BotonLink to={rutaAjuste(proyecto.id, preguntas[0], volver)} variante="fantasma" className="-ml-2" aria-label={t('diagnostico.ajustarPregunta', { pregunta: `${preguntas[0]} · ${preguntaPorId.get(preguntas[0])?.titulo ?? ''}` })}>
         {t('diagnostico.ajustar')}
       </BotonLink>
     </div>

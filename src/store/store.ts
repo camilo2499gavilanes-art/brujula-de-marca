@@ -1,7 +1,7 @@
 // Estado de la app: proyectos y ajustes, persistidos en localStorage en cada cambio.
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { VERSION_ESQUEMA, type Duracion, type Modo, type ProyectoGuardado } from '../types';
+import { VERSION_ESQUEMA, type Duracion, type Estrategia, type Modo, type ProyectoGuardado, type PuntoMapa, type Rol } from '../types';
 import { almacenamientoSeguro } from './almacenamiento';
 
 export type Tema = 'sistema' | 'claro' | 'oscuro';
@@ -34,6 +34,13 @@ interface EstadoApp {
   importarProyecto: (p: ProyectoGuardado, nombreCopia: (n: string) => string) => string;
   mantenerContradiccion: (id: string, contradiccionId: string, mantener: boolean) => void;
   cambiarAjustes: (cambios: Partial<Ajustes>) => void;
+  /** Mueve la marca en el mapa de color; sin punto vuelve al calculado. */
+  moverObjetivo: (id: string, punto?: PuntoMapa) => void;
+  /** Fija (bloquea) un color de una propuesta con su valor; con null lo libera. */
+  fijarColor: (id: string, estrategia: Estrategia, rol: Rol, hex: string | null) => void;
+  /** Pasa a la siguiente familia candidata de esa estrategia, conservando los colores fijados. */
+  otraOpcion: (id: string, estrategia: Estrategia) => void;
+  elegirPropuesta: (id: string, estrategia: Estrategia) => void;
 }
 
 export function nuevoId(): string {
@@ -132,6 +139,32 @@ export const useApp = create<EstadoApp>()(
       },
 
       cambiarAjustes: (cambios) => set((s) => ({ ajustes: { ...s.ajustes, ...cambios } })),
+
+      moverObjetivo: (id, punto) => {
+        if (!get().proyectos[id]) return;
+        get().actualizarProyecto(id, { objetivoManual: punto ? { ...punto } : undefined });
+      },
+
+      fijarColor: (id, estrategia, rol, hex) => {
+        const p = get().proyectos[id];
+        if (!p) return;
+        const edicion = p.edicionesColor?.[estrategia] ?? { bloqueados: {}, variante: 0 };
+        const bloqueados = { ...edicion.bloqueados };
+        if (hex) bloqueados[rol] = hex.toUpperCase(); else delete bloqueados[rol];
+        get().actualizarProyecto(id, { edicionesColor: { ...p.edicionesColor, [estrategia]: { ...edicion, bloqueados } } });
+      },
+
+      otraOpcion: (id, estrategia) => {
+        const p = get().proyectos[id];
+        if (!p) return;
+        const edicion = p.edicionesColor?.[estrategia] ?? { bloqueados: {}, variante: 0 };
+        get().actualizarProyecto(id, { edicionesColor: { ...p.edicionesColor, [estrategia]: { ...edicion, variante: edicion.variante + 1 } } });
+      },
+
+      elegirPropuesta: (id, estrategia) => {
+        if (!get().proyectos[id]) return;
+        get().actualizarProyecto(id, { propuestaElegidaId: estrategia });
+      },
     }),
     {
       name: 'brujula-de-marca',

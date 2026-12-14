@@ -368,6 +368,18 @@ describe('criterio 3: contraste de los pares recomendados para texto', () => {
     expect(p.avisos.some((a) => a.texto.includes('neutros'))).toBe(true);
   });
 
+  it('los ajustes de E2 conservan el texto que cada familia pone sobre su principal, sin tocar los neutros', () => {
+    const extremos = [{ tranquila_energica: 7, cercana_exclusiva: 1 }, { tranquila_energica: 7, cercana_exclusiva: 7 }, { tranquila_energica: 1, cercana_exclusiva: 1 }];
+    for (const e2 of extremos) {
+      for (const f of PALETAS) {
+        const a = adaptar(f, contexto(resp(r('E2', e2))), 'equilibrio');
+        expect(contraste(a.colores[f.textoSobrePrincipal], a.colores.principal), `${f.id} ${JSON.stringify(e2)}`).toBeGreaterThanOrEqual(4.5);
+        // Los neutros solo cambian por el teñido (misma luminosidad, ± redondeo).
+        for (const rol of ['neutro_oscuro', 'neutro_claro'] as Rol[]) expect(Math.abs(aOk(a.colores[rol]).l - aOk(f.colores[rol]).l), `${f.id} ${rol}`).toBeLessThan(0.01);
+      }
+    }
+  });
+
   it('el neutro se ajusta lo mínimo: el oscuro solo baja y el claro solo sube', () => {
     const verde = '#008952';
     const oscuro = neutroQueCumple('#19241D', verde, 'neutro_oscuro');
@@ -449,6 +461,13 @@ describe('textos del motor de color', () => {
       ...['diferenciaD2', 'diferenciaNicho', 'diferenciaGris', 'diferenciaFijo', 'diferenciaSinDatos'].map((k) => `color.estrategia.${k}`),
       ...['sector', 'sectorEncajar', 'sectorDestacar'].map((k) => `color.objetivo.${k}`),
       ...['calida', 'templada', 'fria', 'suave', 'media', 'firme', 'grisacea', 'intermedia', 'viva'].map((k) => `color.zona.${k}`),
+      // Pantalla del laboratorio
+      ...(['principal', 'secundario', 'acento', 'neutro_oscuro', 'neutro_claro'] as const).map((r) => `color.rol.${r}`),
+      ...['obligatorio', 'favorito', 'bloqueado'].map((k) => `color.lab.fijo.${k}`),
+      ...['AAA', 'AA', 'AA_grande', 'falla'].map((k) => `color.lab.niveles.${k}`),
+      ...['luminosidad', 'croma', 'tono', 'fijar', 'liberar', 'fijarAria', 'liberarAria', 'editar', 'cerrarEditor'].map((k) => `color.lab.${k}`),
+      ...['tarjeta', 'post', 'historia', 'web', 'etiqueta', 'fachada', 'camiseta', 'boton'].map((k) => `color.mockup.nombre.${k}`),
+      ...['diagnostico', 'color', 'tipografia', 'kit'].map((k) => `cuestionario.volver.${k}`),
     ];
     expect(claves.filter((c) => !existeClave(c))).toEqual([]);
   });
