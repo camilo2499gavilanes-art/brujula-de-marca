@@ -1,0 +1,236 @@
+// Recorrido Exprés completo en un navegador real (Playwright + Chromium):
+// bienvenida → configuración → 20 preguntas → diagnóstico → exportar JSON → recarga SIN CONEXIÓN.
+// Uso: npm run build && npm run e2e   (levanta `vite preview` solo y lo apaga al terminar)
+// Capturas en tests/e2e/capturas/ (ignoradas por git).
+import { spawn } from 'node:child_process';
+import { mkdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium } = require('playwright');
+const raiz = fileURLToPath(new URL('../..', import.meta.url));
+const capturas = fileURLToPath(new URL('./capturas/', import.meta.url));
+mkdirSync(capturas, { recursive: true });
+
+const PUERTO = 4179;
+const BASE = `http://localhost:${PUERTO}/`;
+const ancho = process.argv.includes('--movil') ? { width: 390, height: 844 } : { width: 1280, height: 900 };
+
+const servidor = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PUERTO), '--strictPort'], { cwd: raiz, stdio: 'pipe' });
+const listo = new Promise((ok, mal) => {
+  servidor.stdout.on('data', (d) => { if (String(d).includes(String(PUERTO))) ok(); });
+  servidor.on('exit', (c) => mal(new Error(`vite preview terminó (${c})`)));
+  setTimeout(() => mal(new Error('vite preview no arrancó')), 20000);
+});
+
+const pasos = [];
+const ok = (texto) => { pasos.push(texto); console.log(`  ✓ ${texto}`); };
+const errores = [];
+let navegador;
+
+async function principal() {
+  await listo;
+  navegador = await chromium.launch();
+  const contexto = await navegador.newContext({ viewport: ancho, deviceScaleFactor: 1, acceptDownloads: true });
+  const page = await contexto.newPage();
+  page.setDefaultTimeout(8000);
+  globalThis.__pagina = page;
+  page.on('pageerror', (e) => errores.push(`pageerror: ${e.message}`));
+  page.on('console', (m) => { if (m.type() === 'error') errores.push(`console: ${m.text()}`); });
+  page.on('requestfailed', (r) => errores.push(`requestfailed: ${r.url()} ${r.failure()?.errorText}`));
+  const foto = (n) => page.screenshot({ path: `${capturas}${n}.png`, fullPage: true });
+  const main = page.locator('main');
+
+  // 1. Bienvenida
+  await page.goto(BASE);
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await foto('01-inicio');
+  ok('La bienvenida carga');
+  await page.evaluate(() => navigator.serviceWorker?.ready);
+  ok('El service worker queda activo después de la primera carga');
+
+  // 2. Configuración (trato usted para probar la conjugación)
+  await page.getByRole('link', { name: 'Nueva marca' }).click();
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await main.getByRole('alert').waitFor();
+  ok('Sin sector, el formulario avisa con texto y no avanza');
+  await page.locator('#nombre').fill('Café La Montaña');
+  const marcar = (sel) => page.locator(sel).locator('xpath=ancestor::label[1]').click();
+  await marcar('input[name="nicho"][value="agro_natural"]');
+  await page.locator('input[name="etapa"]').nth(1).locator('xpath=ancestor::label[1]').click(); // marca nueva
+  await page.locator('input[name="trato"]').nth(1).locator('xpath=ancestor::label[1]').click(); // usted
+  await foto('02-configuracion');
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await page.waitForURL(/preguntas\/B1/);
+  ok('Configuración guardada; arranca en B1 (A1–A3 ya quedan respondidas)');
+
+  // 3. Las preguntas del Exprés
+  const textarea = (txt) => main.locator('textarea').first().fill(txt);
+  const chips = async (grupo, n) => { const l = main.locator('[role="group"]').nth(grupo).locator('label'); for (let i = 0; i < n; i++) await l.nth(i).click(); };
+  const radio = (i) => main.locator('[role="radiogroup"] label').nth(i).click();
+  const responder = {
+    B1: () => textarea('Llevamos café de nuestra finca en Caldas a las casas de la ciudad, tostado cada semana.'),
+    B3: () => textarea('Que el café de origen se tome en cada casa colombiana, no solo afuera.'),
+    B4: () => textarea('Mi abuelo sembró los primeros cafetos en 1968 y yo heredé su finca.'),
+    B5: async () => {
+      await chips(0, 3);
+      // Se intenta avanzar sin frases: debe aparecer el error de validación.
+      await page.getByRole('button', { name: /Siguiente/ }).click();
+      await page.locator('#errores-pregunta').waitFor();
+      ok('B5: sin la frase de cada valor, aparece el error y no avanza');
+      const campos = main.locator('ul input');
+      for (let i = 0; i < await campos.count(); i++) await campos.nth(i).fill('Lo mostramos en cada visita a la finca');
+    },
+    C1: async () => { await chips(0, 2); await textarea('Familias jóvenes de Manizales que cuidan lo que compran'); },
+    C3: async () => {
+      await page.getByRole('button', { name: 'Aún no lo sé' }).click();
+      await main.getByRole('status').filter({ hasText: 'Aún no lo sé' }).waitFor();
+      ok('C3: «Aún no lo sé» queda marcado como pendiente');
+    },
+    D1: async () => {
+      const campos = main.locator('input:not([type])');
+      await campos.nth(0).fill('Café Juan Valdez');
+      await campos.nth(1).fill('Está en todas partes');
+      await campos.nth(2).fill('Se siente lejano');
+    },
+    D3: async () => { const r = main.locator('input[type="range"]').first(); await r.focus(); await page.keyboard.press('End'); },
+    D4: async () => {
+      const campos = main.locator('input:not([type])');
+      await campos.nth(0).fill('café de finca');
+      await campos.nth(1).fill('tuesta cada lote el día que lo despacha');
+      await main.getByText('No', { exact: true }).first().click();
+    },
+    D6: () => radio(0), // más económico
+    E2: async () => {
+      const r = main.locator('input[type="range"][id$="cercana_exclusiva"]'); await r.focus(); await page.keyboard.press('End'); // muy exclusiva (choca con «más económico»)
+      const c = main.locator('input[type="range"][id$="tranquila_energica"]'); await c.focus(); await page.keyboard.press('Home');
+    },
+    E3: async () => { await chips(0, 3); const no = main.locator('[role="group"]').nth(1).locator('label:not(:has(input:disabled))'); for (let i = 0; i < 3; i++) await no.nth(i).click(); },
+    E4: async () => { const b = main.locator('ul button[aria-pressed]'); await b.nth(0).click(); await b.nth(1).click(); },
+    F1: () => chips(0, 3),
+    F2: () => chips(0, 2),
+    F4: async () => {
+      await main.locator('fieldset').first().locator('input:not([type])').fill('#6B3E26');
+      await main.locator('fieldset').first().getByRole('button', { name: 'Agregar', exact: true }).click();
+    },
+    G1: () => radio(1), // usted
+  };
+
+  const vistas = new Set();
+  let mitad = false;
+  for (let vuelta = 0; vuelta < 40; vuelta++) {
+    const url = page.url();
+    if (/diagnostico/.test(url)) break;
+    const pid = url.match(/preguntas\/([A-I]\d+)/)?.[1];
+    if (!pid) throw new Error(`URL inesperada: ${url}`);
+    if (vistas.has(pid)) throw new Error(`La pregunta ${pid} no avanzó`);
+    vistas.add(pid);
+    await page.getByRole('heading', { level: 1 }).waitFor();
+    if (await main.getByText(/por la mitad/).count()) mitad = true;
+    if (responder[pid]) await responder[pid]();
+    if (pid === 'E4') await foto('04-pregunta-E4');
+    if (pid === 'B5') await foto('03-pregunta-B5');
+    await page.getByRole('button', { name: /Siguiente|Ver diagnóstico/ }).click();
+    await page.waitForURL((u) => u.href !== url);
+  }
+  ok(`Respondidas ${vistas.size} pantallas del Exprés: ${[...vistas].join(', ')}`);
+  if (mitad) ok('Aparece el mensaje de mitad del recorrido');
+
+  // 4. Diagnóstico
+  await page.getByRole('heading', { level: 1, name: 'Diagnóstico' }).waitFor();
+  const radar = await main.getByRole('img', { name: /Radar de personalidad/ }).getAttribute('aria-label');
+  ok(`Radar: ${radar}`);
+  const principal = await main.locator('article').first().locator('h3').textContent();
+  ok(`Personaje de fondo principal: ${principal}`);
+  const tensiones = await main.getByRole('button', { name: 'Mantener' }).count();
+  ok(`Tensiones detectadas: ${tensiones}`);
+  await foto('05-diagnostico');
+  if (tensiones > 0) {
+    await main.getByRole('button', { name: 'Mantener' }).first().click();
+    await main.getByText(/mantenerla a propósito/).waitFor();
+    ok('«Mantener» guarda la decisión');
+  }
+  if (await main.getByText('C3 · ').count()) ok('C3 aparece en tareas pendientes');
+  if (await main.getByText(/Supuestos del modo Exprés/).count()) ok('Los supuestos del nicho se listan');
+
+  // Cambiar una respuesta actualiza el diagnóstico sin recargar (criterio 2)
+  const antes = radar;
+  await page.goto(page.url().replace('diagnostico', 'preguntas/E2?volver=diagnostico'));
+  const r = main.locator('input[type="range"][id$="seria_divertida"]'); await r.focus(); await page.keyboard.press('End');
+  await page.getByRole('button', { name: 'Volver al diagnóstico' }).click();
+  const despues = await main.getByRole('img', { name: /Radar de personalidad/ }).getAttribute('aria-label');
+  if (antes === despues) throw new Error('El radar no cambió al ajustar E2');
+  ok(`Ajustar E2 desde el diagnóstico cambia el radar: ${despues}`);
+
+  // 5. Exportar
+  await page.getByRole('link', { name: /Exportar/ }).first().click();
+  const [descarga] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar JSON' }).click()]);
+  const json = JSON.parse(readFileSync(await descarga.path(), 'utf8'));
+  if (json.proyecto?.nombre !== 'Café La Montaña' && json.nombre !== 'Café La Montaña') throw new Error('El JSON no trae el proyecto');
+  ok(`JSON exportado: ${descarga.suggestedFilename()}`);
+  await foto('06-exportar');
+
+  // 6. Sin conexión (criterio 1): se apaga el servidor y la app debe seguir funcionando desde la caché.
+  servidor.kill();
+  await new Promise((r) => servidor.once('exit', r));
+  const caido = await fetch(BASE).then(() => false, () => true);
+  if (!caido) throw new Error('El servidor sigue respondiendo');
+  ok('Servidor apagado');
+  await page.goto(BASE);
+  await page.getByRole('heading', { level: 1 }).waitFor();
+  await main.getByText('Café La Montaña').first().waitFor();
+  ok('Sin conexión: la app recarga y el proyecto sigue ahí');
+  await page.getByRole('link', { name: 'Nueva marca' }).click();
+  await page.locator('#nombre').fill('Prueba sin red');
+  await marcar('input[name="nicho"][value="mascotas"]');
+  await page.locator('input[name="etapa"]').nth(0).locator('xpath=ancestor::label[1]').click();
+  await page.getByRole('button', { name: 'Empezar' }).click();
+  await page.waitForURL(/preguntas\/B1/);
+  await textarea('Prueba sin conexión');
+  await page.getByRole('button', { name: /Siguiente/ }).click();
+  await page.goto(page.url().replace(/preguntas\/.*/, 'diagnostico'));
+  await page.getByRole('heading', { level: 1, name: 'Diagnóstico' }).waitFor();
+  ok('Sin conexión: se crea otra marca, se responde y se ve el diagnóstico');
+  await page.reload();
+  await page.getByRole('heading', { level: 1, name: 'Diagnóstico' }).waitFor();
+  ok('Sin conexión: recargar en el diagnóstico conserva todo');
+
+  // 7. Modo Estudio: puntajes en vivo al lado de la pregunta (todavía sin conexión)
+  await page.getByRole('button', { name: 'Pasar a modo Estudio' }).click();
+  await page.goto(page.url().replace(/diagnostico.*/, 'preguntas/B1'));
+  await main.getByText('Puntajes en vivo').first().waitFor();
+  ok('Modo Estudio: el panel de puntajes en vivo aparece junto a la pregunta');
+  await foto('08-estudio');
+
+  // 8. Ajustes: ocultar Pasión la quita del radar
+  await page.getByRole('link', { name: 'Ajustes' }).click();
+  await page.getByLabel('Mostrar la dimensión Pasión').uncheck();
+  await page.goBack();
+  await page.goto(page.url().replace(/preguntas.*/, 'diagnostico'));
+  const sinPasion = await main.getByRole('img', { name: /Radar de personalidad/ }).getAttribute('aria-label');
+  if (/Pasión/.test(sinPasion)) throw new Error('Pasión sigue en el radar');
+  ok('Ajustes: al ocultar Pasión desaparece del radar');
+
+  // 9. Modo oscuro (captura de control)
+  await page.getByRole('button', { name: /Cambiar apariencia/ }).click();
+  await page.getByRole('button', { name: /Cambiar apariencia/ }).click();
+  await foto('07-diagnostico-oscuro');
+
+  await navegador.close();
+}
+
+try {
+  await principal();
+  const reales = errores.filter((e) => !/Failed to load resource/.test(e));
+  if (reales.length) { console.error('\nErrores en la consola del navegador:\n' + reales.join('\n')); process.exitCode = 1; }
+  else console.log(`\nRecorrido completo: ${pasos.length} comprobaciones, sin errores en consola. Capturas en tests/e2e/capturas/`);
+} catch (e) {
+  console.error('\n✗ Falló:', e.message);
+  await globalThis.__pagina?.screenshot({ path: `${capturas}error.png`, fullPage: true }).catch(() => {});
+  if (errores.length) console.error(errores.join('\n'));
+  process.exitCode = 1;
+} finally {
+  await navegador?.close().catch(() => {});
+  servidor.kill();
+}
