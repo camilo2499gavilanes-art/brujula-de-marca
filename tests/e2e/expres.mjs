@@ -166,7 +166,8 @@ async function principal() {
   // 5. Exportar
   await page.getByRole('link', { name: /Exportar/ }).first().click();
   const [descarga] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Descargar JSON' }).click()]);
-  const json = JSON.parse(readFileSync(await descarga.path(), 'utf8'));
+  const rutaJson = await descarga.path();
+  const json = JSON.parse(readFileSync(rutaJson, 'utf8'));
   if (json.proyecto?.nombre !== 'Café La Montaña' && json.nombre !== 'Café La Montaña') throw new Error('El JSON no trae el proyecto');
   ok(`JSON exportado: ${descarga.suggestedFilename()}`);
   await foto('06-exportar');
@@ -212,7 +213,25 @@ async function principal() {
   if (/Pasión/.test(sinPasion)) throw new Error('Pasión sigue en el radar');
   ok('Ajustes: al ocultar Pasión desaparece del radar');
 
-  // 9. Modo oscuro (captura de control)
+  // 9. Eliminar con confirmación en la tarjeta (Cancelar no borra; «Sí, eliminar» sí)
+  await page.goto(BASE);
+  await page.getByRole('button', { name: 'Eliminar Prueba sin red' }).click();
+  await page.getByRole('button', { name: 'Cancelar' }).click();
+  await main.getByRole('heading', { name: 'Prueba sin red' }).waitFor();
+  await page.getByRole('button', { name: 'Eliminar Prueba sin red' }).click();
+  await page.getByRole('button', { name: 'Sí, eliminar' }).click();
+  await main.getByRole('heading', { name: 'Prueba sin red' }).waitFor({ state: 'detached' });
+  ok('Eliminar pide confirmación en la tarjeta; Cancelar no borra');
+
+  // 10. Importar el JSON exportado: entra como copia y abre su diagnóstico
+  await main.locator('input[type="file"]').setInputFiles(rutaJson);
+  await page.getByRole('heading', { level: 1, name: 'Diagnóstico' }).waitFor();
+  await page.goto(BASE);
+  const copias = await main.getByRole('heading', { name: /Café La Montaña/ }).count();
+  if (copias !== 2) throw new Error(`Se esperaban 2 tarjetas de Café La Montaña y hay ${copias}`);
+  ok('Importar el JSON crea una copia y abre su diagnóstico');
+
+  // 11. Modo oscuro (captura de control)
   await page.getByRole('button', { name: /Cambiar apariencia/ }).click();
   await page.getByRole('button', { name: /Cambiar apariencia/ }).click();
   await foto('07-diagnostico-oscuro');

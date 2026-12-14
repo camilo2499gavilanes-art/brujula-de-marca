@@ -22,6 +22,8 @@ export function Inicio() {
   const importar = useApp((s) => s.importarProyecto);
   const archivo = useRef<HTMLInputElement>(null);
   const [mensaje, setMensaje] = useState<{ tipo: 'exito' | 'error'; texto: string } | null>(null);
+  // Confirmación dentro de la tarjeta (no window.confirm: algunos marcos la bloquean y no es accesible).
+  const [porEliminar, setPorEliminar] = useState<string | null>(null);
   const lista = Object.values(proyectos).sort((a, b) => b.actualizado.localeCompare(a.actualizado));
 
   async function alImportar(e: React.ChangeEvent<HTMLInputElement>) {
@@ -73,11 +75,20 @@ export function Inicio() {
                   <div className="mt-auto flex flex-wrap gap-2">
                     <BotonLink to={`/p/${p.id}/preguntas`} variante="primario" aria-label={t('inicio.abrirNombre', { nombre })}>{t('inicio.abrir')}</BotonLink>
                     <Boton onClick={() => descargarProyecto(p)}><IconoDescargar /> {t('inicio.exportar')}</Boton>
-                    <Boton variante="peligro" aria-label={t('inicio.eliminarNombre', { nombre })}
-                      onClick={() => { if (window.confirm(t('inicio.confirmarEliminar', { nombre }))) eliminar(p.id); }}>
+                    <Boton variante="peligro" aria-label={t('inicio.eliminarNombre', { nombre })} aria-expanded={porEliminar === p.id}
+                      onClick={() => setPorEliminar(porEliminar === p.id ? null : p.id)}>
                       <IconoBasura /> {t('inicio.eliminar')}
                     </Boton>
                   </div>
+                  {porEliminar === p.id && (
+                    <Aviso tipo="aviso" rol="alert">
+                      <p>{t('inicio.confirmarEliminar', { nombre })}</p>
+                      <div className="mt-3 flex flex-wrap gap-2">
+                        <Boton variante="peligro" onClick={() => { eliminar(p.id); setPorEliminar(null); }}>{t('inicio.confirmarSi')}</Boton>
+                        <Boton autoFocus onClick={() => setPorEliminar(null)}>{t('inicio.cancelar')}</Boton>
+                      </div>
+                    </Aviso>
+                  )}
                 </Tarjeta>
               );
             })}

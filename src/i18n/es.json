@@ -44,6 +44,8 @@
     "eliminar": "Eliminar",
     "eliminarNombre": "Eliminar {nombre}",
     "confirmarEliminar": { "tu": "¿Eliminar «{nombre}»? No se puede deshacer. Si quieres conservarlo, exporta antes el JSON.", "usted": "¿Eliminar «{nombre}»? No se puede deshacer. Si quiere conservarlo, exporte antes el JSON." },
+    "confirmarSi": "Sí, eliminar",
+    "cancelar": "Cancelar",
     "avance": "{respondidas} de {total} preguntas",
     "actualizado": "Actualizado el {fecha}",
     "sinNombre": "Marca sin nombre",
