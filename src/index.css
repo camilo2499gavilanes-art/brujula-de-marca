@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* Modo oscuro por clase en <html>, controlado desde Ajustes. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Identidad discreta de la app: neutros cálidos y un solo acento. Pares verificados en tests/uiContraste.test.ts. */
+:root {
+  --fondo: #F6F3EE;
+  --superficie: #FFFFFF;
+  --superficie-2: #EEE9E2;
+  --borde-suave: #DDD5CA;
+  --borde-fuerte: #857A6D;
+  --texto: #25201B;
+  --texto-suave: #5B5248;
+  --acento: #2C5B4F;
+  --acento-hover: #22483E;
+  --sobre-acento: #FFFFFF;
+  --acento-suave: #E2EDE8;
+  --error: #A3312A;
+  --error-suave: #FBEAE8;
+  --aviso: #7A5300;
+  --aviso-suave: #FBF1DC;
+  --exito: #2D6A3A;
+  color-scheme: light;
+}
+.dark {
+  --fondo: #191714;
+  --superficie: #23201C;
+  --superficie-2: #2D2925;
+  --borde-suave: #3E3933;
+  --borde-fuerte: #8C8276;
+  --texto: #F2EDE6;
+  --texto-suave: #C4BAAE;
+  --acento: #8CCBB7;
+  --acento-hover: #A5D8C8;
+  --sobre-acento: #10201B;
+  --acento-suave: #24352F;
+  --error: #F2958B;
+  --error-suave: #3A201D;
+  --aviso: #E9C46A;
+  --aviso-suave: #352B14;
+  --exito: #8FD19E;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-superficie-2: var(--superficie-2);
+  --color-borde-suave: var(--borde-suave);
+  --color-borde-fuerte: var(--borde-fuerte);
+  --color-texto: var(--texto);
+  --color-texto-suave: var(--texto-suave);
+  --color-acento: var(--acento);
+  --color-acento-hover: var(--acento-hover);
+  --color-sobre-acento: var(--sobre-acento);
+  --color-acento-suave: var(--acento-suave);
+  --color-error: var(--error);
+  --color-error-suave: var(--error-suave);
+  --color-aviso: var(--aviso);
+  --color-aviso-suave: var(--aviso-suave);
+  --color-exito: var(--exito);
+}
+
+@layer base {
+  html { font-size: 100%; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-fondo text-texto font-sans antialiased; font-size: 1rem; line-height: 1.55; }
+  /* Foco siempre visible y con contraste suficiente (WCAG 2.4.7 y 2.4.11). */
+  :focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; border-radius: 6px; }
+  /* El título recibe el foco al cambiar de pantalla (para lectores de pantalla); no es un control, no lleva anillo. */
+  [tabindex="-1"]:focus { outline: none; }
+  a { @apply text-acento underline underline-offset-2; }
+  a:hover { @apply text-acento-hover; }
+  input[type="range"] { accent-color: var(--acento); }
+}
+
+/* Respeta prefers-reduced-motion. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
