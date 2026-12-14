@@ -1,0 +1,110 @@
+{
+  "marcos": [
+    {
+      "id": "m1",
+      "nombre": "Prisma de identidad de Kapferer",
+      "idea": "Seis facetas: físico, personalidad, cultura, relación, reflejo y autoimagen. Combina lo que emite la marca y lo que percibe quien la recibe.",
+      "usoEnLaApp": "En resultados arma el prisma con las respuestas; una faceta vacía aparece como tarea pendiente.",
+      "fuente": "https://www.interviewbit.com/varsity/blog/brand-identity-prism/"
+    },
+    {
+      "id": "m2",
+      "nombre": "Personalidad de marca de Jennifer Aaker (1997)",
+      "idea": "Cinco dimensiones: sinceridad, emoción, competencia, sofisticación y rudeza.",
+      "usoEnLaApp": "Puntaje de 0 a 100 por dimensión y gráfico de radar.",
+      "fuente": "https://gsb.stanford.edu/faculty-research/publications/dimensions-brand-personality"
+    },
+    {
+      "id": "m3",
+      "nombre": "Estudio de Aaker y colegas en Japón y España",
+      "idea": "En España apareció \"pasión\" como dimensión propia; competencia y rudeza quedaron como dimensiones solo estadounidenses.",
+      "usoEnLaApp": "Agrega \"pasión\" como sexta dimensión opcional, marcada como adaptación cultural no validada en Colombia.",
+      "fuente": "https://is.muni.cz/el/econ/jaro2009/PHMAEU/um/culture_and_symbols_Spain.pdf"
+    },
+    {
+      "id": "m4",
+      "nombre": "Arquetipos de Mark y Pearson (2001)",
+      "idea": "Doce arquetipos en cuatro motivaciones: independencia (inocente, explorador, sabio), riesgo y maestría (héroe, rebelde, mago), pertenencia (persona común, bufón, amante) y estabilidad (cuidador, gobernante, creador).",
+      "usoEnLaApp": "Arquetipo principal y secundario, explicados con lenguaje cotidiano.",
+      "fuente": "https://umbrex.com/resources/frameworks/strategy-frameworks/brand-archetypes-framework/"
+    },
+    {
+      "id": "m5",
+      "nombre": "Activos distintivos de Jenni Romaniuk",
+      "idea": "Un activo sirve si es famoso (la gente lo asocia con la marca) y único (no evoca a la competencia); la unicidad pesa más.",
+      "usoEnLaApp": "Recomienda al menos un activo propio además del color y alerta si la paleta se parece a la de un competidor.",
+      "fuente": "https://marketingscience.info/news-and-insights/brands-of-distinction"
+    },
+    {
+      "id": "m6",
+      "nombre": "Estudio de unicidad en el sector automotor británico",
+      "idea": "El logo resultó el activo más apropiable; fuentes, eslóganes y colores mostraron baja unicidad.",
+      "usoEnLaApp": "Insiste en un símbolo, forma o patrón propio: el color solo rara vez basta.",
+      "fuente": "https://eprints.bournemouth.ac.uk/38862/1/Revised%20Manuscript%20-%20Clean%20Copy.pdf"
+    },
+    {
+      "id": "m7",
+      "nombre": "Prueba de \"onlyness\" de Marty Neumeier",
+      "idea": "Completar \"Nuestra marca es la única ___ que ___\"; si no cabe en una frase corta con \"única\", no hay diferencia.",
+      "usoEnLaApp": "Pregunta D4 con validación: si el nombre de un competidor también encaja, la app lo señala.",
+      "fuente": "https://www.oreilly.com/library/view/zag-the-number-one/0321426770/ch19.html"
+    },
+    {
+      "id": "m8",
+      "nombre": "Ideales de identidad de Alina Wheeler",
+      "idea": "Visión, significado, autenticidad, diferenciación, durabilidad o sostenibilidad (según la edición), coherencia, flexibilidad, compromiso y valor.",
+      "usoEnLaApp": "Lista final \"Índice de solidez\" con nueve puntos.",
+      "fuente": "https://toc.uni.li/FLMF039378.pdf"
+    },
+    {
+      "id": "m9",
+      "nombre": "Color y personalidad: Labrecque y Milne (2012)",
+      "idea": "Mapearon tonos sobre las dimensiones de Aaker y estudiaron cómo la saturación y la luminosidad amplifican rasgos; el título resume dos hallazgos: rojo con emoción, azul con competencia.",
+      "usoEnLaApp": "El motor de color trabaja con tono, saturación y luminosidad, no solo con el tono.",
+      "fuente": "https://link.springer.com/article/10.1007/s11747-010-0245-y"
+    },
+    {
+      "id": "m10",
+      "nombre": "Congruencia de color: Bottomley y Doyle (2006)",
+      "idea": "Un color parece más apropiado cuando coincide con el tipo de producto (funcional o sensorial-social) y con el posicionamiento que busca la marca.",
+      "usoEnLaApp": "Factor \"ajuste con el sector\" en el puntaje de cada paleta.",
+      "fuente": "https://searchworks.jioinstitute.edu.in/articles/edb__20382072"
+    },
+    {
+      "id": "m11",
+      "nombre": "Escala de imagen de color de Kobayashi",
+      "idea": "Tres ejes psicológicos: cálido–frío, suave–firme y vivo–grisáceo. Suave se asocia con colores claros, firme con oscuros, vivo con alta saturación y grisáceo con baja.",
+      "usoEnLaApp": "Base del mapa de color de la app.",
+      "fuente": "https://www.artiencegroup.com/en/column/chromatics/basic/004.html"
+    },
+    {
+      "id": "m12",
+      "nombre": "Cuatro dimensiones del tono de voz de NN/g",
+      "idea": "Humor, formalidad, respeto y entusiasmo, cada una como un espectro.",
+      "usoEnLaApp": "Cuatro deslizadores del perfil de voz.",
+      "fuente": "https://www.nngroup.com/articles/tone-of-voice-dimensions/"
+    }
+  ],
+  "principios": [
+    {
+      "titulo": "Identidad no es imagen",
+      "texto": "La identidad es lo que la marca decide proyectar; la imagen es lo que la gente percibe. La app produce identidad y recomienda validarla con clientes reales.",
+      "fuentes": []
+    },
+    {
+      "titulo": "El color no es universal",
+      "texto": "Un estudio entre culturas encontró respuestas coincidentes en cálido–frío, pesado–liviano y activo–pasivo, pero diferencias en el gusto. La app nunca afirma significados universales.",
+      "fuentes": [
+        {
+          "texto": "estudio entre culturas",
+          "url": "https://ri.conicet.gov.ar/bitstream/11336/15881/1/CONICET_Digital_Nro.19450.pdf"
+        }
+      ]
+    },
+    {
+      "titulo": "Coherencia y repetición",
+      "texto": "Los activos se vuelven distintivos cuando se usan igual en todos los puntos de contacto durante años; por eso el manual y los tokens son parte del producto, no un extra.",
+      "fuentes": []
+    }
+  ]
+}

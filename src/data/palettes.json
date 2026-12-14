@@ -1,0 +1,585 @@
+[
+  {
+    "id": "confianza_solida",
+    "nombre": "Confianza sólida",
+    "punto": {
+      "x": 0.5,
+      "y": 0.72,
+      "croma": 0.55
+    },
+    "colores": {
+      "principal": "#1F3A5F",
+      "secundario": "#3D6E9E",
+      "acento": "#F2B544",
+      "neutro_oscuro": "#172033",
+      "neutro_claro": "#F3F5F8"
+    },
+    "textoSobrePrincipal": "neutro_claro",
+    "transmite": [
+      "confianza",
+      "seguridad",
+      "profesionalismo"
+    ],
+    "personalidad": [
+      "competencia"
+    ],
+    "arquetipos": [
+      "sabio",
+      "gobernante",
+      "cuidador"
+    ],
+    "nichos": [
+      "salud_bienestar",
+      "tecnologia",
+      "servicios_profesionales",
+      "educacion_infancia",
+      "hogar_oficios",
+      "social_publico"
+    ],
+    "tipografia": {
+      "titulos": "Libre Franklin",
+      "texto": "Source Serif 4"
+    },
+    "armonia": "análoga fría + acento complementario"
+  },
+  {
+    "id": "energia_movimiento",
+    "nombre": "Energía en movimiento",
+    "punto": {
+      "x": -0.62,
+      "y": 0.45,
+      "croma": 0.85
+    },
+    "colores": {
+      "principal": "#FF5A1F",
+      "secundario": "#1D4ED8",
+      "acento": "#FACC15",
+      "neutro_oscuro": "#111827",
+      "neutro_claro": "#F5F5F4"
+    },
+    "textoSobrePrincipal": "neutro_oscuro",
+    "transmite": [
+      "energía",
+      "fuerza",
+      "motivación"
+    ],
+    "personalidad": [
+      "emocion",
+      "rudeza"
+    ],
+    "arquetipos": [
+      "heroe",
+      "explorador"
+    ],
+    "nichos": [
+      "restaurantes",
+      "deporte_fitness"
+    ],
+    "tipografia": {
+      "titulos": "Barlow Condensed",
+      "texto": "Barlow"
+    },
+    "armonia": "complementaria"
+  },
+  {
+    "id": "calma_bienestar",
+    "nombre": "Calma y bienestar",
+    "punto": {
+      "x": 0.3,
+      "y": -0.55,
+      "croma": 0.3
+    },
+    "colores": {
+      "principal": "#81B3A0",
+      "secundario": "#A8C5DA",
+      "acento": "#E8B4A0",
+      "neutro_oscuro": "#24403A",
+      "neutro_claro": "#F7F5F0"
+    },
+    "textoSobrePrincipal": "neutro_oscuro",
+    "transmite": [
+      "calma",
+      "cuidado",
+      "equilibrio"
+    ],
+    "personalidad": [
+      "sinceridad",
+      "sofisticacion"
+    ],
+    "arquetipos": [
+      "cuidador",
+      "inocente",
+      "sabio"
+    ],
+    "nichos": [
+      "salud_bienestar",
+      "agro_natural",
+      "mascotas"
+    ],
+    "tipografia": {
+      "titulos": "Lora",
+      "texto": "Nunito Sans"
+    },
+    "armonia": "análoga + acento cálido suave"
+  },
+  {
+    "id": "naturaleza_origen",
+    "nombre": "Naturaleza y origen",
+    "punto": {
+      "x": -0.25,
+      "y": -0.15,
+      "croma": 0.55
+    },
+    "colores": {
+      "principal": "#4F6B2F",
+      "secundario": "#C0643F",
+      "acento": "#E3B23C",
+      "neutro_oscuro": "#3B2F2A",
+      "neutro_claro": "#F4EDE1"
+    },
+    "textoSobrePrincipal": "neutro_claro",
+    "transmite": [
+      "naturalidad",
+      "autenticidad",
+      "origen"
+    ],
+    "personalidad": [
+      "sinceridad",
+      "rudeza"
+    ],
+    "arquetipos": [
+      "inocente",
+      "explorador",
+      "cuidador"
+    ],
+    "nichos": [
+      "restaurantes",
+      "alimentos_empacados",
+      "servicios_profesionales",
+      "turismo_eventos",
+      "agro_natural"
+    ],
+    "tipografia": {
+      "titulos": "Fraunces",
+      "texto": "Work Sans"
+    },
+    "armonia": "análoga terrosa"
+  },
+  {
+    "id": "lujo_exclusividad",
+    "nombre": "Lujo y exclusividad",
+    "punto": {
+      "x": -0.45,
+      "y": 0.9,
+      "croma": 0.3
+    },
+    "colores": {
+      "principal": "#121212",
+      "secundario": "#5A1E33",
+      "acento": "#C9A646",
+      "neutro_oscuro": "#2A2626",
+      "neutro_claro": "#F5F0E6"
+    },
+    "textoSobrePrincipal": "neutro_claro",
+    "transmite": [
+      "exclusividad",
+      "sofisticación",
+      "deseo"
+    ],
+    "personalidad": [
+      "sofisticacion"
+    ],
+    "arquetipos": [
+      "gobernante",
+      "amante",
+      "mago"
+    ],
+    "nichos": [
+      "belleza_estetica",
+      "moda",
+      "arte_cultura"
+    ],
+    "tipografia": {
+      "titulos": "Cormorant Garamond",
+      "texto": "Montserrat"
+    },
+    "armonia": "acromática + joya + metal"
+  },
+  {
+    "id": "cercania_calida",
+    "nombre": "Cercanía cálida",
+    "punto": {
+      "x": -0.72,
+      "y": -0.18,
+      "croma": 0.55
+    },
+    "colores": {
+      "principal": "#ED7940",
+      "secundario": "#C8453A",
+      "acento": "#F6C453",
+      "neutro_oscuro": "#3A2A24",
+      "neutro_claro": "#FFF7EC"
+    },
+    "textoSobrePrincipal": "neutro_oscuro",
+    "transmite": [
+      "calidez",
+      "cercanía",
+      "antojo"
+    ],
+    "personalidad": [
+      "sinceridad"
+    ],
+    "arquetipos": [
+      "persona_comun",
+      "cuidador",
+      "bufon"
+    ],
+    "nichos": [
+      "restaurantes",
+      "alimentos_empacados",
+      "educacion_infancia",
+      "mascotas",
+      "social_publico"
+    ],
+    "tipografia": {
+      "titulos": "DM Serif Display",
+      "texto": "DM Sans"
+    },
+    "armonia": "análoga cálida"
+  },
+  {
+    "id": "juego_alegria",
+    "nombre": "Juego y alegría",
+    "punto": {
+      "x": -0.62,
+      "y": -0.55,
+      "croma": 0.85
+    },
+    "colores": {
+      "principal": "#FFB703",
+      "secundario": "#FF6B6B",
+      "acento": "#3DA5D9",
+      "neutro_oscuro": "#2B2D42",
+      "neutro_claro": "#FFFDF7"
+    },
+    "textoSobrePrincipal": "neutro_oscuro",
+    "transmite": [
+      "alegría",
+      "diversión",
+      "curiosidad"
+    ],
+    "personalidad": [
+      "emocion",
+      "sinceridad"
+    ],
+    "arquetipos": [
+      "bufon",
+      "inocente",
+      "creador"
+    ],
+    "nichos": [
+      "alimentos_empacados",
+      "deporte_fitness",
+      "educacion_infancia",
+      "arte_cultura",
+      "mascotas",
+      "social_publico"
+    ],
+    "tipografia": {
+      "titulos": "Baloo 2",
+      "texto": "Nunito"
+    },
+    "armonia": "triádica con un dominante"
+  },
+  {
+    "id": "innovacion_digital",
+    "nombre": "Innovación digital",
+    "punto": {
+      "x": 0.78,
+      "y": 0.45,
+      "croma": 0.85
+    },
+    "colores": {
+      "principal": "#5B3DF5",
+      "secundario": "#12B5CB",
+      "acento": "#B8F34A",
+      "neutro_oscuro": "#0D1021",
+      "neutro_claro": "#EEF1F7"
+    },
+    "textoSobrePrincipal": "neutro_claro",
+    "transmite": [
+      "innovación",
+      "futuro",
+      "precisión"
+    ],
+    "personalidad": [
+      "competencia",
+      "emocion"
+    ],
+    "arquetipos": [
+      "mago",
+      "creador",
+      "sabio"
+    ],
+    "nichos": [
+      "deporte_fitness",
+      "tecnologia"
+    ],
+    "tipografia": {
+      "titulos": "Space Grotesk",
+      "texto": "Inter"
+    },
+    "armonia": "complementaria dividida"
+  },
+  {
+    "id": "creatividad_expresiva",
+    "nombre": "Creatividad expresiva",
+    "punto": {
+      "x": -0.12,
+      "y": 0.6,
+      "croma": 0.85
+    },
+    "colores": {
+      "principal": "#D21966",
+      "secundario": "#FF8A00",
+      "acento": "#00A6A6",
+      "neutro_oscuro": "#1A1423",
+      "neutro_claro": "#FAF6F0"
+    },
+    "textoSobrePrincipal": "neutro_claro",
+    "transmite": [
+      "creatividad",
+      "audacia",
+      "inspiración"
+    ],
+    "personalidad": [
+      "emocion"
+    ],
+    "arquetipos": [
+      "creador",
+      "rebelde",
+      "bufon"
+    ],
+    "nichos": [
+      "moda",
+      "tecnologia",
+      "arte_cultura"
+    ],
+    "tipografia": {
+      "titulos": "Syne",
+      "texto": "Manrope"
+    },
+    "armonia": "triádica vibrante"
+  },
+  {
+    "id": "raiz_tropical",
+    "nombre": "Raíz tropical",
+    "punto": {
+      "x": -0.72,
+      "y": 0.22,
+      "croma": 0.85
+    },
+    "colores": {
+      "principal": "#187649",
+      "secundario": "#F4A300",
+      "acento": "#D7263D",
+      "neutro_oscuro": "#2B1E16",
+      "neutro_claro": "#F7EBD3"
+    },
+    "textoSobrePrincipal": "neutro_claro",
+    "transmite": [
+      "orgullo y raíces",
+      "celebración",
+      "calor humano"
+    ],
+    "personalidad": [
+      "sinceridad",
+      "emocion",
+      "pasion"
+    ],
+    "arquetipos": [
+      "persona_comun",
+      "explorador",
+      "amante"
+    ],
+    "nichos": [
+      "restaurantes",
+      "arte_cultura",
+      "turismo_eventos",
+      "agro_natural",
+      "social_publico"
+    ],
+    "tipografia": {
+      "titulos": "Bricolage Grotesque",
+      "texto": "Karla"
+    },
+    "armonia": "complementaria + puente cálido"
+  },
+  {
+    "id": "frescura_limpia",
+    "nombre": "Frescura limpia",
+    "punto": {
+      "x": 0.78,
+      "y": -0.55,
+      "croma": 0.55
+    },
+    "colores": {
+      "principal": "#38ADC6",
+      "secundario": "#9ED8EB",
+      "acento": "#C5E86C",
+      "neutro_oscuro": "#0F3550",
+      "neutro_claro": "#F8FCFD"
+    },
+    "textoSobrePrincipal": "neutro_oscuro",
+    "transmite": [
+      "frescura",
+      "limpieza",
+      "claridad"
+    ],
+    "personalidad": [
+      "sinceridad",
+      "competencia"
+    ],
+    "arquetipos": [
+      "inocente",
+      "cuidador"
+    ],
+    "nichos": [
+      "alimentos_empacados",
+      "salud_bienestar",
+      "tecnologia",
+      "educacion_infancia",
+      "turismo_eventos",
+      "hogar_oficios",
+      "mascotas"
+    ],
+    "tipografia": {
+      "titulos": "Outfit",
+      "texto": "Nunito Sans"
+    },
+    "armonia": "análoga fría + acento"
+  },
+  {
+    "id": "fuerza_robusta",
+    "nombre": "Fuerza robusta",
+    "punto": {
+      "x": 0.1,
+      "y": 0.92,
+      "croma": 0.3
+    },
+    "colores": {
+      "principal": "#37474F",
+      "secundario": "#B5452B",
+      "acento": "#F5B700",
+      "neutro_oscuro": "#1B1B1B",
+      "neutro_claro": "#ECEAE4"
+    },
+    "textoSobrePrincipal": "neutro_claro",
+    "transmite": [
+      "fuerza",
+      "resistencia",
+      "confiabilidad práctica"
+    ],
+    "personalidad": [
+      "rudeza",
+      "competencia"
+    ],
+    "arquetipos": [
+      "heroe",
+      "explorador",
+      "rebelde"
+    ],
+    "nichos": [
+      "deporte_fitness",
+      "belleza_estetica",
+      "hogar_oficios"
+    ],
+    "tipografia": {
+      "titulos": "Archivo Black",
+      "texto": "Archivo"
+    },
+    "armonia": "neutra + acentos de seguridad"
+  },
+  {
+    "id": "romantico_delicado",
+    "nombre": "Romántico delicado",
+    "punto": {
+      "x": -0.4,
+      "y": -0.8,
+      "croma": 0.55
+    },
+    "colores": {
+      "principal": "#EA8396",
+      "secundario": "#CDB4DB",
+      "acento": "#F2C1B6",
+      "neutro_oscuro": "#4A2C3A",
+      "neutro_claro": "#FFF6F3"
+    },
+    "textoSobrePrincipal": "neutro_oscuro",
+    "transmite": [
+      "ternura",
+      "romance",
+      "delicadeza"
+    ],
+    "personalidad": [
+      "sofisticacion",
+      "sinceridad"
+    ],
+    "arquetipos": [
+      "amante",
+      "inocente"
+    ],
+    "nichos": [
+      "belleza_estetica",
+      "moda"
+    ],
+    "tipografia": {
+      "titulos": "Playfair Display",
+      "texto": "Lato"
+    },
+    "armonia": "análoga suave"
+  },
+  {
+    "id": "elegancia_serena",
+    "nombre": "Elegancia serena",
+    "punto": {
+      "x": 0.25,
+      "y": -0.1,
+      "croma": 0.3
+    },
+    "colores": {
+      "principal": "#726455",
+      "secundario": "#9DAA94",
+      "acento": "#B08D57",
+      "neutro_oscuro": "#2F2C2A",
+      "neutro_claro": "#EFEBE5"
+    },
+    "textoSobrePrincipal": "neutro_claro",
+    "transmite": [
+      "serenidad",
+      "buen gusto",
+      "equilibrio"
+    ],
+    "personalidad": [
+      "sofisticacion"
+    ],
+    "arquetipos": [
+      "sabio",
+      "creador",
+      "amante"
+    ],
+    "nichos": [
+      "salud_bienestar",
+      "belleza_estetica",
+      "moda",
+      "servicios_profesionales",
+      "turismo_eventos",
+      "agro_natural"
+    ],
+    "tipografia": {
+      "titulos": "Marcellus",
+      "texto": "Mulish"
+    },
+    "armonia": "neutra con matices"
+  }
+]

@@ -1,0 +1,301 @@
+[
+  {
+    "id": "restaurantes",
+    "nombre": "Restaurantes y comida preparada",
+    "nombreCorto": "Restaurantes",
+    "valora": "sabor visible, higiene, precio claro, rapidez y ambiente.",
+    "codigos": "rojos, naranjas y amarillos; letras gruesas; foto del plato como protagonista.",
+    "comoDestacar": "un activo propio (forma, personaje o patrón) y una paleta que no repita el rojo con amarillo de las cadenas; fotos propias con un mismo estilo.",
+    "familiasAfines": [
+      "cercania_calida",
+      "raiz_tropical",
+      "energia_movimiento",
+      "naturaleza_origen"
+    ],
+    "familiasAfinesTexto": "Cercanía cálida, Raíz tropical, Energía en movimiento, Naturaleza y origen.",
+    "puntosContacto": "menú, empaque para domicilio, perfil en apps de domicilios, Instagram y fachada.",
+    "errores": "menú ilegible, fotos de banco y colores que cambian en cada pieza.",
+    "indicadores": "pedidos por canal, reseñas en Google y recompra."
+  },
+  {
+    "id": "alimentos_empacados",
+    "nombre": "Alimentos y bebidas empacados",
+    "nombreCorto": "Alimentos empacados",
+    "valora": "confianza en los ingredientes, antojo, precio por porción y que se vea en el estante.",
+    "codigos": "un color por sabor o variedad, sellos de calidad, foto o ilustración del producto.",
+    "comoDestacar": "un bloque de color de marca visible desde lejos y un sistema ordenado de variedades.",
+    "familiasAfines": [
+      "cercania_calida",
+      "naturaleza_origen",
+      "juego_alegria",
+      "frescura_limpia"
+    ],
+    "familiasAfinesTexto": "Cercanía cálida, Naturaleza y origen, Juego y alegría, Frescura limpia.",
+    "puntosContacto": "etiqueta y empaque, estante, redes y ferias.",
+    "errores": "no dejar espacio para la información obligatoria y usar demasiados colores por referencia.",
+    "indicadores": "rotación en el punto de venta, reconocimiento en estante y recompra.",
+    "colombia": "reserva espacio para el registro, permiso o notificación sanitaria del INVIMA, la tabla nutricional y los sellos octagonales negros de advertencia cuando apliquen (Resolución 810 de 2021, modificada por la Resolución 2492 de 2022). En 2026 MinSalud publicó un proyecto que las reemplazaría: verifica la norma vigente antes de imprimir.",
+    "fuentes": [
+      {
+        "texto": "Resolución 810 de 2021",
+        "url": "https://normograma.invima.gov.co/compilacion/docs/resolucion_minsaludps_0810_2021.htm"
+      },
+      {
+        "texto": "proyecto que las reemplazaría",
+        "url": "https://www2.minsalud.gov.co/Normatividad_Nuevo/PR%20Etiquetado%20Frontal.pdf"
+      }
+    ]
+  },
+  {
+    "id": "salud_bienestar",
+    "nombre": "Salud, bienestar y terapias",
+    "nombreCorto": "Salud y bienestar",
+    "valora": "confianza, calidez humana, credenciales y privacidad.",
+    "codigos": "azules y verdes suaves, mucho blanco, fotos de personas sonrientes.",
+    "comoDestacar": "un acento cálido (durazno o terracota suave), fotos reales del equipo y lenguaje sin miedo.",
+    "familiasAfines": [
+      "calma_bienestar",
+      "frescura_limpia",
+      "elegancia_serena",
+      "confianza_solida"
+    ],
+    "familiasAfinesTexto": "Calma y bienestar, Frescura limpia, Elegancia serena, Confianza sólida.",
+    "puntosContacto": "Google Maps y reseñas, WhatsApp, web con agenda y el consultorio.",
+    "errores": "estética fría de hospital, promesas de resultados y mostrar datos de pacientes.",
+    "indicadores": "citas agendadas, reseñas y retención de pacientes."
+  },
+  {
+    "id": "deporte_fitness",
+    "nombre": "Deporte, fitness y recreación",
+    "nombreCorto": "Deporte y recreación",
+    "valora": "resultados, motivación, comunidad y seguridad.",
+    "codigos": "alto contraste, negro con un color eléctrico, letras condensadas o itálicas, sensación de movimiento.",
+    "comoDestacar": "una comunidad con nombre y rituales propios, y un color usado siempre igual en ropa y redes.",
+    "familiasAfines": [
+      "energia_movimiento",
+      "fuerza_robusta",
+      "juego_alegria",
+      "innovacion_digital"
+    ],
+    "familiasAfinesTexto": "Energía en movimiento, Fuerza robusta, Juego y alegría (recreación infantil), Innovación digital.",
+    "puntosContacto": "uniformes y camisetas, video en redes, WhatsApp o app y eventos.",
+    "errores": "cuerpos irreales, mensajes de culpa y no adaptar la marca cuando el público son niños o personas mayores.",
+    "indicadores": "inscritos, asistencia y retención mensual, participación en eventos."
+  },
+  {
+    "id": "belleza_estetica",
+    "nombre": "Belleza, estética y barbería",
+    "nombreCorto": "Belleza y barbería",
+    "valora": "resultado visible, higiene, experiencia y estatus.",
+    "codigos": "negro con dorado, rosados empolvados; en barberías, negro, rojo y crema de aire antiguo.",
+    "comoDestacar": "una firma visual propia para el antes y después, y un ritual de servicio que se pueda contar.",
+    "familiasAfines": [
+      "romantico_delicado",
+      "lujo_exclusividad",
+      "elegancia_serena",
+      "fuerza_robusta"
+    ],
+    "familiasAfinesTexto": "Romántico delicado, Lujo y exclusividad, Elegancia serena, Fuerza robusta (barbería).",
+    "puntosContacto": "Instagram y TikTok, el local, WhatsApp para citas y tarjeta de fidelidad.",
+    "errores": "copiar la estética de la competencia y usar filtros que prometen más de lo real.",
+    "indicadores": "ocupación de la agenda, ticket promedio y clientes recurrentes.",
+    "colombia": "si vendes cosméticos de marca propia, necesitan Notificación Sanitaria Obligatoria ante el INVIMA, bajo la Decisión Andina 833 de 2018.",
+    "fuentes": [
+      {
+        "texto": "Notificación Sanitaria Obligatoria ante el INVIMA",
+        "url": "https://www.invima.gov.co/cosmeticos-aseo-plaguicidas/cosmeticos"
+      }
+    ]
+  },
+  {
+    "id": "moda",
+    "nombre": "Moda y accesorios",
+    "nombreCorto": "Moda",
+    "valora": "estilo, identidad, calidad percibida y novedad.",
+    "codigos": "neutros con la fotografía como protagonista, letras de revista y mucho espacio.",
+    "comoDestacar": "un punto de vista estético muy definido y una etiqueta y un empaque memorables.",
+    "familiasAfines": [
+      "elegancia_serena",
+      "lujo_exclusividad",
+      "creatividad_expresiva",
+      "romantico_delicado"
+    ],
+    "familiasAfinesTexto": "Elegancia serena, Lujo y exclusividad, Creatividad expresiva, Romántico delicado.",
+    "puntosContacto": "Instagram y TikTok, etiqueta, bolsa o empaque y tienda en línea.",
+    "errores": "cambiar de estética con cada colección y fotos sin un estilo común.",
+    "indicadores": "conversión en línea, seguidores que compran y recompra."
+  },
+  {
+    "id": "tecnologia",
+    "nombre": "Tecnología y servicios digitales",
+    "nombreCorto": "Tecnología",
+    "valora": "claridad, confiabilidad, rapidez y soporte.",
+    "codigos": "azules y violetas, degradados, ilustración isométrica y letras geométricas.",
+    "comoDestacar": "lenguaje humano, un color fuera del azul y ejemplos concretos en vez de promesas abstractas.",
+    "familiasAfines": [
+      "innovacion_digital",
+      "confianza_solida",
+      "frescura_limpia",
+      "creatividad_expresiva"
+    ],
+    "familiasAfinesTexto": "Innovación digital, Confianza sólida, Frescura limpia, Creatividad expresiva.",
+    "puntosContacto": "web y app, demostraciones, LinkedIn y WhatsApp Business.",
+    "errores": "jerga técnica, \"IA\" como único mensaje e interfaces con bajo contraste.",
+    "indicadores": "demostraciones agendadas, activación y retención."
+  },
+  {
+    "id": "servicios_profesionales",
+    "nombre": "Servicios profesionales: legal, contable, consultoría y finanzas",
+    "nombreCorto": "Servicios profesionales",
+    "valora": "confianza, experiencia, claridad en los precios y cercanía.",
+    "codigos": "azul marino, gris, letras serif clásicas y fotos de oficina.",
+    "comoDestacar": "explicaciones sencillas, un acento cálido y casos reales con permiso del cliente.",
+    "familiasAfines": [
+      "confianza_solida",
+      "elegancia_serena",
+      "naturaleza_origen"
+    ],
+    "familiasAfinesTexto": "Confianza sólida, Elegancia serena, Naturaleza y origen.",
+    "puntosContacto": "LinkedIn, web, propuestas en PDF, correo y tarjeta de presentación.",
+    "errores": "verse igual a todos y textos que el cliente no entiende.",
+    "indicadores": "solicitudes de cotización, tasa de cierre y referidos."
+  },
+  {
+    "id": "educacion_infancia",
+    "nombre": "Educación, tutorías y primera infancia",
+    "nombreCorto": "Educación e infancia",
+    "valora": "confianza de los padres, aprendizaje visible, cuidado y juego.",
+    "codigos": "colores primarios, ilustración y letras redondeadas.",
+    "comoDestacar": "una paleta alegre pero armónica (no todos los primarios a la vez) y un personaje o mascota propia.",
+    "familiasAfines": [
+      "juego_alegria",
+      "frescura_limpia",
+      "cercania_calida",
+      "confianza_solida"
+    ],
+    "familiasAfinesTexto": "Juego y alegría, Frescura limpia, Cercanía cálida, Confianza sólida (formación de adultos).",
+    "puntosContacto": "WhatsApp con padres, redes, material impreso y uniformes.",
+    "errores": "estética caótica, letras difíciles para quien empieza a leer y fotos de niños sin autorización escrita de sus padres o acudientes.",
+    "indicadores": "matrículas, retención y recomendación de los padres."
+  },
+  {
+    "id": "arte_cultura",
+    "nombre": "Arte, cultura y entretenimiento",
+    "nombreCorto": "Arte y cultura",
+    "valora": "experiencia, identidad, emoción y pertenencia.",
+    "codigos": "identidades flexibles, letras expresivas y lenguaje de cartel.",
+    "comoDestacar": "un sistema que cambia en cada evento pero conserva dos constantes, por ejemplo la tipografía y una forma.",
+    "familiasAfines": [
+      "creatividad_expresiva",
+      "raiz_tropical",
+      "lujo_exclusividad",
+      "juego_alegria"
+    ],
+    "familiasAfinesTexto": "Creatividad expresiva, Raíz tropical, Lujo y exclusividad, Juego y alegría.",
+    "puntosContacto": "carteles y piezas para redes, boletería, escenario y merchandising.",
+    "errores": "que cada pieza parezca de una marca distinta.",
+    "indicadores": "asistencia, boletas vendidas, alcance y comunidad.",
+    "colombia": "con financiación pública, el manual de imagen de la entidad define qué logos van y dónde; reserva ese espacio desde el diseño.",
+    "fuentes": []
+  },
+  {
+    "id": "turismo_eventos",
+    "nombre": "Turismo, hotelería y eventos",
+    "nombreCorto": "Turismo y eventos",
+    "valora": "experiencia, seguridad, autenticidad del lugar y fotos reales.",
+    "codigos": "azules y verdes de naturaleza, fotos panorámicas.",
+    "comoDestacar": "una paleta tomada del territorio real (tierra, fauna, flora, arquitectura) y una historia local.",
+    "familiasAfines": [
+      "raiz_tropical",
+      "naturaleza_origen",
+      "elegancia_serena",
+      "frescura_limpia"
+    ],
+    "familiasAfinesTexto": "Raíz tropical, Naturaleza y origen, Elegancia serena, Frescura limpia.",
+    "puntosContacto": "Google Maps, plataformas de reservas, Instagram, señalética y uniformes.",
+    "errores": "fotos que no corresponden al lugar y promesas que la experiencia no cumple.",
+    "indicadores": "reservas directas, calificación promedio y ocupación.",
+    "colombia": "el Registro Nacional de Turismo es obligatorio y su número debe ir en toda la publicidad del prestador; la plantilla de piezas debe tener ese campo.",
+    "fuentes": [
+      {
+        "texto": "Registro Nacional de Turismo",
+        "url": "https://www.mincit.gov.co/minturismo/analisis-sectorial-y-promocion/registro-nacional-de-turismo/%C2%BFque-es-el-registro-nacional-de-turismo"
+      }
+    ]
+  },
+  {
+    "id": "agro_natural",
+    "nombre": "Agro, café y productos naturales",
+    "nombreCorto": "Agro y café",
+    "valora": "origen, autenticidad, sostenibilidad y quién lo produce.",
+    "codigos": "verdes, cafés, papel kraft, ilustración botánica y sellos.",
+    "comoDestacar": "el origen concreto (finca, vereda, productor) como protagonista, en vez del verde genérico.",
+    "familiasAfines": [
+      "naturaleza_origen",
+      "raiz_tropical",
+      "elegancia_serena",
+      "calma_bienestar"
+    ],
+    "familiasAfinesTexto": "Naturaleza y origen, Raíz tropical, Elegancia serena (café de especialidad), Calma y bienestar.",
+    "puntosContacto": "empaque, ferias, tienda en línea e Instagram.",
+    "errores": "decir \"sostenible\" sin pruebas y usar sellos de certificación que no se tienen.",
+    "indicadores": "ventas por canal, precio frente al promedio del mercado y clientes recurrentes.",
+    "colombia": "si es alimento empacado, aplican las mismas reglas de etiquetado del nicho 2.",
+    "fuentes": []
+  },
+  {
+    "id": "hogar_oficios",
+    "nombre": "Hogar, construcción y oficios",
+    "nombreCorto": "Hogar y oficios",
+    "valora": "puntualidad, garantía, precio justo y limpieza al trabajar.",
+    "codigos": "amarillo y naranja de seguridad, azul, logos con herramientas.",
+    "comoDestacar": "confianza visible (garantía escrita, uniformes limpios, vehículo rotulado) y un nombre fácil de recordar.",
+    "familiasAfines": [
+      "fuerza_robusta",
+      "confianza_solida",
+      "frescura_limpia"
+    ],
+    "familiasAfinesTexto": "Fuerza robusta, Confianza sólida, Frescura limpia (aseo).",
+    "puntosContacto": "vehículo, uniformes, WhatsApp, volantes y Google Maps.",
+    "errores": "logo ilegible a distancia y demasiados colores, que encarecen bordado y vinilo.",
+    "indicadores": "solicitudes por WhatsApp, cotizaciones cerradas y reseñas."
+  },
+  {
+    "id": "mascotas",
+    "nombre": "Mascotas",
+    "nombreCorto": "Mascotas",
+    "valora": "cariño, salud y seguridad del animal, y confianza.",
+    "codigos": "colores alegres, huellas e ilustraciones de perros y gatos.",
+    "comoDestacar": "evitar la huella genérica; un personaje propio o un tono de humor.",
+    "familiasAfines": [
+      "juego_alegria",
+      "cercania_calida",
+      "frescura_limpia",
+      "calma_bienestar"
+    ],
+    "familiasAfinesTexto": "Juego y alegría, Cercanía cálida, Frescura limpia (veterinaria), Calma y bienestar.",
+    "puntosContacto": "Instagram, empaque, local y WhatsApp.",
+    "errores": "la huella como único símbolo y un tono infantil en servicios veterinarios.",
+    "indicadores": "clientes recurrentes, ticket promedio y comunidad en redes."
+  },
+  {
+    "id": "social_publico",
+    "nombre": "Organizaciones sociales y programas públicos",
+    "nombreCorto": "Social y público",
+    "valora": "transparencia, inclusión, cercanía y resultados visibles.",
+    "codigos": "colores institucionales y fotos de comunidad.",
+    "comoDestacar": "historias reales con nombre (con autorización), lenguaje sencillo y accesibilidad alta.",
+    "familiasAfines": [
+      "confianza_solida",
+      "cercania_calida",
+      "juego_alegria",
+      "raiz_tropical"
+    ],
+    "familiasAfinesTexto": "Confianza sólida, Cercanía cálida, Juego y alegría (infancia), Raíz tropical.",
+    "puntosContacto": "redes, piezas impresas, eventos e informes.",
+    "errores": "piezas que compiten con el logo de la entidad, letra pequeña y jerga institucional.",
+    "indicadores": "participación, alcance y percepción de la comunidad.",
+    "colombia": "el manual de imagen de la entidad financiadora manda sobre logos y colores; la marca del programa debe convivir con él.",
+    "fuentes": []
+  }
+]

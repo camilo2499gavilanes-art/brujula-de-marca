@@ -1,0 +1,146 @@
+[
+  {
+    "id": "confianza",
+    "etiqueta": "Confianza",
+    "punto": {
+      "x": 0.5,
+      "y": 0.65,
+      "croma": 0.4
+    }
+  },
+  {
+    "id": "calma",
+    "etiqueta": "Calma",
+    "punto": {
+      "x": 0.3,
+      "y": -0.55,
+      "croma": 0.25
+    }
+  },
+  {
+    "id": "energia",
+    "etiqueta": "Energía",
+    "punto": {
+      "x": -0.6,
+      "y": 0.45,
+      "croma": 0.9
+    }
+  },
+  {
+    "id": "alegria",
+    "etiqueta": "Alegría",
+    "punto": {
+      "x": -0.65,
+      "y": -0.35,
+      "croma": 0.8
+    }
+  },
+  {
+    "id": "calidez",
+    "etiqueta": "Calidez",
+    "punto": {
+      "x": -0.7,
+      "y": -0.15,
+      "croma": 0.6
+    }
+  },
+  {
+    "id": "exclusividad",
+    "etiqueta": "Exclusividad",
+    "punto": {
+      "x": -0.4,
+      "y": 0.88,
+      "croma": 0.3
+    }
+  },
+  {
+    "id": "frescura",
+    "etiqueta": "Frescura",
+    "punto": {
+      "x": 0.75,
+      "y": -0.55,
+      "croma": 0.55
+    }
+  },
+  {
+    "id": "elegancia",
+    "etiqueta": "Elegancia",
+    "punto": {
+      "x": 0.2,
+      "y": -0.1,
+      "croma": 0.25
+    }
+  },
+  {
+    "id": "orgullo_raices",
+    "etiqueta": "Orgullo y raíces",
+    "punto": {
+      "x": -0.7,
+      "y": 0.25,
+      "croma": 0.85
+    }
+  },
+  {
+    "id": "innovacion",
+    "etiqueta": "Innovación",
+    "punto": {
+      "x": 0.75,
+      "y": 0.45,
+      "croma": 0.85
+    }
+  },
+  {
+    "id": "inspiracion",
+    "etiqueta": "Inspiración",
+    "punto": {
+      "x": -0.15,
+      "y": 0.55,
+      "croma": 0.85
+    }
+  },
+  {
+    "id": "ternura",
+    "etiqueta": "Ternura",
+    "punto": {
+      "x": -0.4,
+      "y": -0.8,
+      "croma": 0.4
+    }
+  },
+  {
+    "id": "fuerza",
+    "etiqueta": "Fuerza",
+    "punto": {
+      "x": 0.05,
+      "y": 0.9,
+      "croma": 0.45
+    }
+  },
+  {
+    "id": "naturalidad",
+    "etiqueta": "Naturalidad",
+    "punto": {
+      "x": -0.25,
+      "y": -0.15,
+      "croma": 0.35
+    }
+  },
+  {
+    "id": "diversion",
+    "etiqueta": "Diversión",
+    "punto": {
+      "x": -0.55,
+      "y": -0.5,
+      "croma": 0.9
+    }
+  },
+  {
+    "id": "profesionalismo",
+    "etiqueta": "Profesionalismo",
+    "punto": {
+      "x": 0.45,
+      "y": 0.55,
+      "croma": 0.3
+    }
+  }
+]

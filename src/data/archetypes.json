@@ -1,0 +1,146 @@
+[
+  {
+    "id": "inocente",
+    "nombre": "Inocente",
+    "enPalabrasSimples": "Una marca optimista y sencilla que hace sentir que todo va a estar bien.",
+    "motivacion": "independencia",
+    "frase": "Hacemos la vida más simple y buena",
+    "punto": {
+      "x": -0.2,
+      "y": -0.6,
+      "croma": 0.4
+    }
+  },
+  {
+    "id": "explorador",
+    "nombre": "Explorador",
+    "enPalabrasSimples": "Una marca inquieta que invita a salir, probar y descubrir.",
+    "motivacion": "independencia",
+    "frase": "Te invitamos a descubrir y a vivir con libertad",
+    "punto": {
+      "x": -0.3,
+      "y": 0.3,
+      "croma": 0.6
+    }
+  },
+  {
+    "id": "sabio",
+    "nombre": "Sabio",
+    "enPalabrasSimples": "Una marca que sabe y explica: ayuda a entender antes de decidir.",
+    "motivacion": "independencia",
+    "frase": "Te ayudamos a entender y a decidir mejor",
+    "punto": {
+      "x": 0.5,
+      "y": 0.4,
+      "croma": 0.3
+    }
+  },
+  {
+    "id": "heroe",
+    "nombre": "Héroe",
+    "enPalabrasSimples": "Una marca que reta, empuja a superarse y celebra el esfuerzo.",
+    "motivacion": "riesgo_maestria",
+    "frase": "Te retamos a superarte",
+    "punto": {
+      "x": -0.4,
+      "y": 0.6,
+      "croma": 0.8
+    }
+  },
+  {
+    "id": "rebelde",
+    "nombre": "Rebelde",
+    "enPalabrasSimples": "Una marca que cuestiona lo de siempre y propone otra forma de hacerlo.",
+    "motivacion": "riesgo_maestria",
+    "frase": "Rompemos las reglas que ya no sirven",
+    "punto": {
+      "x": -0.2,
+      "y": 0.8,
+      "croma": 0.8
+    }
+  },
+  {
+    "id": "mago",
+    "nombre": "Mago",
+    "enPalabrasSimples": "Una marca que transforma y vuelve posible lo que parecía difícil.",
+    "motivacion": "riesgo_maestria",
+    "frase": "Hacemos posible lo que parecía imposible",
+    "punto": {
+      "x": 0.6,
+      "y": 0.5,
+      "croma": 0.8
+    }
+  },
+  {
+    "id": "persona_comun",
+    "nombre": "Persona común",
+    "enPalabrasSimples": "Una marca de igual a igual, sencilla y sin pretensiones.",
+    "motivacion": "pertenencia",
+    "frase": "Somos como tú, sin pretensiones",
+    "punto": {
+      "x": -0.6,
+      "y": -0.1,
+      "croma": 0.6
+    }
+  },
+  {
+    "id": "amante",
+    "nombre": "Amante",
+    "enPalabrasSimples": "Una marca que despierta deseo y cuida cada detalle de los sentidos.",
+    "motivacion": "pertenencia",
+    "frase": "Despertamos deseo, belleza y conexión",
+    "punto": {
+      "x": -0.45,
+      "y": -0.2,
+      "croma": 0.55
+    }
+  },
+  {
+    "id": "bufon",
+    "nombre": "Bufón",
+    "enPalabrasSimples": "Una marca con humor que pone alegría en el día.",
+    "motivacion": "pertenencia",
+    "frase": "Ponemos alegría y humor en tu día",
+    "punto": {
+      "x": -0.6,
+      "y": -0.4,
+      "croma": 0.9
+    }
+  },
+  {
+    "id": "cuidador",
+    "nombre": "Cuidador",
+    "enPalabrasSimples": "Una marca que protege, acompaña y está pendiente de la gente.",
+    "motivacion": "estabilidad",
+    "frase": "Cuidamos de ti y de los tuyos",
+    "punto": {
+      "x": 0.1,
+      "y": -0.5,
+      "croma": 0.35
+    }
+  },
+  {
+    "id": "creador",
+    "nombre": "Creador",
+    "enPalabrasSimples": "Una marca que inventa y hace cosas nuevas con sus propias manos.",
+    "motivacion": "estabilidad",
+    "frase": "Creamos lo que no existía",
+    "punto": {
+      "x": -0.1,
+      "y": 0.4,
+      "croma": 0.8
+    }
+  },
+  {
+    "id": "gobernante",
+    "nombre": "Gobernante",
+    "enPalabrasSimples": "Una marca que lidera con orden, excelencia y control.",
+    "motivacion": "estabilidad",
+    "frase": "Lideramos con excelencia y orden",
+    "punto": {
+      "x": -0.1,
+      "y": 0.85,
+      "croma": 0.3
+    }
+  }
+]

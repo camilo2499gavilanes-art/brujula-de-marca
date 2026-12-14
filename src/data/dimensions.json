@@ -1,0 +1,34 @@
+[
+  {
+    "id": "sinceridad",
+    "nombre": "Sinceridad",
+    "descripcion": "Honesta, sencilla, cercana y con los pies en la tierra."
+  },
+  {
+    "id": "emocion",
+    "nombre": "Emoción",
+    "descripcion": "Atrevida, animada, imaginativa y al día."
+  },
+  {
+    "id": "competencia",
+    "nombre": "Competencia",
+    "descripcion": "Confiable, inteligente y exitosa."
+  },
+  {
+    "id": "sofisticacion",
+    "nombre": "Sofisticación",
+    "descripcion": "Refinada, elegante y con encanto."
+  },
+  {
+    "id": "rudeza",
+    "nombre": "Rudeza",
+    "descripcion": "Resistente, aventurera y de aire libre."
+  },
+  {
+    "id": "pasion",
+    "nombre": "Pasión",
+    "descripcion": "Intensa, fervorosa y orgullosa de lo suyo.",
+    "opcional": true,
+    "nota": "Adaptación cultural: apareció como dimensión propia en un estudio en España. No está validada en Colombia."
+  }
+]

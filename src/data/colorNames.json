@@ -1,0 +1,130 @@
+[
+  {
+    "nombre": "Negro",
+    "hex": "#111111"
+  },
+  {
+    "nombre": "Grafito",
+    "hex": "#3A3A3A"
+  },
+  {
+    "nombre": "Gris medio",
+    "hex": "#8A8A8A"
+  },
+  {
+    "nombre": "Gris claro",
+    "hex": "#D4D4D4"
+  },
+  {
+    "nombre": "Blanco",
+    "hex": "#FFFFFF"
+  },
+  {
+    "nombre": "Crema",
+    "hex": "#F5EBD7"
+  },
+  {
+    "nombre": "Arena",
+    "hex": "#D8C3A0"
+  },
+  {
+    "nombre": "Café",
+    "hex": "#6B4226"
+  },
+  {
+    "nombre": "Terracota",
+    "hex": "#C0643F"
+  },
+  {
+    "nombre": "Rojo",
+    "hex": "#D7263D"
+  },
+  {
+    "nombre": "Vinotinto",
+    "hex": "#5A1E33"
+  },
+  {
+    "nombre": "Coral",
+    "hex": "#FF7F6B"
+  },
+  {
+    "nombre": "Naranja",
+    "hex": "#F57C20"
+  },
+  {
+    "nombre": "Mostaza",
+    "hex": "#D9A21B"
+  },
+  {
+    "nombre": "Amarillo",
+    "hex": "#FACC15"
+  },
+  {
+    "nombre": "Verde lima",
+    "hex": "#A6D63A"
+  },
+  {
+    "nombre": "Verde hoja",
+    "hex": "#3F8F3A"
+  },
+  {
+    "nombre": "Verde selva",
+    "hex": "#187649"
+  },
+  {
+    "nombre": "Verde oliva",
+    "hex": "#6B7A2F"
+  },
+  {
+    "nombre": "Verde menta",
+    "hex": "#9ED9C0"
+  },
+  {
+    "nombre": "Turquesa",
+    "hex": "#1FB5A8"
+  },
+  {
+    "nombre": "Azul cielo",
+    "hex": "#7CC3EA"
+  },
+  {
+    "nombre": "Azul",
+    "hex": "#1D4ED8"
+  },
+  {
+    "nombre": "Azul marino",
+    "hex": "#1F3A5F"
+  },
+  {
+    "nombre": "Violeta",
+    "hex": "#5B3DF5"
+  },
+  {
+    "nombre": "Lila",
+    "hex": "#CDB4DB"
+  },
+  {
+    "nombre": "Morado",
+    "hex": "#6D2E8C"
+  },
+  {
+    "nombre": "Fucsia",
+    "hex": "#D21966"
+  },
+  {
+    "nombre": "Rosado",
+    "hex": "#EA8396"
+  },
+  {
+    "nombre": "Rosa palo",
+    "hex": "#F2C1B6"
+  },
+  {
+    "nombre": "Dorado",
+    "hex": "#C9A646"
+  },
+  {
+    "nombre": "Plateado",
+    "hex": "#B8BCC2"
+  }
+]

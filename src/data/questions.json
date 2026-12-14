@@ -1,0 +1,3558 @@
+[
+  {
+    "id": "A1",
+    "bloque": "A",
+    "expres": true,
+    "tipo": "texto",
+    "variante": "nombre",
+    "titulo": "Nombre",
+    "texto": {
+      "tu": "¿Cómo se llama tu marca? Si aún no tiene nombre, no pasa nada.",
+      "usted": "¿Cómo se llama su marca? Si aún no tiene nombre, no pasa nada."
+    },
+    "ayuda": "El nombre aparece en el diagnóstico, en las vistas previas y en el kit. Si todavía no existe, trabajamos con uno provisional.",
+    "ejemploGeneral": "Sazón de la 5",
+    "alimenta": [
+      "Encabezados",
+      "Mockups",
+      "Sugerencias de nombre (Fase 3)"
+    ]
+  },
+  {
+    "id": "A2",
+    "bloque": "A",
+    "expres": true,
+    "tipo": "tarjetas",
+    "variante": "nicho",
+    "titulo": "Sector",
+    "texto": {
+      "tu": "¿A qué se dedica tu negocio? Elige tu sector y cuéntalo en una frase.",
+      "usted": "¿A qué se dedica su negocio? Elija su sector y cuéntelo en una frase."
+    },
+    "ayuda": "El sector define los ejemplos, los códigos visuales con los que compite la marca y las familias de color que mejor le encajan.",
+    "ejemploGeneral": "Panadería de barrio con productos de masa madre.",
+    "ejemplosPorNicho": {
+      "restaurantes": "Restaurante de almuerzos caseros vallecaucanos en el barrio San Fernando.",
+      "alimentos_empacados": "Snacks horneados de plátano y yuca que vendemos en tiendas y ferias.",
+      "salud_bienestar": "Centro de fisioterapia y masajes terapéuticos en el sur de Cali.",
+      "deporte_fitness": "Escuela de patinaje para niños y adultos con clases en parques de Cali.",
+      "belleza_estetica": "Estudio de uñas y pestañas con atención por cita en el norte de Cali.",
+      "moda": "Marca de ropa con estampados inspirados en el Pacífico, con venta en línea.",
+      "tecnologia": "Software para que peluquerías y consultorios agenden citas por WhatsApp.",
+      "servicios_profesionales": "Firma contable que lleva la contabilidad y los impuestos de pequeñas empresas.",
+      "educacion_infancia": "Jardín infantil con enfoque en arte y naturaleza para niños de 2 a 5 años.",
+      "arte_cultura": "Academia y compañía de salsa caleña que da clases y presenta shows.",
+      "turismo_eventos": "Hostal boutique en el barrio San Antonio con recorridos a pie por Cali.",
+      "agro_natural": "Café de especialidad de una finca familiar en Trujillo, Valle.",
+      "hogar_oficios": "Reparaciones eléctricas y de plomería a domicilio en Cali.",
+      "mascotas": "Peluquería y spa para perros y gatos con recogida a domicilio.",
+      "social_publico": "Programa público de recreación y deporte en parques de Cali."
+    },
+    "alimenta": [
+      "Guía por nicho",
+      "Ejemplos",
+      "Pesos del motor de color"
+    ]
+  },
+  {
+    "id": "A3",
+    "bloque": "A",
+    "expres": true,
+    "tipo": "unica",
+    "titulo": "Etapa",
+    "texto": {
+      "tu": "¿En qué momento está tu marca?",
+      "usted": "¿En qué momento está su marca?"
+    },
+    "ayuda": "Una marca que ya existe tiene activos que la gente reconoce. Si es una renovación, cuidamos lo que vale la pena conservar.",
+    "opciones": [
+      {
+        "id": "idea",
+        "etiqueta": "Es una idea"
+      },
+      {
+        "id": "nueva",
+        "etiqueta": "Acaba de nacer"
+      },
+      {
+        "id": "renovar",
+        "etiqueta": "Ya existe y quiere renovarse"
+      }
+    ],
+    "alimenta": [
+      "Activa A5",
+      "Modo renovación"
+    ]
+  },
+  {
+    "id": "A4",
+    "bloque": "A",
+    "expres": false,
+    "tipo": "multiple",
+    "titulo": "Alcance",
+    "texto": {
+      "tu": "¿Dónde están tus clientes?",
+      "usted": "¿Dónde están sus clientes?"
+    },
+    "ayuda": "El alcance cambia el idioma, las referencias culturales y qué tan local puede sonar la marca.",
+    "opciones": [
+      {
+        "id": "barrio",
+        "etiqueta": "Mi barrio"
+      },
+      {
+        "id": "ciudad",
+        "etiqueta": "Mi ciudad"
+      },
+      {
+        "id": "region",
+        "etiqueta": "Mi región"
+      },
+      {
+        "id": "pais",
+        "etiqueta": "Todo el país"
+      },
+      {
+        "id": "otros_paises",
+        "etiqueta": "Otros países"
+      },
+      {
+        "id": "en_linea",
+        "etiqueta": "Solo en línea"
+      }
+    ],
+    "porDefectoPorNicho": {
+      "_general": [
+        "ciudad"
+      ],
+      "alimentos_empacados": [
+        "region"
+      ],
+      "moda": [
+        "pais",
+        "en_linea"
+      ],
+      "tecnologia": [
+        "pais",
+        "en_linea"
+      ],
+      "turismo_eventos": [
+        "pais",
+        "otros_paises"
+      ],
+      "agro_natural": [
+        "pais",
+        "en_linea"
+      ]
+    },
+    "alimenta": [
+      "Contexto cultural",
+      "Idioma"
+    ]
+  },
+  {
+    "id": "A5",
+    "bloque": "A",
+    "expres": false,
+    "tipo": "imagen",
+    "variante": "activos",
+    "titulo": "Activos que se conservan",
+    "texto": {
+      "tu": "Si ya tienes logo, colores o tipografía, ¿qué quieres conservar?",
+      "usted": "Si ya tiene logo, colores o tipografía, ¿qué quiere conservar?"
+    },
+    "ayuda": "Lo que la gente ya reconoce vale oro. Los colores que se conservan quedan bloqueados en las propuestas.",
+    "casillas": [
+      {
+        "id": "logo",
+        "etiqueta": "El logo"
+      },
+      {
+        "id": "colores",
+        "etiqueta": "Los colores"
+      },
+      {
+        "id": "tipografia",
+        "etiqueta": "La tipografía"
+      },
+      {
+        "id": "nombre",
+        "etiqueta": "El nombre"
+      }
+    ],
+    "alimenta": [
+      "Colores bloqueados",
+      "Restricciones"
+    ]
+  },
+  {
+    "id": "B1",
+    "bloque": "B",
+    "expres": true,
+    "tipo": "texto",
+    "titulo": "Propósito",
+    "texto": {
+      "tu": "Completa la frase \"Existimos para…\", pensando en algo más que vender.",
+      "usted": "Complete la frase \"Existimos para…\", pensando en algo más que vender."
+    },
+    "ayuda": "El propósito es la brújula: cuando haya dudas entre dos colores o dos frases, gana la que más se acerque a él.",
+    "ejemploGeneral": "Existimos para que comer sano en el barrio sea fácil y sabroso.",
+    "ejemplosPorNicho": {
+      "restaurantes": "Existimos para que almorzar fuera de casa se sienta como comer donde la abuela.",
+      "alimentos_empacados": "Existimos para que picar algo rico no sea sinónimo de comer mal.",
+      "salud_bienestar": "Existimos para que las personas vuelvan a moverse sin dolor y sin miedo.",
+      "deporte_fitness": "Existimos para que más personas descubran la alegría de moverse sobre ruedas.",
+      "belleza_estetica": "Existimos para que cada clienta salga sintiéndose cuidada y segura de sí misma.",
+      "moda": "Existimos para que la gente se vista con orgullo de dónde viene.",
+      "tecnologia": "Existimos para que los pequeños negocios dejen de perder tiempo en tareas repetitivas.",
+      "servicios_profesionales": "Existimos para que los emprendedores duerman tranquilos con sus cuentas.",
+      "educacion_infancia": "Existimos para que los niños aprendan jugando y crezcan seguros de sí mismos.",
+      "arte_cultura": "Existimos para que la salsa siga siendo un orgullo vivo de la ciudad.",
+      "turismo_eventos": "Existimos para que quien visite Cali se lleve la ciudad en el corazón.",
+      "agro_natural": "Existimos para que el trabajo de las familias cafeteras se pague y se reconozca.",
+      "hogar_oficios": "Existimos para que arreglar algo en la casa no sea un dolor de cabeza.",
+      "mascotas": "Existimos para que las mascotas se sientan tan queridas como en casa.",
+      "social_publico": "Existimos para que cada barrio tenga un espacio seguro para jugar y encontrarse."
+    },
+    "alimenta": [
+      "Propósito",
+      "Faceta cultura",
+      "Textos"
+    ]
+  },
+  {
+    "id": "B2",
+    "bloque": "B",
+    "expres": false,
+    "tipo": "textoLargo",
+    "titulo": "Historia",
+    "texto": {
+      "tu": "¿Cómo nació la marca? Cuéntalo en 3 a 5 frases, como se lo contarías a un amigo.",
+      "usted": "¿Cómo nació la marca? Cuéntelo en 3 a 5 frases, como se lo contaría a un amigo."
+    },
+    "ayuda": "Las historias reales se recuerdan mejor que los adjetivos. De aquí sale la historia de marca y pistas sobre la voz.",
+    "ejemploGeneral": "Mi mamá vendía empanadas en la puerta de la casa. Cuando se pensionó, convertimos su receta en negocio. Hoy cocinamos lo mismo, con el mismo cariño.",
+    "alimenta": [
+      "Historia de marca",
+      "Voz"
+    ]
+  },
+  {
+    "id": "B3",
+    "bloque": "B",
+    "expres": true,
+    "tipo": "texto",
+    "titulo": "Problema que resuelve",
+    "texto": {
+      "tu": "¿Qué problema le resuelves a tu cliente?",
+      "usted": "¿Qué problema le resuelve a su cliente?"
+    },
+    "ayuda": "La gente no compra productos: compra soluciones. Este problema es la base de la propuesta de valor.",
+    "ejemploGeneral": "No tener tiempo de cocinar y no querer comer comida chatarra.",
+    "ejemplosPorNicho": {
+      "restaurantes": "Comer rico y casero entre semana sin gastar más de una hora ni mucha plata.",
+      "alimentos_empacados": "Un antojo práctico con ingredientes que la gente reconoce.",
+      "salud_bienestar": "Dolor de espalda y lesiones que no mejoran con remedios caseros.",
+      "deporte_fitness": "Aprender a patinar con seguridad y sin vergüenza por empezar.",
+      "belleza_estetica": "Uñas que duran bonitas y un servicio puntual, sin esperas eternas.",
+      "moda": "Ropa original y de buena calidad que no se ve igual a la de todo el mundo.",
+      "tecnologia": "Clientes que no llegan a la cita y horas perdidas confirmando por teléfono.",
+      "servicios_profesionales": "Miedo a las multas y no entender los propios números.",
+      "educacion_infancia": "Padres que trabajan y necesitan un lugar seguro donde sus hijos aprendan de verdad.",
+      "arte_cultura": "Aprender a bailar bien, sin pena, en un ambiente que se siente como familia.",
+      "turismo_eventos": "Visitantes que no saben qué hacer en Cali ni a quién creerle.",
+      "agro_natural": "Tomar un café rico y fresco, y saber de dónde viene.",
+      "hogar_oficios": "Daños urgentes y técnicos que no llegan, cobran de más o dejan todo sucio.",
+      "mascotas": "Dueños sin tiempo que temen que maltraten a su mascota en el baño.",
+      "social_publico": "Falta de espacios gratuitos y seguros para que niños y adultos hagan deporte."
+    },
+    "alimenta": [
+      "Propuesta de valor"
+    ]
+  },
+  {
+    "id": "B4",
+    "bloque": "B",
+    "expres": true,
+    "tipo": "texto",
+    "titulo": "Lo que extrañarían",
+    "texto": {
+      "tu": "Si tu marca desapareciera mañana, ¿qué extrañarían tus clientes?",
+      "usted": "Si su marca desapareciera mañana, ¿qué extrañarían sus clientes?"
+    },
+    "ayuda": "Lo que la gente extrañaría muestra la diferencia real y el beneficio emocional de la marca.",
+    "ejemploGeneral": "La atención de siempre y que nos sepamos su pedido de memoria.",
+    "ejemplosPorNicho": {
+      "restaurantes": "El sancocho de los viernes y que los llamen por su nombre.",
+      "alimentos_empacados": "El crocante sin exceso de aceite y saber quién los hace.",
+      "salud_bienestar": "Sentirse escuchados y que les expliquen qué les pasa con palabras claras.",
+      "deporte_fitness": "El grupo de los domingos y los profes que no se rinden con nadie.",
+      "belleza_estetica": "El rato de descanso y que siempre le entiendan el diseño que pide.",
+      "moda": "Los estampados que nadie más tiene y las historias detrás de cada uno.",
+      "tecnologia": "Que la agenda se llene sola y el soporte que responde en minutos.",
+      "servicios_profesionales": "Que les expliquen sus números en un lenguaje que entienden.",
+      "educacion_infancia": "La huerta, las canciones y saber cada día qué hizo su hijo.",
+      "arte_cultura": "La energía de los ensayos y salir a presentarse con el grupo.",
+      "turismo_eventos": "Las recomendaciones del anfitrión y la terraza al atardecer.",
+      "agro_natural": "El sabor a panela y frutos rojos, y conocer a la familia que lo cultiva.",
+      "hogar_oficios": "Que lleguen a la hora, con uniforme, y dejen todo limpio.",
+      "mascotas": "Ver a su perro feliz al llegar y las fotos del antes y después.",
+      "social_publico": "Los sábados en el parque y los profes que conocen a cada familia."
+    },
+    "alimenta": [
+      "Diferenciación",
+      "Beneficio emocional"
+    ]
+  },
+  {
+    "id": "B5",
+    "bloque": "B",
+    "expres": true,
+    "tipo": "tarjetas",
+    "variante": "valores",
+    "titulo": "Valores",
+    "texto": {
+      "tu": "Elige de 3 a 5 valores y cuéntanos cómo se nota cada uno en lo que haces.",
+      "usted": "Elija de 3 a 5 valores y cuéntenos cómo se nota cada uno en lo que hace."
+    },
+    "ayuda": "Un valor solo cuenta si se nota en acciones concretas. Por eso cada valor pide una frase.",
+    "ejemploGeneral": "Honestidad: si un producto se acaba, lo decimos antes de cobrar.",
+    "ejemplosPorNicho": {
+      "restaurantes": "Cercanía: saludamos por su nombre a los clientes de todos los días.",
+      "alimentos_empacados": "Honestidad: la etiqueta dice exactamente qué tiene, sin letra pequeña.",
+      "salud_bienestar": "Servicio: llamamos al paciente dos días después de cada sesión para saber cómo sigue.",
+      "deporte_fitness": "Seguridad: nadie entra a la pista sin casco, rodilleras y calentamiento.",
+      "belleza_estetica": "Calidad: usamos productos con registro y esterilizamos todo frente a la clienta.",
+      "moda": "Orgullo local: cada colección cuenta una historia de un municipio del Pacífico.",
+      "tecnologia": "Simplicidad: cualquier persona configura su agenda en menos de diez minutos.",
+      "servicios_profesionales": "Honestidad: decimos desde el inicio cuánto cuesta y qué incluye.",
+      "educacion_infancia": "Cercanía: cada familia recibe un resumen diario de cómo le fue a su hijo.",
+      "arte_cultura": "Orgullo local: cada coreografía homenajea a un barrio o a un músico de Cali.",
+      "turismo_eventos": "Cercanía: cada huésped recibe un mapa hecho a mano con nuestros lugares favoritos.",
+      "agro_natural": "Sostenibilidad: pagamos a los recolectores por encima del promedio y lo publicamos.",
+      "hogar_oficios": "Disciplina: llegamos a la hora acordada o la visita no se cobra.",
+      "mascotas": "Servicio: ninguna mascota se seda y el dueño puede ver el baño por video.",
+      "social_publico": "Inclusión: todas las actividades se adaptan para personas con discapacidad."
+    },
+    "opciones": [
+      {
+        "id": "honestidad",
+        "etiqueta": "Honestidad",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "inocente": 1
+          }
+        }
+      },
+      {
+        "id": "cercania",
+        "etiqueta": "Cercanía",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "calidad",
+        "etiqueta": "Calidad",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1
+          },
+          "arquetipos": {
+            "creador": 1
+          }
+        }
+      },
+      {
+        "id": "innovacion",
+        "etiqueta": "Innovación",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "mago": 1,
+            "creador": 1
+          }
+        }
+      },
+      {
+        "id": "alegria",
+        "etiqueta": "Alegría",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "bufon": 1
+          }
+        }
+      },
+      {
+        "id": "sostenibilidad",
+        "etiqueta": "Sostenibilidad",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "cuidador": 1
+          }
+        }
+      },
+      {
+        "id": "tradicion",
+        "etiqueta": "Tradición",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 1
+          },
+          "arquetipos": {
+            "sabio": 1
+          }
+        }
+      },
+      {
+        "id": "excelencia",
+        "etiqueta": "Excelencia",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1,
+            "sofisticacion": 1
+          },
+          "arquetipos": {
+            "gobernante": 1
+          }
+        }
+      },
+      {
+        "id": "inclusion",
+        "etiqueta": "Inclusión",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "persona_comun": 1,
+            "cuidador": 1
+          }
+        }
+      },
+      {
+        "id": "valentia",
+        "etiqueta": "Valentía",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1,
+            "rudeza": 1
+          },
+          "arquetipos": {
+            "heroe": 1
+          }
+        }
+      },
+      {
+        "id": "simplicidad",
+        "etiqueta": "Simplicidad",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "inocente": 1
+          }
+        }
+      },
+      {
+        "id": "servicio",
+        "etiqueta": "Servicio",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "cuidador": 1
+          }
+        }
+      },
+      {
+        "id": "creatividad",
+        "etiqueta": "Creatividad",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "creador": 1
+          }
+        }
+      },
+      {
+        "id": "disciplina",
+        "etiqueta": "Disciplina",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1,
+            "rudeza": 1
+          },
+          "arquetipos": {
+            "heroe": 1
+          }
+        }
+      },
+      {
+        "id": "seguridad",
+        "etiqueta": "Seguridad",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1
+          },
+          "arquetipos": {
+            "cuidador": 1,
+            "gobernante": 1
+          }
+        }
+      },
+      {
+        "id": "comunidad",
+        "etiqueta": "Comunidad",
+        "efectos": {
+          "personalidad": {
+            "pasion": 1
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "orgullo_local",
+        "etiqueta": "Orgullo local",
+        "efectos": {
+          "personalidad": {
+            "pasion": 1
+          },
+          "arquetipos": {
+            "persona_comun": 1,
+            "explorador": 1
+          }
+        }
+      }
+    ],
+    "minSeleccion": 3,
+    "maxSeleccion": 5,
+    "plantillaAporte": "el valor {opcion}",
+    "alimenta": [
+      "Cultura",
+      "Personalidad",
+      "Voz"
+    ]
+  },
+  {
+    "id": "B6",
+    "bloque": "B",
+    "expres": false,
+    "tipo": "texto",
+    "titulo": "Visión",
+    "texto": {
+      "tu": "¿Cómo imaginas tu marca en 5 años?",
+      "usted": "¿Cómo imagina su marca en 5 años?"
+    },
+    "ayuda": "La visión ayuda a elegir una identidad que aguante el crecimiento, no solo el presente.",
+    "ejemploGeneral": "Con dos locales propios y una tienda en línea que venda en todo el país.",
+    "ejemplosPorNicho": {
+      "restaurantes": "Tres sedes en Cali y una línea de sopas congeladas.",
+      "alimentos_empacados": "En las principales cadenas del suroccidente, con dos líneas nuevas.",
+      "salud_bienestar": "Un centro de referencia en rehabilitación deportiva del suroccidente.",
+      "deporte_fitness": "La escuela de patinaje más grande del Valle, con torneos propios.",
+      "belleza_estetica": "Dos estudios propios y una academia para formar manicuristas.",
+      "moda": "Tienda propia en Cali y ventas a otros países de Latinoamérica.",
+      "tecnologia": "La herramienta de agendamiento preferida por las pymes del país.",
+      "servicios_profesionales": "Una firma con 30 clientes fijos y servicio de asesoría financiera.",
+      "educacion_infancia": "Dos sedes y un programa para el primer año de primaria.",
+      "arte_cultura": "Una compañía que gira por festivales de Latinoamérica.",
+      "turismo_eventos": "Tres hostales en el Pacífico y el Valle con la misma experiencia.",
+      "agro_natural": "Exportar a dos países y abrir una tienda en la finca.",
+      "hogar_oficios": "Cinco equipos en la calle y contratos con conjuntos residenciales.",
+      "mascotas": "Una cadena de spas para mascotas en el Valle.",
+      "social_publico": "Presencia en todas las comunas, con líderes formados en cada barrio."
+    },
+    "alimenta": [
+      "Visión",
+      "Durabilidad"
+    ]
+  },
+  {
+    "id": "C1",
+    "bloque": "C",
+    "expres": true,
+    "tipo": "texto",
+    "variante": "cliente",
+    "titulo": "Cliente ideal",
+    "texto": {
+      "tu": "¿Quién es tu cliente ideal? Edad aproximada, dónde vive y a qué se dedica.",
+      "usted": "¿Quién es su cliente ideal? Edad aproximada, dónde vive y a qué se dedica."
+    },
+    "ayuda": "La marca se diseña para alguien concreto. La edad también define el tamaño de letra y el tono.",
+    "ejemploGeneral": "Mujeres de 30 a 45 años del sur de Cali, profesionales y con hijos.",
+    "ejemplosPorNicho": {
+      "restaurantes": "Oficinistas de 25 a 45 años que trabajan cerca y almuerzan solos o en grupo.",
+      "alimentos_empacados": "Madres y padres de 28 a 45 años que compran meriendas para la familia.",
+      "salud_bienestar": "Adultos de 30 a 60 años, con trabajo de oficina o que hacen deporte los fines de semana.",
+      "deporte_fitness": "Padres de niños de 6 a 12 años y adultos de 20 a 40 que quieren un deporte nuevo.",
+      "belleza_estetica": "Mujeres de 22 a 40 años, profesionales o emprendedoras, que cuidan su imagen.",
+      "moda": "Personas de 20 a 35 años, creativas, que compran por Instagram y valoran lo hecho aquí.",
+      "tecnologia": "Dueños de negocios de servicios de 28 a 50 años, sin equipo de sistemas.",
+      "servicios_profesionales": "Dueños de pymes de 30 a 55 años, con negocios de 2 a 20 empleados.",
+      "educacion_infancia": "Padres y madres de 25 a 40 años que trabajan y viven en el sur de Cali.",
+      "arte_cultura": "Jóvenes y adultos de 16 a 40 años, caleños y turistas que quieren aprender.",
+      "turismo_eventos": "Viajeros de 25 a 45 años, nacionales y extranjeros, que buscan experiencias locales.",
+      "agro_natural": "Personas de 25 a 50 años que disfrutan el café en casa y compran en línea.",
+      "hogar_oficios": "Propietarios y administradores de 30 a 60 años en conjuntos residenciales.",
+      "mascotas": "Personas de 25 a 45 años que tratan a su mascota como parte de la familia.",
+      "social_publico": "Familias de los barrios: niños de 6 a 14 años y adultos mayores."
+    },
+    "opciones": [
+      {
+        "id": "menores_18",
+        "etiqueta": "Menores de 18"
+      },
+      {
+        "id": "r18_24",
+        "etiqueta": "18 a 24"
+      },
+      {
+        "id": "r25_34",
+        "etiqueta": "25 a 34"
+      },
+      {
+        "id": "r35_44",
+        "etiqueta": "35 a 44"
+      },
+      {
+        "id": "r45_54",
+        "etiqueta": "45 a 54"
+      },
+      {
+        "id": "r55_64",
+        "etiqueta": "55 a 64"
+      },
+      {
+        "id": "r65",
+        "etiqueta": "65 o más"
+      }
+    ],
+    "alimenta": [
+      "Faceta reflejo",
+      "Tono",
+      "Tamaños de letra"
+    ]
+  },
+  {
+    "id": "C2",
+    "bloque": "C",
+    "expres": false,
+    "tipo": "multiple",
+    "titulo": "Lo que le importa",
+    "texto": {
+      "tu": "¿Qué le importa en la vida? Elige hasta 5.",
+      "usted": "¿Qué le importa en la vida? Elija hasta 5."
+    },
+    "ayuda": "Lo que el cliente valora en su vida dice cómo quiere verse a sí mismo cuando elige una marca.",
+    "opciones": [
+      {
+        "id": "familia",
+        "etiqueta": "Familia",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 0.5
+          },
+          "arquetipos": {
+            "cuidador": 1
+          }
+        }
+      },
+      {
+        "id": "ahorro",
+        "etiqueta": "Ahorro",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 0.5
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "estatus",
+        "etiqueta": "Estatus",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 0.5
+          },
+          "arquetipos": {
+            "gobernante": 1
+          }
+        }
+      },
+      {
+        "id": "salud",
+        "etiqueta": "Salud",
+        "efectos": {
+          "arquetipos": {
+            "cuidador": 1,
+            "inocente": 1
+          }
+        }
+      },
+      {
+        "id": "aventura",
+        "etiqueta": "Aventura",
+        "efectos": {
+          "personalidad": {
+            "rudeza": 0.5,
+            "emocion": 0.5
+          },
+          "arquetipos": {
+            "explorador": 1
+          }
+        }
+      },
+      {
+        "id": "comodidad",
+        "etiqueta": "Comodidad",
+        "efectos": {
+          "arquetipos": {
+            "inocente": 1
+          }
+        }
+      },
+      {
+        "id": "aprender",
+        "etiqueta": "Aprender",
+        "efectos": {
+          "personalidad": {
+            "competencia": 0.5
+          },
+          "arquetipos": {
+            "sabio": 1
+          }
+        }
+      },
+      {
+        "id": "comunidad",
+        "etiqueta": "Comunidad",
+        "efectos": {
+          "personalidad": {
+            "pasion": 0.5
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "belleza",
+        "etiqueta": "Belleza",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 0.5
+          },
+          "arquetipos": {
+            "amante": 1
+          }
+        }
+      },
+      {
+        "id": "rapidez",
+        "etiqueta": "Rapidez",
+        "efectos": {
+          "personalidad": {
+            "competencia": 0.5
+          },
+          "arquetipos": {
+            "heroe": 1
+          }
+        }
+      },
+      {
+        "id": "tradicion",
+        "etiqueta": "Tradición",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 0.5
+          },
+          "arquetipos": {
+            "gobernante": 1
+          }
+        }
+      },
+      {
+        "id": "medio_ambiente",
+        "etiqueta": "Medio ambiente",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 0.5
+          },
+          "arquetipos": {
+            "inocente": 1,
+            "explorador": 1
+          }
+        }
+      }
+    ],
+    "maxSeleccion": 5,
+    "plantillaAporte": "{opcion} entre lo que le importa al cliente",
+    "porDefectoPorNicho": {
+      "_general": [
+        "familia",
+        "comodidad",
+        "ahorro"
+      ],
+      "restaurantes": [
+        "familia",
+        "comodidad",
+        "rapidez"
+      ],
+      "alimentos_empacados": [
+        "familia",
+        "salud",
+        "ahorro"
+      ],
+      "salud_bienestar": [
+        "salud",
+        "familia",
+        "comodidad"
+      ],
+      "deporte_fitness": [
+        "salud",
+        "aventura",
+        "comunidad"
+      ],
+      "belleza_estetica": [
+        "belleza",
+        "estatus",
+        "comodidad"
+      ],
+      "moda": [
+        "belleza",
+        "estatus",
+        "aventura"
+      ],
+      "tecnologia": [
+        "rapidez",
+        "aprender",
+        "comodidad"
+      ],
+      "servicios_profesionales": [
+        "ahorro",
+        "rapidez",
+        "comodidad"
+      ],
+      "educacion_infancia": [
+        "familia",
+        "aprender",
+        "salud"
+      ],
+      "arte_cultura": [
+        "comunidad",
+        "aprender",
+        "aventura"
+      ],
+      "turismo_eventos": [
+        "aventura",
+        "familia",
+        "comodidad"
+      ],
+      "agro_natural": [
+        "medio_ambiente",
+        "salud",
+        "tradicion"
+      ],
+      "hogar_oficios": [
+        "familia",
+        "ahorro",
+        "comodidad"
+      ],
+      "mascotas": [
+        "familia",
+        "salud",
+        "comodidad"
+      ],
+      "social_publico": [
+        "comunidad",
+        "familia",
+        "aprender"
+      ]
+    },
+    "alimenta": [
+      "Autoimagen",
+      "Arquetipo"
+    ]
+  },
+  {
+    "id": "C3",
+    "bloque": "C",
+    "expres": true,
+    "tipo": "texto",
+    "titulo": "Lo que quiere lograr",
+    "texto": {
+      "tu": "¿Qué quiere lograr cuando te compra?",
+      "usted": "¿Qué quiere lograr cuando le compra?"
+    },
+    "ayuda": "Aquí se separa el resultado práctico del emocional: los dos forman la promesa de la marca.",
+    "ejemploGeneral": "Resolver rápido y quedar bien con su familia.",
+    "ejemplosPorNicho": {
+      "restaurantes": "Un almuerzo rico, rápido y a buen precio que le alegre el día.",
+      "alimentos_empacados": "Darle a su familia algo rico sin sentir culpa.",
+      "salud_bienestar": "Volver a su rutina sin dolor y entender cómo cuidarse.",
+      "deporte_fitness": "Ver a su hijo aprender algo nuevo, ganar confianza y gastar energía.",
+      "belleza_estetica": "Verse impecable para su trabajo o un evento, y darse un gusto.",
+      "moda": "Expresar quién es con lo que se pone.",
+      "tecnologia": "Ahorrar tiempo y no perder clientes por desorden.",
+      "servicios_profesionales": "Cumplir a tiempo y tomar mejores decisiones con su dinero.",
+      "educacion_infancia": "Tranquilidad de que su hijo está seguro, feliz y aprendiendo.",
+      "arte_cultura": "Disfrutar, hacer amigos y sentirse parte de la cultura de Cali.",
+      "turismo_eventos": "Vivir Cali como un local, sin riesgos ni trampas para turistas.",
+      "agro_natural": "Darse un gusto diario y apoyar a productores reales.",
+      "hogar_oficios": "Resolver el daño rápido, bien y sin sorpresas en el precio.",
+      "mascotas": "Que su mascota esté limpia, sana y tranquila.",
+      "social_publico": "Un espacio gratis, cercano y seguro para moverse y compartir."
+    },
+    "alimenta": [
+      "Beneficio funcional",
+      "Beneficio emocional"
+    ]
+  },
+  {
+    "id": "C4",
+    "bloque": "C",
+    "expres": false,
+    "tipo": "texto",
+    "titulo": "Dudas antes de comprar",
+    "texto": {
+      "tu": "¿Qué le preocupa o le hace dudar antes de comprar algo como lo tuyo?",
+      "usted": "¿Qué le preocupa o le hace dudar antes de comprar algo como lo suyo?"
+    },
+    "ayuda": "Cada duda es una oportunidad: la marca puede responderla con mensajes y pruebas de confianza.",
+    "ejemploGeneral": "Que no le cumplan con la fecha de entrega.",
+    "ejemplosPorNicho": {
+      "restaurantes": "Que la comida tarde, que no sea higiénica o que el precio suba sin aviso.",
+      "alimentos_empacados": "Que sea caro para el tamaño del paquete o que tenga sellos de advertencia.",
+      "salud_bienestar": "Que le cobren muchas sesiones sin ver mejoría o que el lugar sea frío e impersonal.",
+      "deporte_fitness": "Que sea peligroso, que el grupo sea muy grande o que no vea avances.",
+      "belleza_estetica": "Hongos o infecciones, que el diseño no dure y esperar una hora.",
+      "moda": "Que la talla no le quede, que la tela se dañe o que el envío tarde.",
+      "tecnologia": "Que sea difícil de usar, que cobren de más o que nadie responda si falla.",
+      "servicios_profesionales": "Que le cobren extra por todo, que no le contesten o que haya errores en una declaración.",
+      "educacion_infancia": "La seguridad, la higiene, el número de niños por profesora y el costo.",
+      "arte_cultura": "Sentirse torpe, que el grupo tenga un nivel muy alto o que el horario no le sirva.",
+      "turismo_eventos": "La seguridad del barrio, que las fotos no correspondan y las reseñas negativas.",
+      "agro_natural": "Que el café llegue viejo, que sea caro o que lo de \"origen\" sea puro cuento.",
+      "hogar_oficios": "Dejar entrar a un desconocido, que el arreglo falle y que el precio cambie.",
+      "mascotas": "Que lo traten mal, que se escape o que se enferme después del baño.",
+      "social_publico": "Que sea solo de paso, que cancelen las actividades o que sea inseguro."
+    },
+    "alimenta": [
+      "Mensajes",
+      "Pruebas de confianza"
+    ]
+  },
+  {
+    "id": "C5",
+    "bloque": "C",
+    "expres": false,
+    "tipo": "multiple",
+    "titulo": "Canales",
+    "texto": {
+      "tu": "¿Dónde te encuentra y dónde pasa su tiempo?",
+      "usted": "¿Dónde encuentra su marca y dónde pasa su tiempo?"
+    },
+    "ayuda": "Los canales definen qué piezas diseñar primero y en qué formatos probar la marca.",
+    "opciones": [
+      {
+        "id": "instagram",
+        "etiqueta": "Instagram"
+      },
+      {
+        "id": "tiktok",
+        "etiqueta": "TikTok"
+      },
+      {
+        "id": "whatsapp",
+        "etiqueta": "WhatsApp"
+      },
+      {
+        "id": "facebook",
+        "etiqueta": "Facebook"
+      },
+      {
+        "id": "google_maps",
+        "etiqueta": "Google y Maps"
+      },
+      {
+        "id": "linkedin",
+        "etiqueta": "LinkedIn"
+      },
+      {
+        "id": "tienda_fisica",
+        "etiqueta": "Tienda física"
+      },
+      {
+        "id": "ferias",
+        "etiqueta": "Ferias"
+      },
+      {
+        "id": "recomendaciones",
+        "etiqueta": "Recomendaciones"
+      }
+    ],
+    "porDefectoPorNicho": {
+      "_general": [
+        "instagram",
+        "whatsapp",
+        "recomendaciones"
+      ],
+      "restaurantes": [
+        "instagram",
+        "whatsapp",
+        "google_maps",
+        "tienda_fisica"
+      ],
+      "alimentos_empacados": [
+        "tienda_fisica",
+        "instagram",
+        "ferias"
+      ],
+      "salud_bienestar": [
+        "google_maps",
+        "whatsapp",
+        "recomendaciones"
+      ],
+      "deporte_fitness": [
+        "instagram",
+        "tiktok",
+        "whatsapp"
+      ],
+      "belleza_estetica": [
+        "instagram",
+        "tiktok",
+        "whatsapp"
+      ],
+      "moda": [
+        "instagram",
+        "tiktok"
+      ],
+      "tecnologia": [
+        "linkedin",
+        "whatsapp",
+        "recomendaciones"
+      ],
+      "servicios_profesionales": [
+        "linkedin",
+        "recomendaciones",
+        "whatsapp"
+      ],
+      "educacion_infancia": [
+        "whatsapp",
+        "facebook",
+        "recomendaciones"
+      ],
+      "arte_cultura": [
+        "instagram",
+        "tiktok",
+        "recomendaciones"
+      ],
+      "turismo_eventos": [
+        "google_maps",
+        "instagram",
+        "recomendaciones"
+      ],
+      "agro_natural": [
+        "instagram",
+        "ferias",
+        "whatsapp"
+      ],
+      "hogar_oficios": [
+        "whatsapp",
+        "google_maps",
+        "recomendaciones"
+      ],
+      "mascotas": [
+        "instagram",
+        "whatsapp",
+        "tienda_fisica"
+      ],
+      "social_publico": [
+        "facebook",
+        "whatsapp",
+        "recomendaciones"
+      ]
+    },
+    "alimenta": [
+      "Puntos de contacto",
+      "Mockups"
+    ]
+  },
+  {
+    "id": "C6",
+    "bloque": "C",
+    "expres": false,
+    "tipo": "texto",
+    "titulo": "Marcas que admira",
+    "texto": {
+      "tu": "¿Qué marcas admira tu cliente, de cualquier sector?",
+      "usted": "¿Qué marcas admira su cliente, de cualquier sector?"
+    },
+    "ayuda": "Las marcas que el cliente admira muestran qué nivel estético espera, aunque sean de otro sector.",
+    "ejemploGeneral": "Una aerolínea por lo puntual, una tienda de ropa local por su empaque y un banco digital por lo fácil.",
+    "alimenta": [
+      "Expectativa estética"
+    ]
+  },
+  {
+    "id": "C7",
+    "bloque": "C",
+    "expres": false,
+    "tipo": "unica",
+    "titulo": "Quién decide",
+    "texto": {
+      "tu": "¿Quién decide la compra y quién la usa?",
+      "usted": "¿Quién decide la compra y quién la usa?"
+    },
+    "ayuda": "Si quien paga y quien usa son personas distintas, la marca debe convencer a las dos.",
+    "opciones": [
+      {
+        "id": "misma",
+        "etiqueta": "La misma persona"
+      },
+      {
+        "id": "distintas",
+        "etiqueta": "Personas distintas (padres e hijos, empresa y empleado)"
+      }
+    ],
+    "porDefectoPorNicho": {
+      "_general": "misma",
+      "educacion_infancia": "distintas"
+    },
+    "alimenta": [
+      "Doble público",
+      "Tono"
+    ]
+  },
+  {
+    "id": "D1",
+    "bloque": "D",
+    "expres": true,
+    "tipo": "texto",
+    "variante": "competidores",
+    "titulo": "Competidores",
+    "texto": {
+      "tu": "Nombra hasta 3 competidores. ¿Qué hacen bien y qué hacen mal?",
+      "usted": "Nombre hasta 3 competidores. ¿Qué hacen bien y qué hacen mal?"
+    },
+    "ayuda": "Conocer a la competencia evita parecerse a ella y muestra espacios libres para destacar.",
+    "ejemploGeneral": "La panadería de la esquina: barata, pero siempre igual.",
+    "ejemplosPorNicho": {
+      "restaurantes": "El corrientazo de la esquina: barato, pero siempre igual. La cadena del centro comercial: rápida, pero sin sabor de casa.",
+      "alimentos_empacados": "Las papas de marca grande: están en todas partes, pero son muy grasosas. Los snacks importados: sanos, pero caros.",
+      "salud_bienestar": "La EPS: cubre, pero hay que esperar semanas. El spa del barrio: agradable, pero sin terapeutas certificados.",
+      "deporte_fitness": "El club competitivo: muy técnico, pero intimida. Los videos de internet: gratis, pero sin nadie que corrija.",
+      "belleza_estetica": "El salón del centro comercial: rápido, pero impersonal. La manicurista a domicilio: barata, pero sin garantía de higiene.",
+      "moda": "Las cadenas de moda rápida: baratas, pero todas iguales. Los diseñadores de lujo: únicos, pero muy caros.",
+      "tecnologia": "Las apps internacionales: completas, pero en inglés y caras. El cuaderno: gratis, pero se pierde todo.",
+      "servicios_profesionales": "El contador independiente: barato, pero siempre ocupado. La firma grande: seria, pero lejana y costosa.",
+      "educacion_infancia": "El jardín tradicional del barrio: cercano, pero con métodos antiguos. El colegio bilingüe: completo, pero muy costoso.",
+      "arte_cultura": "Las escuelas famosas: gran nivel, pero solo para competir. Las clases en bares: divertidas, pero sin método.",
+      "turismo_eventos": "Los hoteles de cadena: cómodos, pero sin alma. Los hostales baratos: buen precio, pero ruidosos.",
+      "agro_natural": "El café de supermercado: barato, pero sin sabor. Las marcas de especialidad grandes: excelentes, pero lejanas.",
+      "hogar_oficios": "El maestro recomendado: barato, pero impuntual. Las empresas grandes: confiables, pero tardan días.",
+      "mascotas": "La veterinaria del barrio: confiable, pero sin tiempo. Las peluquerías de centro comercial: bonitas, pero caras.",
+      "social_publico": "Las escuelas deportivas privadas: buenas, pero pagas. Las actividades sueltas: gratis, pero sin continuidad."
+    },
+    "maxSeleccion": 3,
+    "alimenta": [
+      "Mapa competitivo"
+    ]
+  },
+  {
+    "id": "D2",
+    "bloque": "D",
+    "expres": false,
+    "tipo": "color",
+    "variante": "sector",
+    "titulo": "Colores del sector",
+    "texto": {
+      "tu": "¿Qué colores y estilos se repiten en tu sector? Puedes subir capturas.",
+      "usted": "¿Qué colores y estilos se repiten en su sector? Puede subir capturas."
+    },
+    "ayuda": "Si la marca usa el mismo color que todos, se pierde entre ellos. Con estos colores medimos el parecido.",
+    "alimenta": [
+      "Códigos del sector",
+      "Alerta de parecido"
+    ]
+  },
+  {
+    "id": "D3",
+    "bloque": "D",
+    "expres": true,
+    "tipo": "deslizador",
+    "titulo": "Encajar o destacar",
+    "texto": {
+      "tu": "¿Quieres parecerte a tu sector o destacar frente a él?",
+      "usted": "¿Quiere parecerse a su sector o destacar frente a él?"
+    },
+    "ayuda": "Encajar genera confianza rápida; destacar ayuda a que recuerden la marca. Ninguna opción es mejor: depende de la estrategia.",
+    "deslizadores": [
+      {
+        "id": "encajar_destacar",
+        "izquierda": {
+          "id": "encajar",
+          "etiqueta": "Encajar"
+        },
+        "derecha": {
+          "id": "destacar",
+          "etiqueta": "Destacar"
+        }
+      }
+    ],
+    "alimenta": [
+      "Estrategia de paleta"
+    ]
+  },
+  {
+    "id": "D4",
+    "bloque": "D",
+    "expres": true,
+    "tipo": "texto",
+    "variante": "unicidad",
+    "titulo": "Frase de unicidad",
+    "texto": {
+      "tu": "Completa: \"Somos la única marca de ___ que ___\".",
+      "usted": "Complete: \"Somos la única marca de ___ que ___\"."
+    },
+    "ayuda": "Si la frase no cabe corta y con la palabra \"única\", todavía no hay una diferencia clara. Es la prueba de unicidad de Marty Neumeier.",
+    "ejemploGeneral": "Somos la única panadería del barrio que hornea pan de masa madre todos los días a las 6 a. m.",
+    "ejemplosPorNicho": {
+      "restaurantes": "Somos la única marca de almuerzos en San Fernando que cocina cada día con recetas de las abuelas del Valle.",
+      "alimentos_empacados": "Somos la única marca de snacks que hornea plátano de productores del Valle en lotes pequeños.",
+      "salud_bienestar": "Somos el único centro de fisioterapia del sur que entrega un plan de ejercicios en video para la casa.",
+      "deporte_fitness": "Somos la única escuela de patinaje en Cali que gradúa a cada alumno con un recorrido por la ciclovía.",
+      "belleza_estetica": "Somos el único estudio de uñas del norte que entrega garantía de 15 días en cada diseño.",
+      "moda": "Somos la única marca de ropa que convierte relatos del Pacífico en estampados de edición limitada.",
+      "tecnologia": "Somos el único software de citas que funciona dentro de WhatsApp sin descargar nada.",
+      "servicios_profesionales": "Somos la única firma contable de Cali que entrega un informe mensual de una página en palabras sencillas.",
+      "educacion_infancia": "Somos el único jardín del sur de Cali donde cada niño cuida su propia mata en la huerta.",
+      "arte_cultura": "Somos la única academia de salsa que convierte a sus alumnos en elenco de un show cada semestre.",
+      "turismo_eventos": "Somos el único hostal de San Antonio que incluye un recorrido salsero con un bailarín local.",
+      "agro_natural": "Somos el único café de Trujillo que imprime en cada bolsa el nombre de quien lo recolectó.",
+      "hogar_oficios": "Somos el único servicio de reparaciones de Cali que da garantía escrita de 90 días.",
+      "mascotas": "Somos la única peluquería para mascotas en Cali que transmite el baño en vivo al dueño.",
+      "social_publico": "Somos el único programa de Cali que lleva clases gratuitas de patinaje a parques de cada comuna."
+    },
+    "alimenta": [
+      "Posicionamiento",
+      "Eslogan"
+    ]
+  },
+  {
+    "id": "D5",
+    "bloque": "D",
+    "expres": false,
+    "tipo": "texto",
+    "variante": "lista",
+    "titulo": "Razones para creer",
+    "texto": {
+      "tu": "¿Por qué deberían creerte? Años, certificaciones, testimonios, ingredientes, método.",
+      "usted": "¿Por qué deberían creerle? Años, certificaciones, testimonios, ingredientes, método."
+    },
+    "ayuda": "Las promesas convencen más con pruebas concretas. Estas razones aparecerán en los mensajes de la marca.",
+    "ejemploGeneral": "10 años en el barrio, ingredientes frescos y reseñas de clientes.",
+    "ejemplosPorNicho": {
+      "restaurantes": "15 años de recetas familiares, buenas reseñas en Google y cocina abierta a la vista.",
+      "alimentos_empacados": "Lista corta de ingredientes, registro sanitario y finca de origen identificada.",
+      "salud_bienestar": "Fisioterapeutas con tarjeta profesional, 9 años de experiencia y testimonios de pacientes.",
+      "deporte_fitness": "Entrenadores certificados, 6 años de clases y cientos de alumnos graduados.",
+      "belleza_estetica": "Certificación en bioseguridad, portafolio en Instagram y reseñas de clientas.",
+      "moda": "Telas de algodón colombiano, talleres locales y fotos reales de clientes.",
+      "tecnologia": "Negocios que ya lo usan, prueba gratis de 14 días y soporte en español.",
+      "servicios_profesionales": "12 años de experiencia, contadores con tarjeta profesional y casos de clientes con su permiso.",
+      "educacion_infancia": "Licencia de funcionamiento, profesoras licenciadas y grupos de máximo 12 niños.",
+      "arte_cultura": "Bailarines con premios en festivales, 10 años de trayectoria y videos de cada show.",
+      "turismo_eventos": "Registro Nacional de Turismo vigente, buena calificación y anfitriones nacidos en el barrio.",
+      "agro_natural": "Puntaje de catación, fotos de la finca y tres generaciones cultivando café.",
+      "hogar_oficios": "Técnicos certificados, garantía escrita y servicios con reseñas.",
+      "mascotas": "Groomers con formación, protocolo sin sedantes y reseñas con fotos.",
+      "social_publico": "Monitores formados, años de trabajo en los barrios y cifras de participación públicas."
+    },
+    "alimenta": [
+      "Razones para creer"
+    ]
+  },
+  {
+    "id": "D6",
+    "bloque": "D",
+    "expres": true,
+    "tipo": "unica",
+    "titulo": "Precio",
+    "texto": {
+      "tu": "Frente a tu competencia, tu precio es…",
+      "usted": "Frente a su competencia, su precio es…"
+    },
+    "ayuda": "El precio cambia la sofisticación esperada y cuánta información cabe en cada pieza.",
+    "opciones": [
+      {
+        "id": "economico",
+        "etiqueta": "Más económico",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          },
+          "mapa": {
+            "y": -0.1,
+            "croma": 0.1
+          }
+        }
+      },
+      {
+        "id": "similar",
+        "etiqueta": "Similar"
+      },
+      {
+        "id": "alto",
+        "etiqueta": "Más alto",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 1,
+            "competencia": 1
+          },
+          "arquetipos": {
+            "gobernante": 1
+          },
+          "mapa": {
+            "y": 0.15,
+            "croma": -0.1
+          }
+        }
+      },
+      {
+        "id": "exclusivo",
+        "etiqueta": "Muy exclusivo",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 3
+          },
+          "arquetipos": {
+            "gobernante": 1,
+            "amante": 1
+          },
+          "mapa": {
+            "y": 0.3,
+            "croma": -0.2
+          }
+        }
+      }
+    ],
+    "plantillaAporte": "un precio {opcion}",
+    "alimenta": [
+      "Sofisticación",
+      "Densidad visual"
+    ]
+  },
+  {
+    "id": "E1",
+    "bloque": "E",
+    "expres": false,
+    "tipo": "textoLargo",
+    "titulo": "La marca como persona",
+    "texto": {
+      "tu": "Si tu marca fuera una persona que llega a una reunión, ¿cómo sería? ¿Cómo se viste y cómo habla?",
+      "usted": "Si su marca fuera una persona que llega a una reunión, ¿cómo sería? ¿Cómo se viste y cómo habla?"
+    },
+    "ayuda": "Imaginar la marca como persona ayuda a describir su personalidad sin palabras técnicas.",
+    "ejemploGeneral": "Llega puntual, saluda a todos por su nombre y habla claro, sin rodeos.",
+    "ejemplosPorNicho": {
+      "restaurantes": "Llega de delantal limpio y sonriendo, saluda a todos y pregunta cómo les fue.",
+      "alimentos_empacados": "Llega con ropa cómoda y colorida, trae algo para compartir y habla con entusiasmo.",
+      "salud_bienestar": "Llega con ropa clara y cómoda, escucha con calma y explica sin términos difíciles.",
+      "deporte_fitness": "Llega en tenis, con energía, saluda chocando la mano y anima a todos a intentarlo.",
+      "belleza_estetica": "Llega impecable, con tonos suaves, habla bajito y está pendiente de cada detalle.",
+      "moda": "Llega con un look que llama la atención sin exagerar, cuenta historias y escucha.",
+      "tecnologia": "Llega en camiseta y tenis, explica con ejemplos sencillos y no usa palabras técnicas.",
+      "servicios_profesionales": "Llega con camisa sin corbata, puntual, escucha primero y explica con calma.",
+      "educacion_infancia": "Llega sonriendo, se agacha a la altura de los niños y habla con paciencia a los papás.",
+      "arte_cultura": "Llega con ropa de color, música en el celular y saca a bailar a quien esté quieto.",
+      "turismo_eventos": "Llega con camisa fresca y sombrero, saluda en dos idiomas y siempre tiene una historia.",
+      "agro_natural": "Llega con botas y camisa de cuadros, habla despacio y cuenta cómo se cuida cada mata.",
+      "hogar_oficios": "Llega con overol limpio, saluda, explica qué va a hacer y cuánto costará antes de empezar.",
+      "mascotas": "Llega con delantal de colores, se sienta en el piso a jugar y habla con dulzura.",
+      "social_publico": "Llega con la camiseta del programa, conoce a todos por su nombre y organiza sin imponer."
+    },
+    "alimenta": [
+      "Faceta personalidad",
+      "Textos"
+    ]
+  },
+  {
+    "id": "E2",
+    "bloque": "E",
+    "expres": true,
+    "tipo": "deslizador",
+    "titulo": "Escalas de personalidad",
+    "texto": {
+      "tu": "Ubica tu marca en cada escala.",
+      "usted": "Ubique su marca en cada escala."
+    },
+    "ayuda": "Cada escala mueve la personalidad, el personaje de fondo, el color y la tipografía. El centro es neutro.",
+    "deslizadores": [
+      {
+        "id": "seria_divertida",
+        "izquierda": {
+          "id": "seria",
+          "etiqueta": "Seria",
+          "efectos": {
+            "personalidad": {
+              "competencia": 2
+            },
+            "arquetipos": {
+              "sabio": 1,
+              "gobernante": 1
+            },
+            "mapa": {
+              "x": 0.05,
+              "y": 0.15,
+              "croma": -0.1
+            }
+          }
+        },
+        "derecha": {
+          "id": "divertida",
+          "etiqueta": "Divertida",
+          "efectos": {
+            "personalidad": {
+              "emocion": 2,
+              "sinceridad": 1
+            },
+            "arquetipos": {
+              "bufon": 1,
+              "persona_comun": 1
+            },
+            "mapa": {
+              "x": -0.15,
+              "y": -0.15,
+              "croma": 0.2
+            }
+          }
+        }
+      },
+      {
+        "id": "clasica_moderna",
+        "izquierda": {
+          "id": "clasica",
+          "etiqueta": "Clásica",
+          "efectos": {
+            "personalidad": {
+              "sofisticacion": 1,
+              "competencia": 1
+            },
+            "arquetipos": {
+              "gobernante": 1,
+              "sabio": 1
+            },
+            "mapa": {
+              "x": -0.1,
+              "y": 0.15,
+              "croma": -0.1
+            }
+          }
+        },
+        "derecha": {
+          "id": "moderna",
+          "etiqueta": "Moderna",
+          "efectos": {
+            "personalidad": {
+              "emocion": 1,
+              "competencia": 1
+            },
+            "arquetipos": {
+              "creador": 1,
+              "mago": 1
+            },
+            "mapa": {
+              "x": 0.2,
+              "croma": 0.05
+            }
+          }
+        }
+      },
+      {
+        "id": "tranquila_energica",
+        "izquierda": {
+          "id": "tranquila",
+          "etiqueta": "Tranquila",
+          "efectos": {
+            "personalidad": {
+              "sinceridad": 1
+            },
+            "arquetipos": {
+              "inocente": 1,
+              "cuidador": 1
+            },
+            "mapa": {
+              "x": 0.05,
+              "y": -0.25,
+              "croma": -0.25
+            }
+          }
+        },
+        "derecha": {
+          "id": "energica",
+          "etiqueta": "Enérgica",
+          "efectos": {
+            "personalidad": {
+              "emocion": 2
+            },
+            "arquetipos": {
+              "heroe": 1,
+              "explorador": 1
+            },
+            "mapa": {
+              "x": -0.1,
+              "y": 0.25,
+              "croma": 0.3
+            }
+          }
+        }
+      },
+      {
+        "id": "cercana_exclusiva",
+        "izquierda": {
+          "id": "cercana",
+          "etiqueta": "Cercana",
+          "efectos": {
+            "personalidad": {
+              "sinceridad": 2
+            },
+            "arquetipos": {
+              "persona_comun": 1,
+              "cuidador": 1
+            },
+            "mapa": {
+              "x": -0.15,
+              "y": -0.15,
+              "croma": 0.05
+            }
+          }
+        },
+        "derecha": {
+          "id": "exclusiva",
+          "etiqueta": "Exclusiva",
+          "efectos": {
+            "personalidad": {
+              "sofisticacion": 2
+            },
+            "arquetipos": {
+              "gobernante": 1,
+              "amante": 1
+            },
+            "mapa": {
+              "y": 0.3,
+              "croma": -0.2
+            }
+          }
+        }
+      },
+      {
+        "id": "minimalista_expresiva",
+        "izquierda": {
+          "id": "minimalista",
+          "etiqueta": "Minimalista",
+          "efectos": {
+            "personalidad": {
+              "competencia": 1,
+              "sofisticacion": 1
+            },
+            "arquetipos": {
+              "sabio": 1
+            },
+            "mapa": {
+              "croma": -0.3
+            }
+          }
+        },
+        "derecha": {
+          "id": "expresiva",
+          "etiqueta": "Expresiva",
+          "efectos": {
+            "personalidad": {
+              "emocion": 2
+            },
+            "arquetipos": {
+              "creador": 1,
+              "bufon": 1
+            },
+            "mapa": {
+              "croma": 0.3
+            }
+          }
+        }
+      },
+      {
+        "id": "racional_emocional",
+        "izquierda": {
+          "id": "racional",
+          "etiqueta": "Racional",
+          "efectos": {
+            "personalidad": {
+              "competencia": 2
+            },
+            "arquetipos": {
+              "sabio": 1
+            },
+            "mapa": {
+              "x": 0.2,
+              "y": 0.1,
+              "croma": -0.1
+            }
+          }
+        },
+        "derecha": {
+          "id": "emocional",
+          "etiqueta": "Emocional",
+          "efectos": {
+            "personalidad": {
+              "sinceridad": 1,
+              "emocion": 1
+            },
+            "arquetipos": {
+              "amante": 1,
+              "cuidador": 1
+            },
+            "mapa": {
+              "x": -0.2,
+              "croma": 0.1
+            }
+          }
+        }
+      },
+      {
+        "id": "delicada_robusta",
+        "izquierda": {
+          "id": "delicada",
+          "etiqueta": "Delicada",
+          "efectos": {
+            "personalidad": {
+              "sofisticacion": 1,
+              "sinceridad": 1
+            },
+            "arquetipos": {
+              "amante": 1,
+              "inocente": 1
+            },
+            "mapa": {
+              "y": -0.35,
+              "croma": -0.05
+            }
+          }
+        },
+        "derecha": {
+          "id": "robusta",
+          "etiqueta": "Robusta",
+          "efectos": {
+            "personalidad": {
+              "rudeza": 2
+            },
+            "arquetipos": {
+              "heroe": 1,
+              "explorador": 1,
+              "rebelde": 1
+            },
+            "mapa": {
+              "y": 0.35
+            }
+          }
+        }
+      },
+      {
+        "id": "local_global",
+        "izquierda": {
+          "id": "local",
+          "etiqueta": "De raíz local",
+          "efectos": {
+            "personalidad": {
+              "sinceridad": 1,
+              "pasion": 1
+            },
+            "arquetipos": {
+              "persona_comun": 1
+            },
+            "mapa": {
+              "x": -0.15,
+              "croma": 0.1
+            }
+          }
+        },
+        "derecha": {
+          "id": "global",
+          "etiqueta": "Global",
+          "efectos": {
+            "personalidad": {
+              "competencia": 1,
+              "sofisticacion": 1
+            },
+            "arquetipos": {
+              "explorador": 1
+            },
+            "mapa": {
+              "x": 0.1
+            }
+          }
+        }
+      }
+    ],
+    "alimenta": [
+      "Personalidad",
+      "Arquetipos",
+      "Mapa de color",
+      "Tipografía"
+    ]
+  },
+  {
+    "id": "E3",
+    "bloque": "E",
+    "expres": true,
+    "tipo": "tarjetas",
+    "variante": "siNo",
+    "titulo": "Palabras sí y nunca",
+    "texto": {
+      "tu": "Elige 3 palabras que SÍ son tu marca y 3 que NUNCA lo serían.",
+      "usted": "Elija 3 palabras que SÍ son su marca y 3 que NUNCA lo serían."
+    },
+    "ayuda": "Saber lo que la marca no es resulta tan útil como saber lo que es: de aquí salen las reglas de voz y estilo.",
+    "opciones": [
+      {
+        "id": "cercana",
+        "etiqueta": "cercana",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "confiable",
+        "etiqueta": "confiable",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1
+          },
+          "arquetipos": {
+            "cuidador": 1,
+            "sabio": 1
+          }
+        }
+      },
+      {
+        "id": "divertida",
+        "etiqueta": "divertida",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "bufon": 1
+          }
+        }
+      },
+      {
+        "id": "elegante",
+        "etiqueta": "elegante",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 1
+          },
+          "arquetipos": {
+            "amante": 1,
+            "gobernante": 1
+          }
+        }
+      },
+      {
+        "id": "atrevida",
+        "etiqueta": "atrevida",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "rebelde": 1,
+            "explorador": 1
+          }
+        }
+      },
+      {
+        "id": "tranquila",
+        "etiqueta": "tranquila",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 0.5
+          },
+          "arquetipos": {
+            "inocente": 1
+          }
+        }
+      },
+      {
+        "id": "experta",
+        "etiqueta": "experta",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1
+          },
+          "arquetipos": {
+            "sabio": 1
+          }
+        }
+      },
+      {
+        "id": "calida",
+        "etiqueta": "cálida",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "cuidador": 1
+          }
+        }
+      },
+      {
+        "id": "moderna",
+        "etiqueta": "moderna",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "creador": 1
+          }
+        }
+      },
+      {
+        "id": "clasica",
+        "etiqueta": "clásica",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 0.5,
+            "competencia": 0.5
+          },
+          "arquetipos": {
+            "gobernante": 1
+          }
+        }
+      },
+      {
+        "id": "autentica",
+        "etiqueta": "auténtica",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "sencilla",
+        "etiqueta": "sencilla",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "inocente": 1,
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "lujosa",
+        "etiqueta": "lujosa",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 1
+          },
+          "arquetipos": {
+            "gobernante": 1,
+            "amante": 1
+          }
+        }
+      },
+      {
+        "id": "juvenil",
+        "etiqueta": "juvenil",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "bufon": 1,
+            "explorador": 1
+          }
+        }
+      },
+      {
+        "id": "madura",
+        "etiqueta": "madura",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1
+          },
+          "arquetipos": {
+            "sabio": 1,
+            "gobernante": 1
+          }
+        }
+      },
+      {
+        "id": "natural",
+        "etiqueta": "natural",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 0.5,
+            "rudeza": 0.5
+          },
+          "arquetipos": {
+            "inocente": 1,
+            "explorador": 1
+          }
+        }
+      },
+      {
+        "id": "tecnologica",
+        "etiqueta": "tecnológica",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1
+          },
+          "arquetipos": {
+            "mago": 1,
+            "creador": 1
+          }
+        }
+      },
+      {
+        "id": "artesanal",
+        "etiqueta": "artesanal",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "creador": 1
+          }
+        }
+      },
+      {
+        "id": "rebelde",
+        "etiqueta": "rebelde",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1,
+            "rudeza": 0.5
+          },
+          "arquetipos": {
+            "rebelde": 1
+          }
+        }
+      },
+      {
+        "id": "protectora",
+        "etiqueta": "protectora",
+        "efectos": {
+          "personalidad": {
+            "competencia": 0.5,
+            "sinceridad": 0.5
+          },
+          "arquetipos": {
+            "cuidador": 1
+          }
+        }
+      },
+      {
+        "id": "optimista",
+        "etiqueta": "optimista",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 0.5,
+            "emocion": 0.5
+          },
+          "arquetipos": {
+            "inocente": 1
+          }
+        }
+      },
+      {
+        "id": "sofisticada",
+        "etiqueta": "sofisticada",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 1
+          },
+          "arquetipos": {
+            "amante": 1,
+            "gobernante": 1
+          }
+        }
+      },
+      {
+        "id": "practica",
+        "etiqueta": "práctica",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "apasionada",
+        "etiqueta": "apasionada",
+        "efectos": {
+          "personalidad": {
+            "pasion": 1,
+            "emocion": 0.5
+          },
+          "arquetipos": {
+            "amante": 1,
+            "heroe": 1
+          }
+        }
+      },
+      {
+        "id": "curiosa",
+        "etiqueta": "curiosa",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "explorador": 1,
+            "sabio": 1
+          }
+        }
+      },
+      {
+        "id": "serena",
+        "etiqueta": "serena",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 0.5,
+            "sofisticacion": 0.5
+          },
+          "arquetipos": {
+            "inocente": 1,
+            "sabio": 1
+          }
+        }
+      },
+      {
+        "id": "energica",
+        "etiqueta": "enérgica",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "heroe": 1
+          }
+        }
+      },
+      {
+        "id": "honesta",
+        "etiqueta": "honesta",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "inocente": 1
+          }
+        }
+      },
+      {
+        "id": "creativa",
+        "etiqueta": "creativa",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "creador": 1
+          }
+        }
+      },
+      {
+        "id": "local",
+        "etiqueta": "local",
+        "efectos": {
+          "personalidad": {
+            "pasion": 1,
+            "sinceridad": 0.5
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "global",
+        "etiqueta": "global",
+        "efectos": {
+          "personalidad": {
+            "competencia": 0.5,
+            "sofisticacion": 0.5
+          },
+          "arquetipos": {
+            "explorador": 1
+          }
+        }
+      },
+      {
+        "id": "segura",
+        "etiqueta": "segura",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1
+          },
+          "arquetipos": {
+            "gobernante": 1,
+            "heroe": 1
+          }
+        }
+      },
+      {
+        "id": "inclusiva",
+        "etiqueta": "inclusiva",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 1
+          },
+          "arquetipos": {
+            "persona_comun": 1,
+            "cuidador": 1
+          }
+        }
+      },
+      {
+        "id": "sobria",
+        "etiqueta": "sobria",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 0.5,
+            "competencia": 0.5
+          },
+          "arquetipos": {
+            "sabio": 1
+          }
+        }
+      },
+      {
+        "id": "alegre",
+        "etiqueta": "alegre",
+        "efectos": {
+          "personalidad": {
+            "emocion": 0.5,
+            "sinceridad": 0.5
+          },
+          "arquetipos": {
+            "bufon": 1,
+            "inocente": 1
+          }
+        }
+      },
+      {
+        "id": "valiente",
+        "etiqueta": "valiente",
+        "efectos": {
+          "personalidad": {
+            "rudeza": 1,
+            "emocion": 0.5
+          },
+          "arquetipos": {
+            "heroe": 1
+          }
+        }
+      },
+      {
+        "id": "minimalista",
+        "etiqueta": "minimalista",
+        "efectos": {
+          "personalidad": {
+            "sofisticacion": 0.5,
+            "competencia": 0.5
+          },
+          "arquetipos": {
+            "sabio": 1
+          }
+        }
+      },
+      {
+        "id": "colorida",
+        "etiqueta": "colorida",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "bufon": 1,
+            "creador": 1
+          }
+        }
+      },
+      {
+        "id": "seria",
+        "etiqueta": "seria",
+        "efectos": {
+          "personalidad": {
+            "competencia": 1
+          },
+          "arquetipos": {
+            "sabio": 1,
+            "gobernante": 1
+          }
+        }
+      },
+      {
+        "id": "irreverente",
+        "etiqueta": "irreverente",
+        "efectos": {
+          "personalidad": {
+            "emocion": 1
+          },
+          "arquetipos": {
+            "rebelde": 1,
+            "bufon": 1
+          }
+        }
+      }
+    ],
+    "minSeleccion": 3,
+    "maxSeleccion": 3,
+    "factorNo": 0.5,
+    "plantillaAporte": "la palabra {opcion}",
+    "alimenta": [
+      "Reglas de voz",
+      "Estilo"
+    ]
+  },
+  {
+    "id": "E4",
+    "bloque": "E",
+    "expres": true,
+    "tipo": "tarjetas",
+    "variante": "arquetipo",
+    "titulo": "Frase que la representa",
+    "texto": {
+      "tu": "¿Con cuál frase te identificas más? Elige una principal y una secundaria.",
+      "usted": "¿Con cuál frase se identifica más? Elija una principal y una secundaria."
+    },
+    "ayuda": "Cada frase corresponde a un personaje de fondo que le da coherencia a la marca. Su nombre aparece en el diagnóstico.",
+    "opciones": [
+      {
+        "id": "inocente",
+        "etiqueta": "Hacemos la vida más simple y buena",
+        "efectos": {
+          "arquetipos": {
+            "inocente": 1
+          }
+        }
+      },
+      {
+        "id": "explorador",
+        "etiqueta": "Te invitamos a descubrir y a vivir con libertad",
+        "efectos": {
+          "arquetipos": {
+            "explorador": 1
+          }
+        }
+      },
+      {
+        "id": "sabio",
+        "etiqueta": "Te ayudamos a entender y a decidir mejor",
+        "efectos": {
+          "arquetipos": {
+            "sabio": 1
+          }
+        }
+      },
+      {
+        "id": "heroe",
+        "etiqueta": "Te retamos a superarte",
+        "efectos": {
+          "arquetipos": {
+            "heroe": 1
+          }
+        }
+      },
+      {
+        "id": "rebelde",
+        "etiqueta": "Rompemos las reglas que ya no sirven",
+        "efectos": {
+          "arquetipos": {
+            "rebelde": 1
+          }
+        }
+      },
+      {
+        "id": "mago",
+        "etiqueta": "Hacemos posible lo que parecía imposible",
+        "efectos": {
+          "arquetipos": {
+            "mago": 1
+          }
+        }
+      },
+      {
+        "id": "persona_comun",
+        "etiqueta": "Somos como tú, sin pretensiones",
+        "efectos": {
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "amante",
+        "etiqueta": "Despertamos deseo, belleza y conexión",
+        "efectos": {
+          "arquetipos": {
+            "amante": 1
+          }
+        }
+      },
+      {
+        "id": "bufon",
+        "etiqueta": "Ponemos alegría y humor en tu día",
+        "efectos": {
+          "arquetipos": {
+            "bufon": 1
+          }
+        }
+      },
+      {
+        "id": "cuidador",
+        "etiqueta": "Cuidamos de ti y de los tuyos",
+        "efectos": {
+          "arquetipos": {
+            "cuidador": 1
+          }
+        }
+      },
+      {
+        "id": "creador",
+        "etiqueta": "Creamos lo que no existía",
+        "efectos": {
+          "arquetipos": {
+            "creador": 1
+          }
+        }
+      },
+      {
+        "id": "gobernante",
+        "etiqueta": "Lideramos con excelencia y orden",
+        "efectos": {
+          "arquetipos": {
+            "gobernante": 1
+          }
+        }
+      }
+    ],
+    "plantillaAporte": "la frase \"{opcion}\"",
+    "alimenta": [
+      "Arquetipo principal",
+      "Arquetipo secundario"
+    ]
+  },
+  {
+    "id": "F1",
+    "bloque": "F",
+    "expres": true,
+    "tipo": "tarjetas",
+    "variante": "emociones",
+    "titulo": "Primera impresión",
+    "texto": {
+      "tu": "¿Qué quieres que alguien sienta en los primeros 3 segundos de ver tu marca? Elige hasta 3.",
+      "usted": "¿Qué quiere que alguien sienta en los primeros 3 segundos de ver su marca? Elija hasta 3."
+    },
+    "ayuda": "La primera impresión ubica la marca en el mapa de color. Hablamos de asociaciones probables, no de efectos garantizados.",
+    "opciones": [
+      {
+        "id": "confianza",
+        "etiqueta": "Confianza"
+      },
+      {
+        "id": "calma",
+        "etiqueta": "Calma"
+      },
+      {
+        "id": "energia",
+        "etiqueta": "Energía"
+      },
+      {
+        "id": "alegria",
+        "etiqueta": "Alegría"
+      },
+      {
+        "id": "calidez",
+        "etiqueta": "Calidez"
+      },
+      {
+        "id": "exclusividad",
+        "etiqueta": "Exclusividad"
+      },
+      {
+        "id": "frescura",
+        "etiqueta": "Frescura"
+      },
+      {
+        "id": "elegancia",
+        "etiqueta": "Elegancia"
+      },
+      {
+        "id": "orgullo_raices",
+        "etiqueta": "Orgullo y raíces"
+      },
+      {
+        "id": "innovacion",
+        "etiqueta": "Innovación"
+      },
+      {
+        "id": "inspiracion",
+        "etiqueta": "Inspiración"
+      },
+      {
+        "id": "ternura",
+        "etiqueta": "Ternura"
+      },
+      {
+        "id": "fuerza",
+        "etiqueta": "Fuerza"
+      },
+      {
+        "id": "naturalidad",
+        "etiqueta": "Naturalidad"
+      },
+      {
+        "id": "diversion",
+        "etiqueta": "Diversión"
+      },
+      {
+        "id": "profesionalismo",
+        "etiqueta": "Profesionalismo"
+      }
+    ],
+    "maxSeleccion": 3,
+    "alimenta": [
+      "Posición en el mapa de color"
+    ]
+  },
+  {
+    "id": "F2",
+    "bloque": "F",
+    "expres": true,
+    "tipo": "multiple",
+    "titulo": "Impresiones que se evitan",
+    "texto": {
+      "tu": "¿Qué NO quieres transmitir?",
+      "usted": "¿Qué NO quiere transmitir?"
+    },
+    "ayuda": "Lo que no se quiere transmitir descarta combinaciones de color antes de proponerlas.",
+    "opciones": [
+      {
+        "id": "barato",
+        "etiqueta": "barato"
+      },
+      {
+        "id": "frio",
+        "etiqueta": "frío"
+      },
+      {
+        "id": "infantil",
+        "etiqueta": "infantil"
+      },
+      {
+        "id": "aburrido",
+        "etiqueta": "aburrido"
+      },
+      {
+        "id": "agresivo",
+        "etiqueta": "agresivo"
+      },
+      {
+        "id": "anticuado",
+        "etiqueta": "anticuado"
+      },
+      {
+        "id": "caotico",
+        "etiqueta": "caótico"
+      },
+      {
+        "id": "pretencioso",
+        "etiqueta": "pretencioso"
+      },
+      {
+        "id": "generico",
+        "etiqueta": "genérico"
+      }
+    ],
+    "alimenta": [
+      "Penalizaciones del motor de color"
+    ]
+  },
+  {
+    "id": "F3",
+    "bloque": "F",
+    "expres": false,
+    "tipo": "pares",
+    "titulo": "Esto o aquello",
+    "texto": {
+      "tu": "Esto o aquello: elige en cada par.",
+      "usted": "Esto o aquello: elija en cada par."
+    },
+    "ayuda": "Elegir entre dos imágenes es más fácil que describir un estilo. Cada par ajusta la temperatura, el peso y la textura.",
+    "deslizadores": [
+      {
+        "id": "madera_metal",
+        "izquierda": {
+          "id": "madera",
+          "etiqueta": "Madera",
+          "efectos": {
+            "mapa": {
+              "x": -0.08
+            }
+          }
+        },
+        "derecha": {
+          "id": "metal",
+          "etiqueta": "Metal",
+          "efectos": {
+            "mapa": {
+              "x": 0.08,
+              "y": 0.03
+            }
+          }
+        }
+      },
+      {
+        "id": "kraft_brillante",
+        "izquierda": {
+          "id": "kraft",
+          "etiqueta": "Papel kraft",
+          "efectos": {
+            "mapa": {
+              "x": -0.04,
+              "croma": -0.04
+            }
+          }
+        },
+        "derecha": {
+          "id": "brillante",
+          "etiqueta": "Papel brillante",
+          "efectos": {
+            "mapa": {
+              "x": 0.02,
+              "croma": 0.04
+            }
+          }
+        }
+      },
+      {
+        "id": "vela_oficina",
+        "izquierda": {
+          "id": "vela",
+          "etiqueta": "Luz de vela",
+          "efectos": {
+            "mapa": {
+              "x": -0.08,
+              "y": -0.03
+            }
+          }
+        },
+        "derecha": {
+          "id": "oficina",
+          "etiqueta": "Luz de oficina",
+          "efectos": {
+            "mapa": {
+              "x": 0.08,
+              "y": 0.02
+            }
+          }
+        }
+      },
+      {
+        "id": "mano_geometrica",
+        "izquierda": {
+          "id": "mano",
+          "etiqueta": "Trazo a mano",
+          "efectos": {
+            "mapa": {
+              "x": -0.03,
+              "y": -0.04
+            }
+          }
+        },
+        "derecha": {
+          "id": "geometrica",
+          "etiqueta": "Línea geométrica",
+          "efectos": {
+            "mapa": {
+              "x": 0.03,
+              "y": 0.04
+            }
+          }
+        }
+      },
+      {
+        "id": "selva_ciudad",
+        "izquierda": {
+          "id": "selva",
+          "etiqueta": "Selva",
+          "efectos": {
+            "mapa": {
+              "x": -0.04,
+              "croma": 0.04
+            }
+          }
+        },
+        "derecha": {
+          "id": "ciudad",
+          "etiqueta": "Ciudad",
+          "efectos": {
+            "mapa": {
+              "x": 0.04,
+              "croma": -0.03
+            }
+          }
+        }
+      },
+      {
+        "id": "mate_brillo",
+        "izquierda": {
+          "id": "mate",
+          "etiqueta": "Mate",
+          "efectos": {
+            "mapa": {
+              "croma": -0.06
+            }
+          }
+        },
+        "derecha": {
+          "id": "brillo",
+          "etiqueta": "Brillante",
+          "efectos": {
+            "mapa": {
+              "croma": 0.06
+            }
+          }
+        }
+      },
+      {
+        "id": "redondeado_anguloso",
+        "izquierda": {
+          "id": "redondeado",
+          "etiqueta": "Redondeado",
+          "efectos": {
+            "mapa": {
+              "y": -0.06
+            }
+          }
+        },
+        "derecha": {
+          "id": "anguloso",
+          "etiqueta": "Anguloso",
+          "efectos": {
+            "mapa": {
+              "y": 0.06
+            }
+          }
+        }
+      },
+      {
+        "id": "espacio_detalle",
+        "izquierda": {
+          "id": "espacio",
+          "etiqueta": "Mucho espacio",
+          "efectos": {
+            "mapa": {
+              "croma": -0.03
+            }
+          }
+        },
+        "derecha": {
+          "id": "detalle",
+          "etiqueta": "Lleno de detalles",
+          "efectos": {
+            "mapa": {
+              "croma": 0.03
+            }
+          }
+        }
+      }
+    ],
+    "porDefectoPorNicho": {
+      "_general": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "izquierda",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "izquierda",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "izquierda",
+        "espacio_detalle": "izquierda"
+      },
+      "restaurantes": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "izquierda",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "izquierda",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "izquierda",
+        "espacio_detalle": "derecha"
+      },
+      "alimentos_empacados": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "izquierda",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "izquierda",
+        "mate_brillo": "derecha",
+        "redondeado_anguloso": "izquierda",
+        "espacio_detalle": "derecha"
+      },
+      "salud_bienestar": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "derecha",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "izquierda",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "izquierda",
+        "espacio_detalle": "izquierda"
+      },
+      "deporte_fitness": {
+        "madera_metal": "derecha",
+        "kraft_brillante": "derecha",
+        "vela_oficina": "derecha",
+        "mano_geometrica": "derecha",
+        "selva_ciudad": "derecha",
+        "mate_brillo": "derecha",
+        "redondeado_anguloso": "derecha",
+        "espacio_detalle": "izquierda"
+      },
+      "belleza_estetica": {
+        "madera_metal": "derecha",
+        "kraft_brillante": "derecha",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "derecha",
+        "mate_brillo": "derecha",
+        "redondeado_anguloso": "izquierda",
+        "espacio_detalle": "izquierda"
+      },
+      "moda": {
+        "madera_metal": "derecha",
+        "kraft_brillante": "derecha",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "derecha",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "derecha",
+        "espacio_detalle": "izquierda"
+      },
+      "tecnologia": {
+        "madera_metal": "derecha",
+        "kraft_brillante": "derecha",
+        "vela_oficina": "derecha",
+        "mano_geometrica": "derecha",
+        "selva_ciudad": "derecha",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "derecha",
+        "espacio_detalle": "izquierda"
+      },
+      "servicios_profesionales": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "derecha",
+        "vela_oficina": "derecha",
+        "mano_geometrica": "derecha",
+        "selva_ciudad": "derecha",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "derecha",
+        "espacio_detalle": "izquierda"
+      },
+      "educacion_infancia": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "izquierda",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "izquierda",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "izquierda",
+        "espacio_detalle": "derecha"
+      },
+      "arte_cultura": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "izquierda",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "derecha",
+        "mate_brillo": "derecha",
+        "redondeado_anguloso": "derecha",
+        "espacio_detalle": "derecha"
+      },
+      "turismo_eventos": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "izquierda",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "izquierda",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "izquierda",
+        "espacio_detalle": "izquierda"
+      },
+      "agro_natural": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "izquierda",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "izquierda",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "izquierda",
+        "espacio_detalle": "izquierda"
+      },
+      "hogar_oficios": {
+        "madera_metal": "derecha",
+        "kraft_brillante": "izquierda",
+        "vela_oficina": "derecha",
+        "mano_geometrica": "derecha",
+        "selva_ciudad": "derecha",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "derecha",
+        "espacio_detalle": "izquierda"
+      },
+      "mascotas": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "izquierda",
+        "vela_oficina": "izquierda",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "izquierda",
+        "mate_brillo": "derecha",
+        "redondeado_anguloso": "izquierda",
+        "espacio_detalle": "derecha"
+      },
+      "social_publico": {
+        "madera_metal": "izquierda",
+        "kraft_brillante": "izquierda",
+        "vela_oficina": "derecha",
+        "mano_geometrica": "izquierda",
+        "selva_ciudad": "izquierda",
+        "mate_brillo": "izquierda",
+        "redondeado_anguloso": "izquierda",
+        "espacio_detalle": "izquierda"
+      }
+    },
+    "alimenta": [
+      "Temperatura",
+      "Peso",
+      "Textura"
+    ]
+  },
+  {
+    "id": "F4",
+    "bloque": "F",
+    "expres": true,
+    "tipo": "color",
+    "variante": "marca",
+    "titulo": "Colores fijos y vetados",
+    "texto": {
+      "tu": "Colores: ¿alguno que te encante, alguno obligatorio y alguno que no quieras ver?",
+      "usted": "Colores: ¿alguno que le encante, alguno obligatorio y alguno que no quiera ver?"
+    },
+    "ayuda": "Un color obligatorio se respeta en todas las propuestas; uno vetado no aparece en ninguna.",
+    "alimenta": [
+      "Colores fijos",
+      "Colores vetados"
+    ]
+  },
+  {
+    "id": "F5",
+    "bloque": "F",
+    "expres": false,
+    "tipo": "texto",
+    "variante": "raices",
+    "titulo": "Raíces",
+    "texto": {
+      "tu": "¿Tu marca tiene raíces culturales o territoriales que quieras mostrar?",
+      "usted": "¿Su marca tiene raíces culturales o territoriales que quiera mostrar?"
+    },
+    "ayuda": "Las raíces dan una historia difícil de copiar. Pueden inspirar la familia de color Raíz tropical y la historia de marca.",
+    "ejemploGeneral": "Las recetas de la abuela de Tumaco y la música de marimba.",
+    "opciones": [
+      {
+        "id": "pacifico",
+        "etiqueta": "Pacífico",
+        "efectos": {
+          "personalidad": {
+            "pasion": 0.5
+          },
+          "bonusFamilias": {
+            "raiz_tropical": 0.1
+          }
+        }
+      },
+      {
+        "id": "valle",
+        "etiqueta": "Valle del Cauca",
+        "efectos": {
+          "personalidad": {
+            "pasion": 0.5
+          },
+          "bonusFamilias": {
+            "raiz_tropical": 0.1
+          }
+        }
+      },
+      {
+        "id": "salsa",
+        "etiqueta": "salsa",
+        "efectos": {
+          "personalidad": {
+            "pasion": 0.5,
+            "emocion": 0.5
+          },
+          "bonusFamilias": {
+            "raiz_tropical": 0.1
+          }
+        }
+      },
+      {
+        "id": "cafe",
+        "etiqueta": "café",
+        "efectos": {
+          "bonusFamilias": {
+            "naturaleza_origen": 0.1,
+            "raiz_tropical": 0.05
+          }
+        }
+      },
+      {
+        "id": "campo",
+        "etiqueta": "campo",
+        "efectos": {
+          "personalidad": {
+            "rudeza": 0.5
+          },
+          "bonusFamilias": {
+            "naturaleza_origen": 0.1
+          }
+        }
+      },
+      {
+        "id": "ciudad",
+        "etiqueta": "ciudad"
+      },
+      {
+        "id": "ancestral",
+        "etiqueta": "ancestral",
+        "efectos": {
+          "personalidad": {
+            "pasion": 0.5
+          },
+          "bonusFamilias": {
+            "raiz_tropical": 0.05,
+            "naturaleza_origen": 0.05
+          }
+        }
+      },
+      {
+        "id": "urbano",
+        "etiqueta": "urbano",
+        "efectos": {
+          "bonusFamilias": {
+            "creatividad_expresiva": 0.05
+          }
+        }
+      }
+    ],
+    "plantillaAporte": "la raíz {opcion}",
+    "alimenta": [
+      "Familia Raíz tropical",
+      "Historia de marca"
+    ]
+  },
+  {
+    "id": "G1",
+    "bloque": "G",
+    "expres": true,
+    "tipo": "unica",
+    "titulo": "Trato",
+    "texto": {
+      "tu": "¿Cómo le hablas a tu cliente?",
+      "usted": "¿Cómo le habla a su cliente?"
+    },
+    "ayuda": "El trato cambia todos los textos que genera la app, verbo por verbo.",
+    "opciones": [
+      {
+        "id": "tu",
+        "etiqueta": "tú",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 0.5
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      },
+      {
+        "id": "usted",
+        "etiqueta": "usted",
+        "efectos": {
+          "personalidad": {
+            "competencia": 0.5
+          },
+          "arquetipos": {
+            "sabio": 1
+          }
+        }
+      },
+      {
+        "id": "vos",
+        "etiqueta": "vos",
+        "efectos": {
+          "personalidad": {
+            "sinceridad": 0.5,
+            "pasion": 0.5
+          },
+          "arquetipos": {
+            "persona_comun": 1
+          }
+        }
+      }
+    ],
+    "plantillaAporte": "el trato {opcion}",
+    "alimenta": [
+      "Todos los textos generados"
+    ]
+  },
+  {
+    "id": "G2",
+    "bloque": "G",
+    "expres": false,
+    "tipo": "deslizador",
+    "titulo": "Tono de voz",
+    "texto": {
+      "tu": "Ubica tu forma de hablar.",
+      "usted": "Ubique su forma de hablar."
+    },
+    "ayuda": "Son las cuatro dimensiones del tono de voz de Nielsen Norman Group: humor, formalidad, respeto y entusiasmo.",
+    "deslizadores": [
+      {
+        "id": "seria_humor",
+        "izquierda": {
+          "id": "seria",
+          "etiqueta": "Seria"
+        },
+        "derecha": {
+          "id": "humor",
+          "etiqueta": "Con humor"
+        }
+      },
+      {
+        "id": "formal_casual",
+        "izquierda": {
+          "id": "formal",
+          "etiqueta": "Formal"
+        },
+        "derecha": {
+          "id": "casual",
+          "etiqueta": "Casual"
+        }
+      },
+      {
+        "id": "respetuosa_irreverente",
+        "izquierda": {
+          "id": "respetuosa",
+          "etiqueta": "Respetuosa"
+        },
+        "derecha": {
+          "id": "irreverente",
+          "etiqueta": "Irreverente"
+        }
+      },
+      {
+        "id": "sobria_entusiasta",
+        "izquierda": {
+          "id": "sobria",
+          "etiqueta": "Sobria"
+        },
+        "derecha": {
+          "id": "entusiasta",
+          "etiqueta": "Entusiasta"
+        }
+      }
+    ],
+    "porDefectoPorNicho": {
+      "_general": {
+        "seria_humor": 4,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 2,
+        "sobria_entusiasta": 5
+      },
+      "restaurantes": {
+        "seria_humor": 5,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 3,
+        "sobria_entusiasta": 5
+      },
+      "alimentos_empacados": {
+        "seria_humor": 4,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 3,
+        "sobria_entusiasta": 5
+      },
+      "salud_bienestar": {
+        "seria_humor": 3,
+        "formal_casual": 4,
+        "respetuosa_irreverente": 2,
+        "sobria_entusiasta": 4
+      },
+      "deporte_fitness": {
+        "seria_humor": 4,
+        "formal_casual": 6,
+        "respetuosa_irreverente": 3,
+        "sobria_entusiasta": 6
+      },
+      "belleza_estetica": {
+        "seria_humor": 4,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 2,
+        "sobria_entusiasta": 5
+      },
+      "moda": {
+        "seria_humor": 4,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 3,
+        "sobria_entusiasta": 4
+      },
+      "tecnologia": {
+        "seria_humor": 4,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 3,
+        "sobria_entusiasta": 5
+      },
+      "servicios_profesionales": {
+        "seria_humor": 2,
+        "formal_casual": 3,
+        "respetuosa_irreverente": 2,
+        "sobria_entusiasta": 3
+      },
+      "educacion_infancia": {
+        "seria_humor": 5,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 2,
+        "sobria_entusiasta": 5
+      },
+      "arte_cultura": {
+        "seria_humor": 5,
+        "formal_casual": 6,
+        "respetuosa_irreverente": 4,
+        "sobria_entusiasta": 6
+      },
+      "turismo_eventos": {
+        "seria_humor": 4,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 3,
+        "sobria_entusiasta": 6
+      },
+      "agro_natural": {
+        "seria_humor": 3,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 2,
+        "sobria_entusiasta": 4
+      },
+      "hogar_oficios": {
+        "seria_humor": 3,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 2,
+        "sobria_entusiasta": 4
+      },
+      "mascotas": {
+        "seria_humor": 5,
+        "formal_casual": 6,
+        "respetuosa_irreverente": 3,
+        "sobria_entusiasta": 5
+      },
+      "social_publico": {
+        "seria_humor": 3,
+        "formal_casual": 5,
+        "respetuosa_irreverente": 2,
+        "sobria_entusiasta": 5
+      }
+    },
+    "alimenta": [
+      "Perfil de voz"
+    ]
+  },
+  {
+    "id": "G3",
+    "bloque": "G",
+    "expres": false,
+    "tipo": "textoLargo",
+    "titulo": "Saludo por WhatsApp",
+    "texto": {
+      "tu": "Escribe cómo saludarías por WhatsApp a un cliente nuevo.",
+      "usted": "Escriba cómo saludaría por WhatsApp a un cliente nuevo."
+    },
+    "ayuda": "Un mensaje real dice más de la voz de la marca que cualquier adjetivo.",
+    "ejemploGeneral": "¡Hola! Gracias por escribirnos. ¿En qué te podemos ayudar hoy?",
+    "ejemplosPorNicho": {
+      "restaurantes": "¡Hola! Qué bueno tenerte por acá. Hoy hay sancocho de gallina, ¿te apartamos uno?",
+      "alimentos_empacados": "¡Hola! Gracias por escribirnos. ¿Buscas para tu tienda o para tu casa?",
+      "salud_bienestar": "Hola, gracias por escribir. Cuéntanos qué te molesta y te ayudamos a agendar tu valoración.",
+      "deporte_fitness": "¡Hola! Bienvenido a la familia sobre ruedas. ¿La clase es para ti o para tu hijo?",
+      "belleza_estetica": "¡Hola! Qué gusto saludarte. ¿Qué día te queda mejor para tu cita?",
+      "moda": "¡Hola! Qué bueno que llegaste. ¿Ya viste la nueva colección? Te contamos la historia.",
+      "tecnologia": "¡Hola! Gracias por escribirnos. ¿Qué tipo de negocio tienes? Te mostramos cómo funcionaría.",
+      "servicios_profesionales": "Buenas tardes, gracias por escribirnos. ¿En qué podemos ayudarle con su empresa?",
+      "educacion_infancia": "¡Hola! Gracias por pensar en nosotros. ¿Cuántos años tiene tu hijo o hija?",
+      "arte_cultura": "¡Qué más, bienvenido! ¿Ya has bailado salsa o arrancamos desde cero?",
+      "turismo_eventos": "¡Hola! Bienvenido a Cali. ¿Cuándo llegas? Te contamos qué no te puedes perder.",
+      "agro_natural": "¡Hola! Qué alegría saludarte desde la finca. ¿Lo prefieres en grano o molido?",
+      "hogar_oficios": "Buen día, gracias por escribirnos. ¿Qué daño tiene y en qué barrio está?",
+      "mascotas": "¡Hola! ¿Cómo se llama tu peludo? Cuéntanos y te reservamos un turno.",
+      "social_publico": "¡Hola! Gracias por escribir. ¿En qué barrio vives? Te contamos qué actividades hay cerca."
+    },
+    "alimenta": [
+      "Muestra real de voz"
+    ]
+  },
+  {
+    "id": "G4",
+    "bloque": "G",
+    "expres": false,
+    "tipo": "texto",
+    "variante": "vocabulario",
+    "titulo": "Vocabulario",
+    "texto": {
+      "tu": "¿Hay palabras o expresiones que te identifican? ¿Alguna prohibida?",
+      "usted": "¿Hay palabras o expresiones que lo identifican? ¿Alguna prohibida?"
+    },
+    "ayuda": "Las palabras propias se vuelven parte de la marca; las prohibidas evitan sonar como otros.",
+    "ejemploGeneral": "Sí: \"con mucho gusto\", \"bacano\". No: \"barato\", \"oferta imperdible\".",
+    "alimenta": [
+      "Vocabulario sí y no"
+    ]
+  },
+  {
+    "id": "H1",
+    "bloque": "H",
+    "expres": false,
+    "tipo": "ranking",
+    "titulo": "Dónde se verá primero",
+    "texto": {
+      "tu": "¿Dónde se verá tu marca primero? Ordénalo por importancia.",
+      "usted": "¿Dónde se verá su marca primero? Ordénelo por importancia."
+    },
+    "ayuda": "Diseñamos primero para los lugares que más importan y revisamos sus límites de producción.",
+    "opciones": [
+      {
+        "id": "redes",
+        "etiqueta": "Redes sociales"
+      },
+      {
+        "id": "empaque",
+        "etiqueta": "Empaque o etiqueta"
+      },
+      {
+        "id": "local",
+        "etiqueta": "Local o fachada"
+      },
+      {
+        "id": "uniformes",
+        "etiqueta": "Uniformes"
+      },
+      {
+        "id": "web",
+        "etiqueta": "Web o tienda en línea"
+      },
+      {
+        "id": "vehiculo",
+        "etiqueta": "Vehículo"
+      },
+      {
+        "id": "papeleria",
+        "etiqueta": "Papelería"
+      },
+      {
+        "id": "menu",
+        "etiqueta": "Menú"
+      },
+      {
+        "id": "senaletica",
+        "etiqueta": "Señalética"
+      },
+      {
+        "id": "merchandising",
+        "etiqueta": "Merchandising"
+      }
+    ],
+    "porDefectoPorNicho": {
+      "_general": [
+        "redes",
+        "papeleria"
+      ],
+      "restaurantes": [
+        "menu",
+        "empaque",
+        "redes",
+        "local"
+      ],
+      "alimentos_empacados": [
+        "empaque",
+        "redes"
+      ],
+      "salud_bienestar": [
+        "redes",
+        "web",
+        "local"
+      ],
+      "deporte_fitness": [
+        "uniformes",
+        "redes"
+      ],
+      "belleza_estetica": [
+        "redes",
+        "local"
+      ],
+      "moda": [
+        "redes",
+        "empaque",
+        "web"
+      ],
+      "tecnologia": [
+        "web",
+        "redes"
+      ],
+      "servicios_profesionales": [
+        "web",
+        "papeleria",
+        "redes"
+      ],
+      "educacion_infancia": [
+        "redes",
+        "papeleria",
+        "uniformes"
+      ],
+      "arte_cultura": [
+        "redes",
+        "merchandising"
+      ],
+      "turismo_eventos": [
+        "redes",
+        "senaletica",
+        "uniformes"
+      ],
+      "agro_natural": [
+        "empaque",
+        "redes"
+      ],
+      "hogar_oficios": [
+        "vehiculo",
+        "uniformes",
+        "redes"
+      ],
+      "mascotas": [
+        "redes",
+        "empaque",
+        "local"
+      ],
+      "social_publico": [
+        "redes",
+        "papeleria",
+        "senaletica"
+      ]
+    },
+    "alimenta": [
+      "Mockups",
+      "Restricciones de producción"
+    ]
+  },
+  {
+    "id": "H2",
+    "bloque": "H",
+    "expres": false,
+    "tipo": "multiple",
+    "titulo": "Producción",
+    "texto": {
+      "tu": "¿Cómo vas a producir tus piezas?",
+      "usted": "¿Cómo va a producir sus piezas?"
+    },
+    "ayuda": "El bordado y la serigrafía limitan la cantidad de colores; Canva limita las fuentes disponibles.",
+    "opciones": [
+      {
+        "id": "canva",
+        "etiqueta": "Canva"
+      },
+      {
+        "id": "disenador",
+        "etiqueta": "Diseñador"
+      },
+      {
+        "id": "imprenta",
+        "etiqueta": "Imprenta"
+      },
+      {
+        "id": "bordado",
+        "etiqueta": "Bordado"
+      },
+      {
+        "id": "serigrafia",
+        "etiqueta": "Serigrafía"
+      },
+      {
+        "id": "impresion_digital",
+        "etiqueta": "Impresión digital"
+      }
+    ],
+    "porDefectoPorNicho": {
+      "_general": [
+        "canva",
+        "imprenta"
+      ],
+      "deporte_fitness": [
+        "canva",
+        "serigrafia"
+      ],
+      "hogar_oficios": [
+        "canva",
+        "bordado",
+        "impresion_digital"
+      ],
+      "moda": [
+        "disenador",
+        "serigrafia"
+      ]
+    },
+    "alimenta": [
+      "Límite de colores",
+      "Fuentes disponibles"
+    ]
+  },
+  {
+    "id": "H3",
+    "bloque": "H",
+    "expres": false,
+    "tipo": "multiple",
+    "titulo": "Registros y dominios",
+    "texto": {
+      "tu": "¿Qué tienes ya?",
+      "usted": "¿Qué tiene ya?"
+    },
+    "ayuda": "Con esto se arman los próximos pasos: registro de marca, dominio y usuarios en redes con el mismo nombre.",
+    "opciones": [
+      {
+        "id": "registro_sic",
+        "etiqueta": "Marca registrada ante la SIC"
+      },
+      {
+        "id": "dominio",
+        "etiqueta": "Dominio web"
+      },
+      {
+        "id": "redes",
+        "etiqueta": "Redes con el nombre"
+      }
+    ],
+    "porDefectoPorNicho": {
+      "_general": []
+    },
+    "alimenta": [
+      "Próximos pasos"
+    ]
+  },
+  {
+    "id": "I1",
+    "bloque": "I",
+    "expres": false,
+    "tipo": "multiple",
+    "titulo": "Señales de éxito",
+    "texto": {
+      "tu": "En 6 meses, ¿cómo sabrás que tu marca está funcionando?",
+      "usted": "En 6 meses, ¿cómo sabrá que su marca está funcionando?"
+    },
+    "ayuda": "Definir el éxito desde ya permite medir si la marca está funcionando.",
+    "opciones": [
+      {
+        "id": "reconocen",
+        "etiqueta": "Me reconocen"
+      },
+      {
+        "id": "clientes_nuevos",
+        "etiqueta": "Más clientes nuevos"
+      },
+      {
+        "id": "cobrar_mejor",
+        "etiqueta": "Puedo cobrar mejor"
+      },
+      {
+        "id": "recomendaciones",
+        "etiqueta": "Más recomendaciones"
+      },
+      {
+        "id": "comunidad",
+        "etiqueta": "Comunidad activa"
+      },
+      {
+        "id": "alianzas",
+        "etiqueta": "Alianzas"
+      }
+    ],
+    "porDefectoPorNicho": {
+      "_general": [
+        "reconocen",
+        "clientes_nuevos"
+      ],
+      "servicios_profesionales": [
+        "clientes_nuevos",
+        "recomendaciones"
+      ],
+      "social_publico": [
+        "comunidad",
+        "reconocen"
+      ]
+    },
+    "alimenta": [
+      "Indicadores sugeridos"
+    ]
+  }
+]

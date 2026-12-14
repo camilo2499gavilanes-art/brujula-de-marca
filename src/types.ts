@@ -1,0 +1,223 @@
+// Tipos del brief (sección "Modelo de datos"), copiados tal cual.
+// Los campos y tipos agregados para la Fase 1 están al final, marcados como AGREGADO.
+
+export type Trato = 'tu' | 'usted' | 'vos';
+export type Modo = 'guiado' | 'estudio';
+export type Duracion = 'expres' | 'completo';
+export type Bloque = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G' | 'H' | 'I';
+
+export type Dimension =
+  | 'sinceridad' | 'emocion' | 'competencia' | 'sofisticacion' | 'rudeza' | 'pasion';
+
+export type Arquetipo =
+  | 'inocente' | 'explorador' | 'sabio' | 'heroe' | 'rebelde' | 'mago'
+  | 'persona_comun' | 'amante' | 'bufon' | 'cuidador' | 'creador' | 'gobernante';
+
+/** x: -1 cálido … +1 frío · y: -1 suave … +1 firme · croma: 0 grisáceo … 1 vivo */
+export interface PuntoMapa { x: number; y: number; croma: number }
+
+export interface Efectos {
+  personalidad?: Partial<Record<Dimension, number>>;
+  arquetipos?: Partial<Record<Arquetipo, number>>;
+  mapa?: Partial<PuntoMapa>;                   // desplazamientos Δx, Δy, Δcroma
+  bonusFamilias?: Record<string, number>;      // p. ej. { raiz_tropical: 0.1 }
+}
+
+export type TipoPregunta =
+  | 'texto' | 'textoLargo' | 'unica' | 'multiple' | 'deslizador'
+  | 'tarjetas' | 'color' | 'ranking' | 'pares' | 'imagen';
+
+export interface Opcion { id: string; etiqueta: string; efectos?: Efectos }
+
+export interface PreguntaDef {
+  id: string;                                  // 'A1' … 'I1'
+  bloque: Bloque;
+  expres: boolean;
+  tipo: TipoPregunta;
+  texto: { tu: string; usted: string };
+  ayuda: string;                               // "¿Para qué te pregunto esto?"
+  ejemplosPorNicho?: Record<string, string>;
+  opciones?: Opcion[];
+  deslizadores?: { id: string; izquierda: Opcion; derecha: Opcion }[];
+  maxSeleccion?: number;
+  porDefectoPorNicho?: Record<string, unknown>; // "supuestos" del modo Exprés
+  alimenta: string[];
+}
+
+export interface Respuesta {
+  preguntaId: string;
+  valor: unknown;
+  noSeAun?: boolean;                           // "Aún no lo sé"
+  supuesto?: boolean;                          // valor por defecto del nicho
+  actualizada: string;                         // ISO 8601
+}
+
+export type Rol = 'principal' | 'secundario' | 'acento' | 'neutro_oscuro' | 'neutro_claro';
+
+export interface FamiliaPaleta {
+  id: string;
+  nombre: string;
+  punto: PuntoMapa;
+  colores: Record<Rol, string>;                // HEX
+  textoSobrePrincipal: 'neutro_oscuro' | 'neutro_claro';
+  transmite: string[];
+  personalidad: Dimension[];
+  arquetipos: Arquetipo[];
+  nichos: string[];
+  tipografia: { titulos: string; texto: string };
+  armonia: string;
+}
+
+export interface Razon { texto: string; preguntas: string[] }
+
+export interface ParContraste {
+  par: [Rol, Rol];
+  ratio: number;
+  nivel: 'AAA' | 'AA' | 'AA_grande' | 'falla';
+}
+
+export interface Propuesta {
+  id: string;
+  estrategia: 'sector' | 'diferencia' | 'equilibrio' | 'atrevida';
+  familiaId: string;
+  colores: Record<Rol, string>;
+  bloqueados: Partial<Record<Rol, boolean>>;
+  tonosTexto: Partial<Record<Rol, string>>;
+  proporciones: Record<Rol, number>;           // suman 100
+  contraste: ParContraste[];
+  alertasDaltonismo: string[];
+  razones: Razon[];
+}
+
+export interface PerfilVoz {
+  trato: Trato;
+  ejes: { humor: number; formalidad: number; respeto: number; entusiasmo: number }; // 1 a 7
+  rasgos: string[];
+  palabrasSi: string[];
+  palabrasNo: string[];
+}
+
+export interface Proyecto {
+  id: string;
+  versionEsquema: number;
+  nombre: string;
+  nicho: string;
+  modo: Modo;
+  duracion: Duracion;
+  tratoInterfaz: 'tu' | 'usted';
+  respuestas: Record<string, Respuesta>;
+  puntajes?: {
+    personalidad: Record<Dimension, number>;  // 0 a 100
+    arquetipos: Record<Arquetipo, number>;
+    principal: Arquetipo;
+    secundario: Arquetipo;
+  };
+  objetivo?: PuntoMapa;
+  propuestas: Propuesta[];
+  propuestaElegidaId?: string;
+  tipografiaElegida?: { titulos: string; texto: string };
+  voz?: PerfilVoz;
+  creado: string;
+  actualizado: string;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AGREGADO en la Fase 1. No cambia los tipos del brief: solo suma campos opcionales
+// y tipos para los archivos de datos. Si cambia la forma de un proyecto guardado,
+// sube VERSION_ESQUEMA y agrega una migración en src/store/importar.ts.
+// ─────────────────────────────────────────────────────────────────────────────
+
+export const VERSION_ESQUEMA = 1;
+
+/** Campos extra que la Fase 1 guarda en cada proyecto. */
+export interface ProyectoExtra {
+  /** Ids de contradicciones que el usuario decidió "Mantener". */
+  contradiccionesMantenidas?: string[];
+}
+export type ProyectoGuardado = Proyecto & ProyectoExtra;
+
+/** Variantes de interfaz dentro de un mismo tipo de pregunta. */
+export type VariantePregunta =
+  | 'nombre' | 'nicho' | 'activos' | 'valores' | 'cliente' | 'competidores'
+  | 'sector' | 'unicidad' | 'lista' | 'siNo' | 'arquetipo' | 'emociones'
+  | 'marca' | 'raices' | 'vocabulario';
+
+/** PreguntaDef con los campos opcionales que usa la interfaz. */
+export interface PreguntaApp extends PreguntaDef {
+  variante?: VariantePregunta;
+  minSeleccion?: number;
+  /** Ejemplo cuando el nicho no tiene uno propio. */
+  ejemploGeneral?: string;
+  /** Texto corto que se muestra en listas y explicaciones ("Propósito", "Escalas de personalidad"). */
+  titulo: string;
+  /** Opciones extra (p. ej. casillas de A5 o chips de F5). */
+  casillas?: Opcion[];
+  /** E3 con "NUNCA": factor que resta el efecto de las palabras que no son la marca. */
+  factorNo?: number;
+  /** Cómo se nombra una opción en las explicaciones, p. ej. "el valor {opcion}". */
+  plantillaAporte?: string;
+}
+
+export type Motivacion = 'independencia' | 'riesgo_maestria' | 'pertenencia' | 'estabilidad';
+
+export interface ArquetipoDef {
+  id: Arquetipo;
+  nombre: string;
+  /** Explicación en lenguaje cotidiano, sin jerga. */
+  enPalabrasSimples: string;
+  motivacion: Motivacion;
+  frase: string;
+  punto: PuntoMapa;
+}
+
+export interface EmocionDef { id: string; etiqueta: string; punto: PuntoMapa }
+
+export interface DimensionDef {
+  id: Dimension;
+  nombre: string;
+  descripcion: string;
+  opcional?: boolean;
+  nota?: string;
+}
+
+export interface NichoDef {
+  id: string;
+  nombre: string;
+  nombreCorto: string;
+  valora: string;
+  codigos: string;
+  comoDestacar: string;
+  familiasAfines: string[];
+  puntosContacto: string;
+  errores: string;
+  familiasAfinesTexto: string;
+  colombia?: string;
+  fuentes?: { texto: string; url: string }[];
+  indicadores: string;
+}
+
+export interface ColorConNombre { nombre: string; hex: string }
+
+export interface MarcoConocimiento {
+  id: string;
+  nombre: string;
+  idea: string;
+  usoEnLaApp: string;
+  fuente: string;
+}
+
+/** Forma de los valores que guarda cada variante de pregunta. */
+export interface ValorNombre { texto: string; sinNombre: boolean }
+export interface ValorNicho { nicho: string; frase: string }
+export interface ValorActivos { colores: string[]; miniatura?: string; conservar: string[] }
+export type ValorValores = Record<string, string>;
+export interface ValorCliente { rangos: string[]; texto: string }
+export interface ValorCompetidores { competidores: { nombre: string; bien: string; mal: string }[] }
+export interface ValorSector { colores: string[]; miniaturas?: string[] }
+export interface ValorUnicidad { categoria: string; diferencia: string; pruebas: Record<string, boolean> }
+export interface ValorSiNo { si: string[]; no: string[] }
+export interface ValorArquetipo { principal?: string; secundario?: string }
+export interface ValorColoresMarca { encanta: string[]; obligatorio?: string; vetados: string[] }
+export interface ValorRaices { texto: string; chips: string[] }
+export type ValorDeslizadores = Record<string, number>;
+export type ValorPares = Record<string, 'izquierda' | 'derecha'>;
