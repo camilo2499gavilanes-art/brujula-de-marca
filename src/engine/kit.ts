@@ -37,6 +37,8 @@ export interface ContextoKit {
   escala: PasoTipografico[];
   voz: VozApp;
   trato: TratoUI;
+  /** Parecido entre colores (ΔE OK, calibrable). */
+  parecido?: number;
 }
 
 type T = (k: string, v?: Record<string, string | number>) => string;
@@ -61,12 +63,12 @@ function parte(t: T, id: string, hecha: boolean, preguntas: string[], extra: { r
 }
 
 /** ¿El principal de la marca se distingue de los colores de la competencia (D2) o, sin D2, del color típico del sector? */
-export function colorPropio(efectivas: Record<string, Respuesta>, principal: string, nicho: string): boolean {
+export function colorPropio(efectivas: Record<string, Respuesta>, principal: string, nicho: string, parecido = UMBRAL_PARECIDO): boolean {
   const d2 = ((valorDe(efectivas, 'D2') ?? {}) as Partial<ValorSector>).colores ?? [];
   const competencia = d2.map(normalizarHex).filter((x): x is string => !!x);
-  if (competencia.length) return competencia.every((c) => deltaEOK(c, principal) >= UMBRAL_PARECIDO);
-  const comun = colorComunDelSector(undefined, nicho);
-  return !comun || deltaEOK(comun.hex, principal) >= UMBRAL_PARECIDO;
+  if (competencia.length) return competencia.every((c) => deltaEOK(c, principal) >= parecido);
+  const comun = colorComunDelSector(undefined, nicho, parecido);
+  return !comun || deltaEOK(comun.hex, principal) >= parecido;
 }
 
 /** Prueba de unicidad de D4: hay competidores en D1 y ninguno podría decir la misma frase. */
@@ -105,7 +107,7 @@ function partesDe(id: IdIdeal, ctx: ContextoKit, t: T): ParteIdeal[] {
       return [
         parte(t, 'unicidad', real('D4') && !!(valorDe(ef, 'D4') as ValorUnicidad).diferencia?.trim(), ['D4']),
         parte(t, 'unicidadPropia', real('D4') && unicidadPasa(ef), ['D4', 'D1']),
-        parte(t, 'colorPropio', colorPropio(ef, ctx.activa.colores.principal, ctx.nicho), ['D2'], { ruta: 'color' }),
+        parte(t, 'colorPropio', colorPropio(ef, ctx.activa.colores.principal, ctx.nicho, ctx.parecido), ['D2'], { ruta: 'color' }),
       ];
     case 'durabilidad':
       return [

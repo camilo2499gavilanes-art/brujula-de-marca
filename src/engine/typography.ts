@@ -62,6 +62,8 @@ export interface ContextoTipografia {
   objetivo: PuntoMapa;
   respuestas: Record<string, Respuesta>;
   trato?: TratoUI;
+  /** Peso del croma en la distancia del mapa (calibrable). */
+  pesoCroma?: number;
 }
 
 const clavePar = (titulos: string, texto: string) => `${titulos}|${texto}`;
@@ -86,7 +88,7 @@ export function proponerPares(ctx: ContextoTipografia): ParTipografico[] {
 
   const cercanas = PALETAS
     .filter((f) => f.id !== familiaActiva.id)
-    .map((f) => ({ f, d: distanciaMapa(ctx.objetivo, f.punto) }))
+    .map((f) => ({ f, d: distanciaMapa(ctx.objetivo, f.punto, ctx.pesoCroma) }))
     .sort((a, b) => a.d - b.d)
     .map((x) => x.f)
     .filter((f) => {

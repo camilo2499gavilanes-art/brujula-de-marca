@@ -5,7 +5,7 @@ import { useT } from '../../app/contexto';
 import { useApp } from '../../store/store';
 import { arquetipoPorId, DIMENSIONES_DEF, nichoPorId } from '../../data';
 import { deltaEOK } from '../../engine/colorUtil';
-import { UMBRAL_PARECIDO } from '../../engine/contradictions';
+import { useCalibrado } from '../../store/useAnalisis';
 import { Aviso, BotonLink, Muestra, Subtitulo, Tarjeta, Titulo } from '../../ui/componentes';
 import { pesoTitulo, pilaFuente, useFuentesPar } from '../typography/cargarFuentes';
 import { datosComparacion, normalizar, type DatosComparacion } from './biblioteca';
@@ -19,11 +19,12 @@ export function Comparar() {
   const [params] = useSearchParams();
   const proyectos = useApp((s) => s.proyectos);
   const mostrarPasion = useApp((s) => s.ajustes.mostrarPasion);
+  const cal = useCalibrado();
   const clave = params.get('ids') ?? '';
   const datos = useMemo(() => {
     const ids = [...new Set(clave.split(',').filter(Boolean))].filter((id) => proyectos[id]).slice(0, 3);
-    return ids.map((id) => datosComparacion(proyectos[id]));
-  }, [clave, proyectos]);
+    return ids.map((id) => datosComparacion(proyectos[id], cal));
+  }, [clave, proyectos, cal]);
 
   if (datos.length < 2) {
     return (
@@ -42,7 +43,7 @@ export function Comparar() {
   // Como en la biblioteca, dos direcciones de una misma marca (mismo nombre) no cuentan como parecido.
   for (let i = 0; i < datos.length; i++) for (let j = i + 1; j < datos.length; j++) {
     if (normalizar(datos[i].nombre) === normalizar(datos[j].nombre)) continue;
-    if (deltaEOK(datos[i].colores[0].hex, datos[j].colores[0].hex) < UMBRAL_PARECIDO) parecidos.push({ a: datos[i], b: datos[j], mismoSector: datos[i].nicho === datos[j].nicho });
+    if (deltaEOK(datos[i].colores[0].hex, datos[j].colores[0].hex) < cal.v['color.parecido']) parecidos.push({ a: datos[i], b: datos[j], mismoSector: datos[i].nicho === datos[j].nicho });
   }
 
   return (

@@ -6,6 +6,7 @@ import { UMBRAL_PARECIDO } from '../../engine/contradictions';
 import { DIMENSIONES } from '../../engine/personality';
 import { calcularAvance } from '../../engine/recorrido';
 import { analizar } from '../../store/useAnalisis';
+import { BRIEF, type Calibrado } from '../../engine/calibracion';
 import type { Arquetipo, Dimension, ProyectoGuardado, Rol } from '../../types';
 
 export type EstadoProyecto = 'en_curso' | 'completo';
@@ -80,7 +81,7 @@ export interface Parecido { a: string; b: string; hexA: string; hexB: string; di
  * Parejas de marcas distintas del mismo sector cuyo color principal queda a ΔE OK < 0.10.
  * Las copias de una marca (mismo nombre) no se comparan entre sí y cuentan como una sola; los archivados no entran.
  */
-export function paletasParecidas(lista: ProyectoGuardado[], principalDe: (p: ProyectoGuardado) => string | undefined): Parecido[] {
+export function paletasParecidas(lista: ProyectoGuardado[], principalDe: (p: ProyectoGuardado) => string | undefined, umbral = UMBRAL_PARECIDO): Parecido[] {
   const activos = lista.filter((p) => !p.archivado).sort((x, y) => x.creado.localeCompare(y.creado));
   const vistos = new Set<string>();
   const salida: Parecido[] = [];
@@ -95,7 +96,7 @@ export function paletasParecidas(lista: ProyectoGuardado[], principalDe: (p: Pro
       const hexA = principalDe(a), hexB = principalDe(b);
       if (!hexA || !hexB) continue;
       const distancia = deltaEOK(hexA, hexB);
-      if (distancia >= UMBRAL_PARECIDO) continue;
+      if (distancia >= umbral) continue;
       vistos.add(clave);
       salida.push({ a: a.id, b: b.id, hexA, hexB, distancia });
     }
@@ -121,8 +122,8 @@ export interface DatosComparacion {
 }
 
 /** Lo que muestra la comparación, sacado del mismo análisis que alimenta el kit y los PDF. */
-export function datosComparacion(p: ProyectoGuardado): DatosComparacion {
-  const a = analizar(p);
+export function datosComparacion(p: ProyectoGuardado, cal: Calibrado = BRIEF): DatosComparacion {
+  const a = analizar(p, cal);
   const colores = a.color.activa.colores;
   const eslogan = a.voz.esloganes[Math.min(p.esloganElegido ?? 0, a.voz.esloganes.length - 1)]?.texto ?? '';
   return {

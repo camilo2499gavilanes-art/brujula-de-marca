@@ -6,6 +6,7 @@ import { VERSION_ESQUEMA, type ClaveTexto, type Duracion, type Estrategia, type 
 import { almacenamientoSeguro } from './almacenamiento';
 import { limpiarEtiqueta } from './importar';
 import { mezclarRespuestas, type Devolucion, type Invitacion, type ModoMezcla, type ResumenMezcla } from '../features/cliente/enlace';
+import { SIN_CALIBRAR, conValor, limpiarCalibracion, type Calibracion } from '../engine/calibracion';
 
 export type Tema = 'sistema' | 'claro' | 'oscuro';
 export interface Ajustes {
@@ -20,7 +21,7 @@ export interface Ajustes {
 }
 
 /** Qué pasó al restaurar un respaldo. */
-export interface ResumenRestauracion { agregados: number; actualizados: number; sinCambios: number; ajustesRestaurados: boolean }
+export interface ResumenRestauracion { agregados: number; actualizados: number; sinCambios: number; ajustesRestaurados: boolean; calibracionRestaurada?: boolean }
 
 export interface DatosNuevoProyecto {
   nombre: string;
@@ -35,6 +36,12 @@ export interface DatosNuevoProyecto {
 interface EstadoApp {
   proyectos: Record<string, ProyectoGuardado>;
   ajustes: Ajustes;
+  /** Calibración global de los motores: solo los valores que difieren del inicial. */
+  calibracion: Calibracion;
+  /** Cambia un valor calibrable; con null (o el valor inicial) vuelve al inicial. */
+  calibrar: (clave: string, valor: number | null) => void;
+  /** Reemplaza toda la calibración (importar o volver todo a los valores iniciales). Devuelve cuántos valores descartó. */
+  reemplazarCalibracion: (datos: unknown) => number;
   crearProyecto: (datos: DatosNuevoProyecto) => string;
   configurarProyecto: (id: string, datos: DatosNuevoProyecto) => void;
   actualizarProyecto: (id: string, cambios: Partial<ProyectoGuardado>) => void;
@@ -48,7 +55,7 @@ interface EstadoApp {
   etiquetarProyecto: (id: string, etiqueta: string) => void;
   archivarProyecto: (id: string, archivado: boolean) => void;
   /** Agrega lo que falta, actualiza solo con versiones más nuevas y nunca borra. Los ajustes entran si los actuales están vacíos. */
-  restaurarRespaldo: (proyectos: ProyectoGuardado[], ajustes?: Partial<Ajustes>) => ResumenRestauracion;
+  restaurarRespaldo: (proyectos: ProyectoGuardado[], ajustes?: Partial<Ajustes>, calibracion?: Calibracion) => ResumenRestauracion;
   marcarRespaldo: (fecha?: Date) => void;
   /** Abre (o retoma) en el navegador del cliente el proyecto de una invitación. */
   crearProyectoCliente: (inv: Invitacion) => string;
@@ -103,6 +110,15 @@ export const useApp = create<EstadoApp>()(
     (set, get) => ({
       proyectos: {},
       ajustes: { tratoPorDefecto: 'tu', tema: 'sistema', mostrarPasion: true, consultor: '' },
+      calibracion: SIN_CALIBRAR,
+
+      calibrar: (clave, valor) => set((s) => ({ calibracion: conValor(s.calibracion, clave, valor) })),
+
+      reemplazarCalibracion: (datos) => {
+        const { calibracion, descartados } = limpiarCalibracion(datos);
+        set({ calibracion });
+        return descartados;
+      },
 
       crearProyecto: (d) => {
         const id = nuevoId();
@@ -196,7 +212,7 @@ export const useApp = create<EstadoApp>()(
         return { proyectos: { ...s.proyectos, [id]: { ...resto, ...(archivado ? { archivado: true as const } : {}), actualizado: ahora() } } };
       }),
 
-      restaurarRespaldo: (lista, ajustes) => {
+      restaurarRespaldo: (lista, ajustes, calibracion) => {
         const actuales = get().proyectos;
         const proyectos = { ...actuales };
         const resumen: ResumenRestauracion = { agregados: 0, actualizados: 0, sinCambios: 0, ajustesRestaurados: false };
@@ -210,7 +226,14 @@ export const useApp = create<EstadoApp>()(
         const vacios = !a.consultor.trim() && !a.logoConsultor;
         const nuevos = ajustes && vacios ? { ...a, ...ajustes } : a;
         resumen.ajustesRestaurados = !!ajustes && vacios;
-        set({ proyectos, ajustes: nuevos });
+        // La calibración del archivo entra solo si aquí no hay una propia (como los ajustes).
+        const delArchivo = calibracion ? limpiarCalibracion(calibracion).calibracion : SIN_CALIBRAR;
+        let cal = get().calibracion;
+        if (Object.keys(delArchivo.valores).length) {
+          resumen.calibracionRestaurada = Object.keys(cal.valores).length === 0;
+          if (resumen.calibracionRestaurada) cal = delArchivo;
+        }
+        set({ proyectos, ajustes: nuevos, calibracion: cal });
         return resumen;
       },
 
@@ -321,7 +344,7 @@ export const useApp = create<EstadoApp>()(
         },
         setItem: (k: string, v: string) => (lecturaTerminada ? almacenamientoSeguro.setItem(k, v) : Promise.resolve()),
       })),
-      partialize: (s) => ({ proyectos: s.proyectos, ajustes: s.ajustes }),
+      partialize: (s) => ({ proyectos: s.proyectos, ajustes: s.ajustes, calibracion: s.calibracion }),
     },
   ),
 );

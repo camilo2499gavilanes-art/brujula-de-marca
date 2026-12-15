@@ -1,4 +1,5 @@
 // Exportar e importar proyectos en JSON. Lógica pura: la usa el store y la prueban los tests.
+import { limpiarCalibracion, type Calibracion } from '../engine/calibracion';
 import { VERSION_ESQUEMA, type ClaveTexto, type Duracion, type EdicionPropuesta, type Estrategia, type Modo, type ProyectoGuardado, type PuntoMapa, type Respuesta, type Rol } from '../types';
 import { normalizarHex } from '../engine/colorUtil';
 import { fuentePorNombre } from '../data';
@@ -137,17 +138,30 @@ export interface ArchivoRespaldo {
   versionEsquema: number;
   proyectos: ProyectoGuardado[];
   ajustes: Ajustes;
+  /** Solo si hay valores calibrados. */
+  calibracion?: Calibracion;
 }
 
-export function serializarRespaldo(proyectos: ProyectoGuardado[], ajustes: Ajustes, ahora = new Date()): string {
+export function serializarRespaldo(proyectos: ProyectoGuardado[], ajustes: Ajustes, ahora = new Date(), calibracion?: Calibracion): string {
   const archivo: ArchivoRespaldo = { app: APP_ID, tipo: 'respaldo', exportado: ahora.toISOString(), versionEsquema: VERSION_ESQUEMA, proyectos, ajustes };
+  if (calibracion && Object.keys(calibracion.valores).length) archivo.calibracion = calibracion;
   return JSON.stringify(archivo);
+}
+
+// ───────── Fase 3: calibración ─────────
+
+export const VERSION_CALIBRACION = 1;
+
+/** Archivo de calibración: los valores que difieren del inicial, con su clave (ver src/data/calibracion.json). */
+export function serializarCalibracion(c: Calibracion, ahora = new Date()): string {
+  return JSON.stringify({ app: APP_ID, tipo: 'calibracion', version: VERSION_CALIBRACION, exportado: ahora.toISOString(), valores: c.valores }, null, 1);
 }
 
 export type ResultadoArchivo =
   | { ok: true; tipo: 'proyecto'; proyecto: ProyectoGuardado }
-  | { ok: true; tipo: 'respaldo'; proyectos: ProyectoGuardado[]; descartados: number; ajustes?: Partial<Ajustes> }
+  | { ok: true; tipo: 'respaldo'; proyectos: ProyectoGuardado[]; descartados: number; ajustes?: Partial<Ajustes>; calibracion?: Calibracion }
   | { ok: true; tipo: 'respuestasCliente'; datos: string }
+  | { ok: true; tipo: 'calibracion'; calibracion: Calibracion; descartados: number }
   | { ok: false; error: 'noJson' | 'noProyecto' | 'versionNueva'; version?: number };
 
 /** Lee lo que se suba en «Importar»: un proyecto suelto o un respaldo de toda la biblioteca. */
@@ -160,6 +174,11 @@ export function leerArchivo(texto: string, ahora = new Date()): ResultadoArchivo
     return datos.app === APP_ID && typeof datos.datos === 'string' && /^[zj][A-Za-z0-9_-]+$/.test(datos.datos)
       ? { ok: true, tipo: 'respuestasCliente', datos: datos.datos }
       : { ok: false, error: 'noProyecto' };
+  }
+  if (datos.tipo === 'calibracion') {
+    if (datos.app !== APP_ID || typeof datos.version !== 'number') return { ok: false, error: 'noProyecto' };
+    if (datos.version > VERSION_CALIBRACION) return { ok: false, error: 'versionNueva', version: datos.version };
+    return { ok: true, tipo: 'calibracion', ...limpiarCalibracion(datos) };
   }
   if (datos.tipo !== 'respaldo') {
     const r = validarProyecto(datos, ahora);
@@ -174,7 +193,11 @@ export function leerArchivo(texto: string, ahora = new Date()): ResultadoArchivo
     if (r.ok) proyectos.push(r.proyecto); else descartados += 1;
   }
   const ajustes = leerAjustes(datos.ajustes);
-  return { ok: true, tipo: 'respaldo', proyectos, descartados, ...(ajustes ? { ajustes } : {}) };
+  const { calibracion } = limpiarCalibracion(datos.calibracion);
+  return {
+    ok: true, tipo: 'respaldo', proyectos, descartados, ...(ajustes ? { ajustes } : {}),
+    ...(Object.keys(calibracion.valores).length ? { calibracion } : {}),
+  };
 }
 
 const TEMAS: Tema[] = ['sistema', 'claro', 'oscuro'];

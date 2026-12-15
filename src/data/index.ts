@@ -12,6 +12,7 @@ import nombresColor from './colorNames.json';
 import conocimiento from './knowledge/marcos.json';
 import fuentes from './fonts.json';
 import kit from './kit.json';
+import calibracion from './calibracion.json';
 
 export const PREGUNTAS = preguntas as unknown as PreguntaApp[];
 export const NICHOS = nichos as unknown as NichoDef[];
@@ -30,6 +31,7 @@ export const CARACTER_FAMILIA = fuentes.caracterPorFamilia as Record<string, str
 export const PAR_LEGIBILIDAD = fuentes.legibilidad;
 
 export const KIT = kit;
+export const CALIBRACION = calibracion;
 export const IDEALES = kit.ideales as { id: IdIdeal; nombre: string; idea: string }[];
 
 export const preguntaPorId = new Map(PREGUNTAS.map((p) => [p.id, p]));

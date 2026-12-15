@@ -4,46 +4,41 @@ import type {
   EdicionPropuesta, Estrategia, FamiliaPaleta, ObjetivoColor, OrigenFijo, PasoEscala, PropuestaApp, PuntoMapa, Razon,
   Respuesta, Rol, ValorActivos, ValorColoresMarca, ValorDeslizadores, ValorSector,
 } from '../types';
-import { PALETAS, PREGUNTAS, nichoPorId } from '../data';
+import { PALETAS, nichoPorId } from '../data';
 import { traducir, type TratoUI } from '../i18n';
 import { deltaEOK, nombreDeColor, normalizarHex } from './colorUtil';
-import { colorComunDelSector, UMBRAL_PARECIDO } from './contradictions';
+import { colorComunDelSector } from './contradictions';
 import { contraste, matrizContraste, MINIMO_TEXTO, tonoParaLetras } from './contrast';
 import { confusionesPrincipalAcento } from './cvd';
 import { listaHumana } from './explain';
 import { aHex, aOk, CROMA_ACROMATICO, distanciaTonoHex, esAcromatico } from './oklch';
 import { senalesDePregunta } from './personality';
 import { valorDe } from './recorrido';
+import { BRIEF, type Calibrado, type Valores } from './calibracion';
 
-// Valores iniciales calibrables (los que el brief no fija van marcados en CLAUDE.md).
-export const BONO_NICHO = 0.15;
-export const PENALIZACION_F2 = 0.25;
-export const PENALIZACION_VETADO_PRINCIPAL = 0.5;
-export const PENALIZACION_VETADO_OTRO = 0.2;
-export const TONO_MINIMO_DIFERENCIA = 60;
-export const UMBRAL_FAVORITO = 0.08;
-export const AJUSTE_CROMA = 0.2;   // Tranquila ×0.8 … Enérgica ×1.2
-export const AJUSTE_L = 0.08;      // Cercana ↔ Exclusiva y Delicada
-export const CROMA_ATREVIDA = 1.2;
-export const CROMA_NEUTROS: [number, number] = [0.005, 0.02];
+// Valores iniciales calibrables: viven en src/data/calibracion.json y cada función los lee de la calibración que recibe
+// (por defecto, los del brief). Los que el brief no fija van marcados en CLAUDE.md.
+export const BONO_NICHO = BRIEF.v['puntaje.bonoNicho'];
+export const PENALIZACION_F2 = BRIEF.v['puntaje.penalizacionF2'];
 
 export const ESTRATEGIAS: Estrategia[] = ['sector', 'diferencia', 'equilibrio', 'atrevida'];
 const DE_MARCA: Rol[] = ['principal', 'secundario', 'acento'];
 const NEUTROS: Rol[] = ['neutro_oscuro', 'neutro_claro'];
 
-export const distanciaMapa = (a: PuntoMapa, b: PuntoMapa) =>
-  Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2 + 0.5 * (a.croma - b.croma) ** 2);
+/** d = √(Δx² + Δy² + 0.5 Δc²); el peso del croma es calibrable. */
+export const distanciaMapa = (a: PuntoMapa, b: PuntoMapa, pesoCroma = BRIEF.v['puntaje.pesoCroma']) =>
+  Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2 + pesoCroma * (a.croma - b.croma) ** 2);
 
-/** Penalizaciones de F2 sobre el punto de cada familia (umbrales del brief). "Genérico" no penaliza: baja el peso del sector. */
-export const REGLAS_F2: Record<string, (f: FamiliaPaleta) => boolean> = {
-  barato: (f) => f.punto.croma > 0.8 && f.punto.y < 0,
-  frio: (f) => f.punto.x > 0.5,
-  infantil: (f) => f.id === 'juego_alegria' || (f.punto.y < -0.4 && f.punto.croma > 0.7),
-  aburrido: (f) => f.punto.croma < 0.35,
-  agresivo: (f) => f.punto.croma > 0.8 && f.punto.y > 0.4,
-  anticuado: (f) => f.punto.x < -0.2 && f.punto.y > 0.7,
+/** Penalizaciones de F2 sobre el punto de cada familia (umbrales del brief, calibrables). "Genérico" no penaliza: baja el peso del sector. */
+export const REGLAS_F2: Record<string, (f: FamiliaPaleta, v?: Valores) => boolean> = {
+  barato: (f, v = BRIEF.v) => f.punto.croma > v['f2.baratoCroma'] && f.punto.y < v['f2.baratoY'],
+  frio: (f, v = BRIEF.v) => f.punto.x > v['f2.frioX'],
+  infantil: (f, v = BRIEF.v) => f.id === 'juego_alegria' || (f.punto.y < v['f2.infantilY'] && f.punto.croma > v['f2.infantilCroma']),
+  aburrido: (f, v = BRIEF.v) => f.punto.croma < v['f2.aburridoCroma'],
+  agresivo: (f, v = BRIEF.v) => f.punto.croma > v['f2.agresivoCroma'] && f.punto.y > v['f2.agresivoY'],
+  anticuado: (f, v = BRIEF.v) => f.punto.x < v['f2.anticuadoX'] && f.punto.y > v['f2.anticuadoY'],
   caotico: (f) => f.armonia.includes('triádica'),
-  pretencioso: (f) => f.punto.y > 0.8 && f.punto.croma < 0.35,
+  pretencioso: (f, v = BRIEF.v) => f.punto.y > v['f2.pretenciosoY'] && f.punto.croma < v['f2.pretenciosoCroma'],
 };
 
 const nombre = (hex: string) => `${nombreDeColor(hex)} ${hex}`;
@@ -70,12 +65,13 @@ export interface ContextoColor {
   objetivo: ObjetivoColor;
   ediciones?: Partial<Record<Estrategia, EdicionPropuesta>>;
   trato?: TratoUI;
+  cal?: Calibrado;
 }
 
 /** Bonos de familia de las opciones elegidas (p. ej. F5 → Raíz tropical +0.1). */
-function bonosDeFamilias(respuestas: Record<string, Respuesta>): Record<string, number> {
+function bonosDeFamilias(respuestas: Record<string, Respuesta>, cal: Calibrado): Record<string, number> {
   const bonos: Record<string, number> = {};
-  for (const p of PREGUNTAS) {
+  for (const p of cal.preguntas) {
     const r = respuestas[p.id];
     if (!r || r.noSeAun) continue;
     for (const s of senalesDePregunta(p, r.valor)) {
@@ -87,28 +83,30 @@ function bonosDeFamilias(respuestas: Record<string, Respuesta>): Record<string, 
 }
 
 /** Puntaje = −distancia + 0.15 si es afín al nicho + bonos − penalizaciones de F2 y de colores vetados (F4). */
-export function puntuarFamilias(ctx: Pick<ContextoColor, 'respuestas' | 'nicho' | 'objetivo'>): PuntajeFamilia[] {
+export function puntuarFamilias(ctx: Pick<ContextoColor, 'respuestas' | 'nicho' | 'objetivo' | 'cal'>): PuntajeFamilia[] {
+  const cal = ctx.cal ?? BRIEF;
+  const v = cal.v, parecido = v['color.parecido'];
   const afines = new Set(nichoPorId.get(ctx.nicho)?.familiasAfines ?? []);
   const f2 = ids(valorDe(ctx.respuestas, 'F2'));
   const vetados = hexes(((valorDe(ctx.respuestas, 'F4') ?? {}) as ValorColoresMarca).vetados);
-  const bonos = bonosDeFamilias(ctx.respuestas);
+  const bonos = bonosDeFamilias(ctx.respuestas, cal);
   return PALETAS.map((familia) => {
-    const distancia = distanciaMapa(ctx.objetivo.punto, familia.punto);
+    const distancia = distanciaMapa(ctx.objetivo.punto, familia.punto, v['puntaje.pesoCroma']);
     const afin = afines.has(familia.id);
-    const penalizaciones = f2.filter((id) => REGLAS_F2[id]?.(familia));
-    const tocados = vetados.filter((v) => DE_MARCA.some((rol) => deltaEOK(v, familia.colores[rol]) < UMBRAL_PARECIDO));
+    const penalizaciones = f2.filter((id) => REGLAS_F2[id]?.(familia, v));
+    const tocados = vetados.filter((h) => DE_MARCA.some((rol) => deltaEOK(h, familia.colores[rol]) < parecido));
     let castigoVetado = 0;
-    for (const v of tocados) castigoVetado += deltaEOK(v, familia.colores.principal) < UMBRAL_PARECIDO ? PENALIZACION_VETADO_PRINCIPAL : PENALIZACION_VETADO_OTRO;
+    for (const h of tocados) castigoVetado += deltaEOK(h, familia.colores.principal) < parecido ? v['puntaje.vetadoPrincipal'] : v['puntaje.vetadoOtro'];
     const bonus = bonos[familia.id] ?? 0;
-    const puntaje = -distancia + (afin ? BONO_NICHO : 0) + bonus - PENALIZACION_F2 * penalizaciones.length - castigoVetado;
+    const puntaje = -distancia + (afin ? v['puntaje.bonoNicho'] : 0) + bonus - v['puntaje.penalizacionF2'] * penalizaciones.length - castigoVetado;
     return { familia, puntaje, distancia, afin, bonus, penalizaciones, vetados: tocados };
   }).sort((a, b) => b.puntaje - a.puntaje);
 }
 
 /** Dos principales "difieren" si sus tonos están a 60° o más; un gris frente a un color con tono también difiere. */
-export function tonoDifiere(a: string, b: string): boolean {
+export function tonoDifiere(a: string, b: string, grados = BRIEF.v['adaptacion.tonoDiferencia']): boolean {
   const d = distanciaTonoHex(a, b);
-  return d === null ? esAcromatico(a) !== esAcromatico(b) : d >= TONO_MINIMO_DIFERENCIA;
+  return d === null ? esAcromatico(a) !== esAcromatico(b) : d >= grados;
 }
 
 const PASOS: PasoEscala[] = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900];
@@ -162,6 +160,7 @@ function armonizar(c: Record<Rol, string>, nuevo: string, fijos: Partial<Record<
 
 export function adaptar(familia: FamiliaPaleta, ctx: ContextoColor, estrategia: Estrategia, bloqueados: Partial<Record<Rol, string>> = {}): Adaptacion {
   const t = (k: string, v: Record<string, string | number> = {}) => traducir(k, v, ctx.trato ?? 'tu');
+  const cv = (ctx.cal ?? BRIEF).v;
   const r = ctx.respuestas;
   const c: Record<Rol, string> = { ...familia.colores };
   const fijos: Partial<Record<Rol, OrigenFijo>> = {};
@@ -191,7 +190,7 @@ export function adaptar(familia: FamiliaPaleta, ctx: ContextoColor, estrategia: 
   for (const fav of hexes(((valorDe(r, 'F4') ?? {}) as ValorColoresMarca).encanta)) {
     const libres = DE_MARCA.filter((rol) => !fijos[rol]);
     const cercano = libres.map((rol) => ({ rol, d: deltaEOK(fav, c[rol]) })).sort((a, b) => a.d - b.d)[0];
-    if (cercano && cercano.d < UMBRAL_FAVORITO) {
+    if (cercano && cercano.d < cv['adaptacion.umbralFavorito']) {
       c[cercano.rol] = fav; fijos[cercano.rol] = 'favorito';
       razonesColor[cercano.rol].push({ texto: t('color.razon.favorito'), preguntas: ['F4'] });
     } else if (!Object.values(c).includes(fav)) acentosAlternativos.push(fav);
@@ -206,8 +205,8 @@ export function adaptar(familia: FamiliaPaleta, ctx: ContextoColor, estrategia: 
     const aclarar = rol !== 'principal' ? delicada : 0;
     if (fijos[rol] || (energia === 0 && exclusiva === 0 && aclarar === 0 && !atrevida)) continue;
     const o = aOk(c[rol]);
-    o.c *= (1 + AJUSTE_CROMA * energia) * (atrevida ? CROMA_ATREVIDA : 1);
-    o.l += AJUSTE_L * (aclarar - exclusiva);
+    o.c *= (1 + cv['adaptacion.ajusteCroma'] * energia) * (atrevida ? cv['adaptacion.cromaAtrevida'] : 1);
+    o.l += cv['adaptacion.ajusteL'] * (aclarar - exclusiva);
     c[rol] = aHex(o);
     if (Math.abs(energia) >= 1 / 3) razonesColor[rol].push({ texto: t(energia > 0 ? 'color.razon.energica' : 'color.razon.tranquila'), preguntas: ['E2'] });
     if (Math.abs(exclusiva) >= 1 / 3) razonesColor[rol].push({ texto: t(exclusiva > 0 ? 'color.razon.exclusiva' : 'color.razon.cercana'), preguntas: ['E2'] });
@@ -224,21 +223,23 @@ export function adaptar(familia: FamiliaPaleta, ctx: ContextoColor, estrategia: 
   // 6. Neutros teñidos con el tono del principal, para dar cohesión.
   if (!esAcromatico(c.principal)) {
     const h = aOk(c.principal).h;
+    const minimo = Math.min(cv['adaptacion.cromaNeutroMin'], cv['adaptacion.cromaNeutroMax']);
+    const maximo = Math.max(cv['adaptacion.cromaNeutroMin'], cv['adaptacion.cromaNeutroMax']);
     for (const rol of NEUTROS) {
       if (fijos[rol]) continue;
       const o = aOk(c[rol]);
-      c[rol] = aHex({ l: o.l, c: Math.min(CROMA_NEUTROS[1], Math.max(CROMA_NEUTROS[0], o.c)), h });
+      c[rol] = aHex({ l: o.l, c: Math.min(maximo, Math.max(minimo, o.c)), h });
     }
   }
 
   // 7. Colores vetados (F4): si un color libre se parece a uno vetado, gira su tono hasta alejarse.
   const vetados = hexes(((valorDe(r, 'F4') ?? {}) as ValorColoresMarca).vetados);
   for (const rol of DE_MARCA) {
-    if (fijos[rol] || !vetados.some((v) => deltaEOK(v, c[rol]) < UMBRAL_PARECIDO)) continue;
+    if (fijos[rol] || !vetados.some((v) => deltaEOK(v, c[rol]) < cv['color.parecido'])) continue;
     const o = aOk(c[rol]);
     for (const giro of [30, -30, 60, -60, 90, -90, 120, -120, 180]) {
       const candidato = aHex({ ...o, h: o.h + giro });
-      if (vetados.every((v) => deltaEOK(v, candidato) >= UMBRAL_PARECIDO)) {
+      if (vetados.every((v) => deltaEOK(v, candidato) >= cv['color.parecido'])) {
         const antes = c[rol];
         c[rol] = candidato;
         avisos.push({ texto: t('color.aviso.vetadoEvitado', { antes: nombre(antes), ahora: nombre(candidato) }), preguntas: ['F4'] });
@@ -255,7 +256,7 @@ export function adaptar(familia: FamiliaPaleta, ctx: ContextoColor, estrategia: 
   if (!fijos.principal) {
     const texto = c[familia.textoSobrePrincipal];
     if (contraste(texto, c.principal) < MINIMO_TEXTO) {
-      const ajustado = moverLHastaCumplir(c.principal, texto, aOk(texto).l > aOk(c.principal).l ? -1 : 1, LIMITE_L_PRINCIPAL);
+      const ajustado = moverLHastaCumplir(c.principal, texto, aOk(texto).l > aOk(c.principal).l ? -1 : 1, cv['adaptacion.limiteLPrincipal']);
       if (ajustado) c.principal = ajustado;
     }
   }
@@ -307,8 +308,6 @@ export function moverLHastaCumplir(hex: string, otro: string, direccion: -1 | 1,
 /** Variante del neutro que llega a 4.5:1 contra `otro`: el neutro oscuro solo baja y el claro solo sube. */
 export const neutroQueCumple = (hex: string, otro: string, rol: Rol) => moverLHastaCumplir(hex, otro, rol === 'neutro_oscuro' ? -1 : 1);
 
-/** Cuánto puede devolverse la luminosidad del principal para conservar el texto que la familia le pone encima. */
-export const LIMITE_L_PRINCIPAL = 0.12;
 
 function armarPropuesta(
   estrategia: Estrategia, elegido: PuntajeFamilia, ctx: ContextoColor, comun: ReturnType<typeof colorComunDelSector>,
@@ -320,6 +319,7 @@ function armarPropuesta(
   const c = a.colores;
   const nicho = nichoPorId.get(ctx.nicho);
   const preguntasObjetivo = [...new Set(ctx.objetivo.razones.flatMap((r) => r.preguntas))];
+  const cv = (ctx.cal ?? BRIEF).v;
 
   // Razón de la estrategia: por qué esta familia y no otra.
   const razones: Razon[] = [];
@@ -329,7 +329,7 @@ function armarPropuesta(
     const preguntas = [comun?.origen === 'D2' ? 'D2' : 'A2'];
     const grados = comun ? distanciaTonoHex(c.principal, comun.hex) : null;
     let clave = 'diferenciaSinDatos';
-    if (comun && a.fijos.principal && !tonoDifiere(c.principal, comun.hex)) clave = 'diferenciaFijo';
+    if (comun && a.fijos.principal && !tonoDifiere(c.principal, comun.hex, cv['adaptacion.tonoDiferencia'])) clave = 'diferenciaFijo';
     else if (comun && grados === null) clave = 'diferenciaGris';
     else if (comun) clave = comun.origen === 'D2' ? 'diferenciaD2' : 'diferenciaNicho';
     razones.push({ texto: t(`color.estrategia.${clave}`, { grados: Math.round(grados ?? 0), color: comun ? nombre(comun.hex) : '' }), preguntas: clave === 'diferenciaSinDatos' ? ['D2'] : preguntas });
@@ -352,7 +352,7 @@ function armarPropuesta(
   if (contraste(c.neutro_oscuro, c.neutro_claro) < MINIMO_TEXTO) avisos.push({ texto: t('color.aviso.contrasteNeutros'), preguntas: [] });
   if (ratioTexto < MINIMO_TEXTO) avisos.push({ texto: t('color.aviso.contrastePrincipal', { color: nombreDeColor(c.principal) }), preguntas: [] });
   const competidores = hexes(((valorDe(ctx.respuestas, 'D2') ?? {}) as ValorSector).colores);
-  const parecido = competidores.find((h) => deltaEOK(h, c.principal) < UMBRAL_PARECIDO);
+  const parecido = competidores.find((h) => deltaEOK(h, c.principal) < cv['color.parecido']);
   if (parecido) avisos.push({ texto: t('color.aviso.competencia', { color: nombre(parecido) }), preguntas: ['D2'] });
 
   const tonosTexto: Partial<Record<Rol, string>> = {};
@@ -381,25 +381,27 @@ function armarPropuesta(
   };
 }
 
-/** Estrategia que se recomienda: "Tu diferencia" si la marca quiere destacar (D3 ≥ 6) o no quiere verse genérica. */
-export function estrategiaRecomendada(respuestas: Record<string, Respuesta>): Estrategia {
-  const destacar = deslizador(respuestas, 'D3', 'encajar_destacar') >= 2 / 3;
+/** Estrategia que se recomienda: "Tu diferencia" si la marca quiere destacar (D3 ≥ 6, calibrable) o no quiere verse genérica. */
+export function estrategiaRecomendada(respuestas: Record<string, Respuesta>, cal: Calibrado = BRIEF): Estrategia {
+  const d3 = ((valorDe(respuestas, 'D3') ?? {}) as ValorDeslizadores).encajar_destacar;
+  const destacar = typeof d3 === 'number' && d3 >= cal.v['adaptacion.destacarDesde'];
   return destacar || ids(valorDe(respuestas, 'F2')).includes('generico') ? 'diferencia' : 'equilibrio';
 }
 
 /** Las cuatro propuestas, sin repetir familia. "Otra opción" (variante) recorre las siguientes candidatas. */
 export function generarPropuestas(ctx: ContextoColor): PropuestaApp[] {
+  const cal = ctx.cal ?? BRIEF;
   const ranking = puntuarFamilias(ctx);
   const afines = new Set(nichoPorId.get(ctx.nicho)?.familiasAfines ?? []);
-  const comun = colorComunDelSector(((valorDe(ctx.respuestas, 'D2') ?? {}) as ValorSector).colores, ctx.nicho);
+  const comun = colorComunDelSector(((valorDe(ctx.respuestas, 'D2') ?? {}) as ValorSector).colores, ctx.nicho, cal.v['color.parecido']);
   const conRespaldo = (lista: PuntajeFamilia[]) => (lista.length ? lista : ranking);
   const candidatas: Record<Estrategia, PuntajeFamilia[]> = {
     sector: conRespaldo(ranking.filter((r) => afines.has(r.familia.id))),
-    diferencia: conRespaldo(comun ? ranking.filter((r) => tonoDifiere(r.familia.colores.principal, comun.hex)) : ranking),
+    diferencia: conRespaldo(comun ? ranking.filter((r) => tonoDifiere(r.familia.colores.principal, comun.hex, cal.v['adaptacion.tonoDiferencia'])) : ranking),
     equilibrio: ranking,
     atrevida: ranking.slice(1),
   };
-  const recomendada = estrategiaRecomendada(ctx.respuestas);
+  const recomendada = estrategiaRecomendada(ctx.respuestas, cal);
   const usadas = new Set<string>();
   return ESTRATEGIAS.map((estrategia) => {
     const edicion = ctx.ediciones?.[estrategia];

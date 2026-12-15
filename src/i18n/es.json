@@ -117,6 +117,8 @@
     "restaurado": "Respaldo restaurado. Nuevos: {agregados} · Actualizados: {actualizados} · Sin cambios: {sinCambios}.",
     "restauradoDescartados": "Proyectos dañados que no se importaron: {n}.",
     "restauradoAjustes": "También se restauraron los ajustes (nombre y logo del consultor, apariencia y trato).",
+    "restauradaCalibracion": "También se restauró la calibración de los motores que traía el respaldo.",
+    "calibracionConservada": { "tu": "El respaldo trae una calibración de los motores; se conservó la de este navegador. Para cambiarla, importa el archivo desde Calibración.", "usted": "El respaldo trae una calibración de los motores; se conservó la de este navegador. Para cambiarla, importe el archivo desde Calibración." },
     "restauradoVacio": "El respaldo no traía proyectos."
   },
   "cliente": {

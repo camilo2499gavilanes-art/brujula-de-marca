@@ -1,0 +1,453 @@
+{
+ "_nota": "Valores iniciales de los motores que se calibran desde Modo Estudio. 'origen' dice si el valor lo fija el brief o es un valor inicial de la app (ver CLAUDE.md). Las coordenadas de emociones y arquetipos salen de emotions.json y archetypes.json, y los efectos, de questions.json. No se calibran el 4.5:1 de WCAG ni los HEX de las 14 familias.",
+ "parametros": [
+  {
+   "clave": "personalidad.pesoE4",
+   "grupo": "personalidad",
+   "valor": 2,
+   "min": 0,
+   "max": 5,
+   "paso": 0.1,
+   "origen": "brief"
+  },
+  {
+   "clave": "personalidad.pesoSecundarioE4",
+   "grupo": "personalidad",
+   "valor": 0.5,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "app"
+  },
+  {
+   "clave": "personalidad.factorNo",
+   "grupo": "personalidad",
+   "valor": 0.5,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "app"
+  },
+  {
+   "clave": "objetivo.pesoE",
+   "grupo": "objetivo",
+   "valor": 0.4,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "objetivo.pesoP",
+   "grupo": "objetivo",
+   "valor": 0.25,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "objetivo.pesoA",
+   "grupo": "objetivo",
+   "valor": 0.15,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "objetivo.pesoN",
+   "grupo": "objetivo",
+   "valor": 0.2,
+   "min": 0,
+   "max": 0.9,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "objetivo.pesoNEncajar",
+   "grupo": "objetivo",
+   "valor": 0.3,
+   "min": 0,
+   "max": 0.9,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "objetivo.pesoNDestacar",
+   "grupo": "objetivo",
+   "valor": 0.1,
+   "min": 0,
+   "max": 0.9,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "objetivo.factorNGenerico",
+   "grupo": "objetivo",
+   "valor": 0.5,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "app"
+  },
+  {
+   "clave": "objetivo.pesoArqPrincipal",
+   "grupo": "objetivo",
+   "valor": 0.7,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "objetivo.cromaPartida",
+   "grupo": "objetivo",
+   "valor": 0.5,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "puntaje.bonoNicho",
+   "grupo": "puntaje",
+   "valor": 0.15,
+   "min": 0,
+   "max": 1,
+   "paso": 0.01,
+   "origen": "brief"
+  },
+  {
+   "clave": "puntaje.penalizacionF2",
+   "grupo": "puntaje",
+   "valor": 0.25,
+   "min": 0,
+   "max": 1,
+   "paso": 0.01,
+   "origen": "app"
+  },
+  {
+   "clave": "puntaje.vetadoPrincipal",
+   "grupo": "puntaje",
+   "valor": 0.5,
+   "min": 0,
+   "max": 2,
+   "paso": 0.05,
+   "origen": "app"
+  },
+  {
+   "clave": "puntaje.vetadoOtro",
+   "grupo": "puntaje",
+   "valor": 0.2,
+   "min": 0,
+   "max": 2,
+   "paso": 0.05,
+   "origen": "app"
+  },
+  {
+   "clave": "puntaje.pesoCroma",
+   "grupo": "puntaje",
+   "valor": 0.5,
+   "min": 0,
+   "max": 2,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.baratoCroma",
+   "grupo": "f2",
+   "valor": 0.8,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.baratoY",
+   "grupo": "f2",
+   "valor": 0,
+   "min": -1,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.frioX",
+   "grupo": "f2",
+   "valor": 0.5,
+   "min": -1,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.infantilY",
+   "grupo": "f2",
+   "valor": -0.4,
+   "min": -1,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.infantilCroma",
+   "grupo": "f2",
+   "valor": 0.7,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "app"
+  },
+  {
+   "clave": "f2.aburridoCroma",
+   "grupo": "f2",
+   "valor": 0.35,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.agresivoCroma",
+   "grupo": "f2",
+   "valor": 0.8,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.agresivoY",
+   "grupo": "f2",
+   "valor": 0.4,
+   "min": -1,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.anticuadoX",
+   "grupo": "f2",
+   "valor": -0.2,
+   "min": -1,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.anticuadoY",
+   "grupo": "f2",
+   "valor": 0.7,
+   "min": -1,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.pretenciosoY",
+   "grupo": "f2",
+   "valor": 0.8,
+   "min": -1,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "f2.pretenciosoCroma",
+   "grupo": "f2",
+   "valor": 0.35,
+   "min": 0,
+   "max": 1,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "adaptacion.tonoDiferencia",
+   "grupo": "adaptacion",
+   "valor": 60,
+   "min": 0,
+   "max": 180,
+   "paso": 5,
+   "origen": "brief"
+  },
+  {
+   "clave": "adaptacion.destacarDesde",
+   "grupo": "adaptacion",
+   "valor": 6,
+   "min": 1,
+   "max": 7,
+   "paso": 1,
+   "origen": "app"
+  },
+  {
+   "clave": "adaptacion.umbralFavorito",
+   "grupo": "adaptacion",
+   "valor": 0.08,
+   "min": 0,
+   "max": 0.3,
+   "paso": 0.01,
+   "origen": "brief"
+  },
+  {
+   "clave": "adaptacion.ajusteCroma",
+   "grupo": "adaptacion",
+   "valor": 0.2,
+   "min": 0,
+   "max": 0.5,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "adaptacion.ajusteL",
+   "grupo": "adaptacion",
+   "valor": 0.08,
+   "min": 0,
+   "max": 0.2,
+   "paso": 0.01,
+   "origen": "brief"
+  },
+  {
+   "clave": "adaptacion.cromaAtrevida",
+   "grupo": "adaptacion",
+   "valor": 1.2,
+   "min": 1,
+   "max": 2,
+   "paso": 0.05,
+   "origen": "brief"
+  },
+  {
+   "clave": "adaptacion.cromaNeutroMin",
+   "grupo": "adaptacion",
+   "valor": 0.005,
+   "min": 0,
+   "max": 0.05,
+   "paso": 0.001,
+   "origen": "brief"
+  },
+  {
+   "clave": "adaptacion.cromaNeutroMax",
+   "grupo": "adaptacion",
+   "valor": 0.02,
+   "min": 0,
+   "max": 0.05,
+   "paso": 0.001,
+   "origen": "brief"
+  },
+  {
+   "clave": "adaptacion.limiteLPrincipal",
+   "grupo": "adaptacion",
+   "valor": 0.12,
+   "min": 0,
+   "max": 0.3,
+   "paso": 0.01,
+   "origen": "app"
+  },
+  {
+   "clave": "contradicciones.alto",
+   "grupo": "contradicciones",
+   "valor": 6,
+   "min": 1,
+   "max": 7,
+   "paso": 1,
+   "origen": "brief"
+  },
+  {
+   "clave": "contradicciones.bajo",
+   "grupo": "contradicciones",
+   "valor": 2,
+   "min": 1,
+   "max": 7,
+   "paso": 1,
+   "origen": "brief"
+  },
+  {
+   "clave": "color.parecido",
+   "grupo": "contradicciones",
+   "valor": 0.1,
+   "min": 0.01,
+   "max": 0.3,
+   "paso": 0.01,
+   "origen": "app"
+  }
+ ],
+ "coordenadas": {
+  "x": {
+   "min": -1,
+   "max": 1,
+   "paso": 0.05
+  },
+  "y": {
+   "min": -1,
+   "max": 1,
+   "paso": 0.05
+  },
+  "croma": {
+   "min": 0,
+   "max": 1,
+   "paso": 0.05
+  }
+ },
+ "efectos": {
+  "preguntas": [
+   "B5",
+   "C2",
+   "D6",
+   "E2",
+   "E3",
+   "F3",
+   "F5",
+   "G1"
+  ],
+  "conMapa": [
+   "D6",
+   "E2",
+   "F3"
+  ],
+  "conBonusFamilias": [
+   "F5"
+  ],
+  "rangos": {
+   "personalidad": {
+    "min": -5,
+    "max": 5,
+    "paso": 0.5
+   },
+   "arquetipos": {
+    "min": -5,
+    "max": 5,
+    "paso": 0.5
+   },
+   "mapa": {
+    "min": -1,
+    "max": 1,
+    "paso": 0.05
+   },
+   "bonusFamilias": {
+    "min": 0,
+    "max": 1,
+    "paso": 0.05
+   }
+  },
+  "delBrief": [
+   "E2",
+   "D6.economico",
+   "D6.exclusivo",
+   "B5.honestidad",
+   "B5.cercania",
+   "B5.inclusion",
+   "B5.servicio",
+   "B5.calidad",
+   "B5.excelencia",
+   "B5.seguridad",
+   "B5.disciplina",
+   "B5.innovacion",
+   "B5.creatividad",
+   "B5.alegria",
+   "B5.valentia",
+   "B5.tradicion",
+   "B5.comunidad",
+   "B5.orgullo_local"
+  ]
+ }
+}

@@ -10,15 +10,16 @@
 //    (principal 1, secundaria 0.5) pesa el doble: combinado = (2 × E4 + indirecto) / 3.
 import type { Arquetipo, Dimension, Efectos, Opcion, PreguntaApp, Respuesta } from '../types';
 import { tieneValor } from './recorrido';
+import { BRIEF, type Calibrado } from './calibracion';
 
 export const DIMENSIONES: Dimension[] = ['sinceridad', 'emocion', 'competencia', 'sofisticacion', 'rudeza', 'pasion'];
 export const ARQUETIPOS: Arquetipo[] = [
   'inocente', 'explorador', 'sabio', 'heroe', 'rebelde', 'mago',
   'persona_comun', 'amante', 'bufon', 'cuidador', 'creador', 'gobernante',
 ];
-export const PESO_E4 = 2;
+/** E4 vale el doble que las señales indirectas (valor calibrable). La elección principal pesa 1 y la secundaria 0.5 (calibrable). */
+export const PESO_E4 = BRIEF.v['personalidad.pesoE4'];
 export const PESO_PRINCIPAL_E4 = 1;
-export const PESO_SECUNDARIO_E4 = 0.5;
 
 export type ContextoAporte = 'polo' | 'opcion' | 'palabraNo' | 'fraseDirecta';
 
@@ -135,7 +136,8 @@ const recortar = (x: number) => Math.min(100, Math.max(0, x));
  * Calcula personalidad (0 a 100, 50 = neutro) y arquetipos (0 a 100) a partir de las respuestas efectivas
  * (reales + supuestos del Exprés). Guarda cada aporte con su pregunta de origen.
  */
-export function calcularPersonalidad(preguntas: PreguntaApp[], respuestas: Record<string, Respuesta>): ResultadoPersonalidad {
+export function calcularPersonalidad(preguntas: PreguntaApp[], respuestas: Record<string, Respuesta>, cal: Calibrado = BRIEF): ResultadoPersonalidad {
+  const pesoE4 = cal.v['personalidad.pesoE4'];
   const sumas = cero(DIMENSIONES), maximos = cero(DIMENSIONES);
   const sumasArq = cero(ARQUETIPOS), maximosArq = cero(ARQUETIPOS), e4 = cero(ARQUETIPOS);
   const aportesDimension = listas<Dimension, Aporte>(DIMENSIONES);
@@ -150,14 +152,14 @@ export function calcularPersonalidad(preguntas: PreguntaApp[], respuestas: Recor
 
     if (p.variante === 'arquetipo') {
       const o = objeto(r.valor);
-      const elecciones: [unknown, number][] = [[o.principal, PESO_PRINCIPAL_E4], [o.secundario, PESO_SECUNDARIO_E4]];
-      for (const [id, peso] of elecciones) {
+      const elecciones: [unknown, number, boolean][] = [[o.principal, PESO_PRINCIPAL_E4, true], [o.secundario, cal.v['personalidad.pesoSecundarioE4'], false]];
+      for (const [id, peso, esPrincipal] of elecciones) {
         const op = p.opciones?.find((x) => x.id === id);
         if (!op || !(ARQUETIPOS as string[]).includes(op.id)) continue;
         const a = op.id as Arquetipo;
         e4[a] = Math.max(e4[a], peso);
-        if (peso === PESO_PRINCIPAL_E4) principalE4 = a;
-        aportesArquetipo[a].push({ preguntaId: p.id, opcionId: op.id, etiqueta: redactar(p, op), contexto: 'fraseDirecta', valor: PESO_E4 * peso, supuesto: r.supuesto });
+        if (esPrincipal) principalE4 = a;
+        aportesArquetipo[a].push({ preguntaId: p.id, opcionId: op.id, etiqueta: redactar(p, op), contexto: 'fraseDirecta', valor: pesoE4 * peso, supuesto: r.supuesto });
       }
       continue;
     }
@@ -193,7 +195,7 @@ export function calcularPersonalidad(preguntas: PreguntaApp[], respuestas: Recor
   const indirectoNormalizado = cero(ARQUETIPOS), combinado = cero(ARQUETIPOS), arquetipos = cero(ARQUETIPOS);
   for (const a of ARQUETIPOS) {
     indirectoNormalizado[a] = maximosArq[a] > 0 ? sumasArq[a] / maximosArq[a] : 0;
-    combinado[a] = usaE4 ? (PESO_E4 * e4[a] + indirectoNormalizado[a]) / (PESO_E4 + 1) : indirectoNormalizado[a];
+    combinado[a] = usaE4 ? (pesoE4 * e4[a] + indirectoNormalizado[a]) / (pesoE4 + 1) : indirectoNormalizado[a];
     arquetipos[a] = recortar(100 * combinado[a]);
   }
   const orden = [...ARQUETIPOS].sort((a, b) =>

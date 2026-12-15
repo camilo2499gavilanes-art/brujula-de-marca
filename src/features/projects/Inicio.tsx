@@ -7,7 +7,7 @@ import { leerArchivo, serializarRespaldo, MAX_ETIQUETA } from '../../store/impor
 import { espacioDelNavegador } from '../../store/almacenamiento';
 import { calcularAvance } from '../../engine/recorrido';
 import { NICHOS, nichoPorId, PREGUNTAS } from '../../data';
-import { analizar } from '../../store/useAnalisis';
+import { analizar, useCalibrado } from '../../store/useAnalisis';
 import { descargarProyecto, descargarTexto } from '../export/descargar';
 import { Aviso, Boton, BotonLink, Tarjeta, Titulo, Subtitulo } from '../../ui/componentes';
 import { IconoAbajo, IconoArriba, IconoBasura, IconoCheck, IconoDescargar, IconoMas, IconoSubir } from '../../ui/Iconos';
@@ -35,6 +35,8 @@ export function Inicio() {
   const ajustes = useApp((s) => s.ajustes);
   const importar = useApp((s) => s.importarProyecto);
   const restaurar = useApp((s) => s.restaurarRespaldo);
+  const calibracion = useApp((s) => s.calibracion);
+  const cal = useCalibrado();
   const marcarRespaldo = useApp((s) => s.marcarRespaldo);
   const archivo = useRef<HTMLInputElement>(null);
   const aviso = useRef<HTMLDivElement>(null);
@@ -55,7 +57,7 @@ export function Inicio() {
   const totalBytes = todos.reduce((suma, p) => suma + tamanoProyecto(p), 0);
 
   // El color principal de cada marca sale del mismo análisis que el kit; se recalcula solo si cambian los proyectos.
-  const parecidos = useMemo(() => paletasParecidas(todos, (p) => analizar(p).color.activa.colores.principal), [todos]);
+  const parecidos = useMemo(() => paletasParecidas(todos, (p) => analizar(p, cal).color.activa.colores.principal, cal.v['color.parecido']), [todos, cal]);
 
   useEffect(() => { espacioDelNavegador().then(setEspacio); }, [proyectos]);
 
@@ -72,22 +74,25 @@ export function Inicio() {
     const r = leerArchivo(await f.text());
     if (!r.ok) { avisar({ tipo: 'error', textos: [t(`importar.${r.error}`, { version: r.version ?? '' })] }, true); return; }
     if (r.tipo === 'respuestasCliente') { navegar(`/respuestas/${r.datos}`); return; }
+    // Una calibración cambia los resultados de toda la biblioteca: se revisa y confirma en su pantalla.
+    if (r.tipo === 'calibracion') { navegar('/calibracion', { state: { importada: { valores: r.calibracion.valores, descartados: r.descartados } } }); return; }
     if (r.tipo === 'proyecto') {
       const id = importar(r.proyecto, t('importar.etiquetaCopia'));
       setMensaje({ tipo: 'exito', textos: [t('inicio.importadoOk', { nombre: nombreDe(r.proyecto) })] });
       navegar(`/p/${id}/diagnostico`);
       return;
     }
-    const resumen = restaurar(r.proyectos, r.ajustes);
+    const resumen = restaurar(r.proyectos, r.ajustes, r.calibracion);
     const textos = r.proyectos.length === 0 ? [t('biblioteca.restauradoVacio')] : [t('biblioteca.restaurado', { agregados: resumen.agregados, actualizados: resumen.actualizados, sinCambios: resumen.sinCambios })];
     if (r.descartados) textos.push(t('biblioteca.restauradoDescartados', { n: r.descartados }));
     if (resumen.ajustesRestaurados) textos.push(t('biblioteca.restauradoAjustes'));
+    if (resumen.calibracionRestaurada !== undefined) textos.push(t(resumen.calibracionRestaurada ? 'biblioteca.restauradaCalibracion' : 'biblioteca.calibracionConservada'));
     setFiltro(FILTRO_INICIAL);
     avisar({ tipo: r.descartados ? 'info' : 'exito', textos }, true);
   }
 
   function descargarRespaldo() {
-    descargarTexto(serializarRespaldo(todos, ajustes), `brujula-de-marca-respaldo-${hoy()}.json`, 'application/json');
+    descargarTexto(serializarRespaldo(todos, ajustes, new Date(), calibracion), `brujula-de-marca-respaldo-${hoy()}.json`, 'application/json');
     marcarRespaldo();
   }
 

@@ -8,6 +8,7 @@ import { distanciaMapa } from '../../engine/palette';
 import { listaHumana } from '../../engine/explain';
 import { idsSupuestos } from '../../engine/defaults';
 import { useApp } from '../../store/store';
+import { useCalibrado } from '../../store/useAnalisis';
 import { Boton } from '../../ui/componentes';
 import type { PuntoMapa } from '../../types';
 import { Razones } from './Propuestas';
@@ -26,7 +27,8 @@ export function Mapa() {
   const [arrastre, setArrastre] = useState<PuntoMapa | null>(null);
   const punto = arrastre ?? objetivo.punto;
   const enUso = new Set(propuestas.map((p) => p.familiaId));
-  const cercanas = [...PALETAS].sort((a, b) => distanciaMapa(punto, a.punto) - distanciaMapa(punto, b.punto)).slice(0, 3);
+  const pesoCroma = useCalibrado().v['puntaje.pesoCroma'];
+  const cercanas = [...PALETAS].sort((a, b) => distanciaMapa(punto, a.punto, pesoCroma) - distanciaMapa(punto, b.punto, pesoCroma)).slice(0, 3);
 
   const cambiar = (cambios: Partial<PuntoMapa>) => mover(proyecto.id, { ...objetivo.punto, ...cambios });
   const desdeEvento = (e: PointerEvent): PuntoMapa => {

@@ -1,0 +1,602 @@
+{
+ "azar-restaurantes-0": {
+  "huella": "f2dcff0cee959914",
+  "principal": "#287A50",
+  "arquetipo": "gobernante/cuidador"
+ },
+ "azar-restaurantes-1": {
+  "huella": "6dbbae6310d79e6d",
+  "principal": "#726455",
+  "arquetipo": "explorador/rebelde"
+ },
+ "azar-restaurantes-2": {
+  "huella": "5f8ace057051452e",
+  "principal": "#FF24E3",
+  "arquetipo": "inocente/heroe"
+ },
+ "azar-restaurantes-3": {
+  "huella": "2b72e8a06a2992df",
+  "principal": "#D62269",
+  "arquetipo": "mago/gobernante"
+ },
+ "azar-restaurantes-4": {
+  "huella": "863f1ce8aa12fd7c",
+  "principal": "#DC7A2E",
+  "arquetipo": "bufon/inocente"
+ },
+ "azar-restaurantes-5": {
+  "huella": "bbd00d7f3df26983",
+  "principal": "#F19368",
+  "arquetipo": "bufon/cuidador"
+ },
+ "azar-restaurantes-6": {
+  "huella": "78b2737666c4d7d3",
+  "principal": "#377854",
+  "arquetipo": "sabio/bufon"
+ },
+ "azar-restaurantes-7": {
+  "huella": "7f226a71a23bcc6e",
+  "principal": "#7E2B2B",
+  "arquetipo": "heroe/amante"
+ },
+ "azar-alimentos_empacados-0": {
+  "huella": "5c9e7fd02e5d87ea",
+  "principal": "#E27743",
+  "arquetipo": "inocente/sabio"
+ },
+ "azar-alimentos_empacados-1": {
+  "huella": "b8555d1601ce27e9",
+  "principal": "#75695A",
+  "arquetipo": "sabio/cuidador"
+ },
+ "azar-alimentos_empacados-2": {
+  "huella": "a422b232bb442657",
+  "principal": "#F16D24",
+  "arquetipo": "explorador/cuidador"
+ },
+ "azar-alimentos_empacados-3": {
+  "huella": "b69748da6e730df2",
+  "principal": "#5A4E42",
+  "arquetipo": "persona_comun/explorador"
+ },
+ "azar-alimentos_empacados-4": {
+  "huella": "261ea354478e1111",
+  "principal": "#C20056",
+  "arquetipo": "amante/sabio"
+ },
+ "azar-alimentos_empacados-5": {
+  "huella": "1f1b6bbdec7dfc06",
+  "principal": "#BDA10E",
+  "arquetipo": "gobernante/cuidador"
+ },
+ "azar-alimentos_empacados-6": {
+  "huella": "70897c68fc57df6e",
+  "principal": "#FF7628",
+  "arquetipo": "cuidador/explorador"
+ },
+ "azar-alimentos_empacados-7": {
+  "huella": "6a388c19f7c6396f",
+  "principal": "#B40050",
+  "arquetipo": "inocente/sabio"
+ },
+ "azar-salud_bienestar-0": {
+  "huella": "c3ed66a9b02d84f8",
+  "principal": "#58723B",
+  "arquetipo": "heroe/amante"
+ },
+ "azar-salud_bienestar-1": {
+  "huella": "952361915ffe4678",
+  "principal": "#4F6B2F",
+  "arquetipo": "inocente/mago"
+ },
+ "azar-salud_bienestar-2": {
+  "huella": "644675072ade5c5f",
+  "principal": "#4B6D20",
+  "arquetipo": "creador/sabio"
+ },
+ "azar-salud_bienestar-3": {
+  "huella": "9aa89743a95afbea",
+  "principal": "#7A58EF",
+  "arquetipo": "persona_comun/rebelde"
+ },
+ "azar-salud_bienestar-4": {
+  "huella": "42ef7c68ae4dc06e",
+  "principal": "#435B28",
+  "arquetipo": "creador/inocente"
+ },
+ "azar-salud_bienestar-5": {
+  "huella": "d728f2b31a38e7d0",
+  "principal": "#60997D",
+  "arquetipo": "inocente/sabio"
+ },
+ "azar-salud_bienestar-6": {
+  "huella": "0c7256289fdc6ed3",
+  "principal": "#E87C49",
+  "arquetipo": "creador/inocente"
+ },
+ "azar-salud_bienestar-7": {
+  "huella": "3dc986c19c4f3cb9",
+  "principal": "#7B34B7",
+  "arquetipo": "bufon/persona_comun"
+ },
+ "azar-deporte_fitness-0": {
+  "huella": "340cf61e06e8deb7",
+  "principal": "#287A50",
+  "arquetipo": "rebelde/creador"
+ },
+ "azar-deporte_fitness-1": {
+  "huella": "f4565baccac09d45",
+  "principal": "#067747",
+  "arquetipo": "heroe/rebelde"
+ },
+ "azar-deporte_fitness-2": {
+  "huella": "15d7639bb7bb05bb",
+  "principal": "#D7582F",
+  "arquetipo": "rebelde/amante"
+ },
+ "azar-deporte_fitness-3": {
+  "huella": "2e79d910b4ffb110",
+  "principal": "#187649",
+  "arquetipo": "persona_comun/explorador"
+ },
+ "azar-deporte_fitness-4": {
+  "huella": "b2d6d1bc2e4ef3cc",
+  "principal": "#695D50",
+  "arquetipo": "persona_comun/inocente"
+ },
+ "azar-deporte_fitness-5": {
+  "huella": "dde52ad2eb24be43",
+  "principal": "#385511",
+  "arquetipo": "persona_comun/creador"
+ },
+ "azar-deporte_fitness-6": {
+  "huella": "4325e074a5826013",
+  "principal": "#B05B01",
+  "arquetipo": "cuidador/persona_comun"
+ },
+ "azar-deporte_fitness-7": {
+  "huella": "0a614ab467fd0ea3",
+  "principal": "#A74EC6",
+  "arquetipo": "creador/sabio"
+ },
+ "azar-belleza_estetica-0": {
+  "huella": "42b14c66a1e4bd4f",
+  "principal": "#DE0066",
+  "arquetipo": "mago/gobernante"
+ },
+ "azar-belleza_estetica-1": {
+  "huella": "6442db0a778b9173",
+  "principal": "#AFF545",
+  "arquetipo": "mago/creador"
+ },
+ "azar-belleza_estetica-2": {
+  "huella": "7d9a42f0017f7ae9",
+  "principal": "#4B6234",
+  "arquetipo": "amante/explorador"
+ },
+ "azar-belleza_estetica-3": {
+  "huella": "c63790a11dfb60bc",
+  "principal": "#DE0065",
+  "arquetipo": "cuidador/mago"
+ },
+ "azar-belleza_estetica-4": {
+  "huella": "d307a4a3c52ef7d4",
+  "principal": "#5D7345",
+  "arquetipo": "rebelde/bufon"
+ },
+ "azar-belleza_estetica-5": {
+  "huella": "5bc1d96c56dadaab",
+  "principal": "#66EB19",
+  "arquetipo": "cuidador/explorador"
+ },
+ "azar-belleza_estetica-6": {
+  "huella": "3527e002e2670ad6",
+  "principal": "#8CABDD",
+  "arquetipo": "inocente/amante"
+ },
+ "azar-belleza_estetica-7": {
+  "huella": "6ed6771a548759cd",
+  "principal": "#258D9F",
+  "arquetipo": "explorador/mago"
+ },
+ "azar-moda-0": {
+  "huella": "12e4a3c1a3b5d055",
+  "principal": "#FF8749",
+  "arquetipo": "bufon/amante"
+ },
+ "azar-moda-1": {
+  "huella": "eb1f1e766a5698d9",
+  "principal": "#80BF77",
+  "arquetipo": "gobernante/rebelde"
+ },
+ "azar-moda-2": {
+  "huella": "4304d45db38b3c46",
+  "principal": "#CB386A",
+  "arquetipo": "cuidador/rebelde"
+ },
+ "azar-moda-3": {
+  "huella": "61220369ddb43bd1",
+  "principal": "#00703E",
+  "arquetipo": "heroe/persona_comun"
+ },
+ "azar-moda-4": {
+  "huella": "bef6d07529c07655",
+  "principal": "#466422",
+  "arquetipo": "mago/gobernante"
+ },
+ "azar-moda-5": {
+  "huella": "0d27d74faf715b59",
+  "principal": "#7D4F0B",
+  "arquetipo": "creador/explorador"
+ },
+ "azar-moda-6": {
+  "huella": "fd7a1d7bcbc86bcc",
+  "principal": "#C53F6C",
+  "arquetipo": "heroe/mago"
+ },
+ "azar-moda-7": {
+  "huella": "d83b83f5c08e82b2",
+  "principal": "#682C82",
+  "arquetipo": "sabio/bufon"
+ },
+ "azar-tecnologia-0": {
+  "huella": "165d5f6c835e6de7",
+  "principal": "#4915D9",
+  "arquetipo": "mago/gobernante"
+ },
+ "azar-tecnologia-1": {
+  "huella": "b477951a25fbe4a4",
+  "principal": "#796856",
+  "arquetipo": "inocente/bufon"
+ },
+ "azar-tecnologia-2": {
+  "huella": "fec87659833852e9",
+  "principal": "#E05628",
+  "arquetipo": "rebelde/amante"
+ },
+ "azar-tecnologia-3": {
+  "huella": "1196da9eeea662b4",
+  "principal": "#6B62F6",
+  "arquetipo": "persona_comun/cuidador"
+ },
+ "azar-tecnologia-4": {
+  "huella": "d824e577c463a95c",
+  "principal": "#74695E",
+  "arquetipo": "persona_comun/bufon"
+ },
+ "azar-tecnologia-5": {
+  "huella": "a1d1ac903a72b042",
+  "principal": "#1732B1",
+  "arquetipo": "mago/explorador"
+ },
+ "azar-tecnologia-6": {
+  "huella": "967dfbb20252707c",
+  "principal": "#46555D",
+  "arquetipo": "rebelde/inocente"
+ },
+ "azar-tecnologia-7": {
+  "huella": "49265a2e40786ef5",
+  "principal": "#486327",
+  "arquetipo": "persona_comun/amante"
+ },
+ "azar-servicios_profesionales-0": {
+  "huella": "d93ef33458320dc5",
+  "principal": "#D12E6A",
+  "arquetipo": "gobernante/cuidador"
+ },
+ "azar-servicios_profesionales-1": {
+  "huella": "b8d6f3de2d0d380b",
+  "principal": "#5D4D3D",
+  "arquetipo": "inocente/amante"
+ },
+ "azar-servicios_profesionales-2": {
+  "huella": "d89c90c1d2acd8f7",
+  "principal": "#786858",
+  "arquetipo": "persona_comun/inocente"
+ },
+ "azar-servicios_profesionales-3": {
+  "huella": "f8024fda981a0fbc",
+  "principal": "#16335A",
+  "arquetipo": "bufon/persona_comun"
+ },
+ "azar-servicios_profesionales-4": {
+  "huella": "9ed21886e6ad257d",
+  "principal": "#FF632B",
+  "arquetipo": "persona_comun/inocente"
+ },
+ "azar-servicios_profesionales-5": {
+  "huella": "ba77054f6f4f91fb",
+  "principal": "#615549",
+  "arquetipo": "bufon/rebelde"
+ },
+ "azar-servicios_profesionales-6": {
+  "huella": "534d928c2432d74a",
+  "principal": "#D21966",
+  "arquetipo": "bufon/creador"
+ },
+ "azar-servicios_profesionales-7": {
+  "huella": "2f547417736b848f",
+  "principal": "#03244F",
+  "arquetipo": "sabio/inocente"
+ },
+ "azar-educacion_infancia-0": {
+  "huella": "ad96121674632bed",
+  "principal": "#55752F",
+  "arquetipo": "explorador/gobernante"
+ },
+ "azar-educacion_infancia-1": {
+  "huella": "561b526bfcea0a50",
+  "principal": "#00713C",
+  "arquetipo": "mago/gobernante"
+ },
+ "azar-educacion_infancia-2": {
+  "huella": "80d0ae83a9a5b0f2",
+  "principal": "#4F6B2F",
+  "arquetipo": "rebelde/inocente"
+ },
+ "azar-educacion_infancia-3": {
+  "huella": "27a89cf9e2bc93c7",
+  "principal": "#DD076A",
+  "arquetipo": "rebelde/creador"
+ },
+ "azar-educacion_infancia-4": {
+  "huella": "2a08b67261c81d67",
+  "principal": "#5B7341",
+  "arquetipo": "gobernante/explorador"
+ },
+ "azar-educacion_infancia-5": {
+  "huella": "4af23db5b2642a50",
+  "principal": "#516A37",
+  "arquetipo": "mago/gobernante"
+ },
+ "azar-educacion_infancia-6": {
+  "huella": "babd48290df43c75",
+  "principal": "#5A7142",
+  "arquetipo": "creador/heroe"
+ },
+ "azar-educacion_infancia-7": {
+  "huella": "ce55e596c1e4e9be",
+  "principal": "#FF865D",
+  "arquetipo": "mago/heroe"
+ },
+ "azar-arte_cultura-0": {
+  "huella": "c6ad2eda124fa650",
+  "principal": "#F5691D",
+  "arquetipo": "inocente/amante"
+ },
+ "azar-arte_cultura-1": {
+  "huella": "90ab7627d11d201e",
+  "principal": "#445A2C",
+  "arquetipo": "sabio/mago"
+ },
+ "azar-arte_cultura-2": {
+  "huella": "f4046268c1d074d2",
+  "principal": "#74695E",
+  "arquetipo": "sabio/persona_comun"
+ },
+ "azar-arte_cultura-3": {
+  "huella": "fd96f21e661a3b47",
+  "principal": "#354750",
+  "arquetipo": "sabio/persona_comun"
+ },
+ "azar-arte_cultura-4": {
+  "huella": "e57913ea436c5714",
+  "principal": "#556F1B",
+  "arquetipo": "explorador/mago"
+ },
+ "azar-arte_cultura-5": {
+  "huella": "62f511c6732ee1c7",
+  "principal": "#55762B",
+  "arquetipo": "gobernante/inocente"
+ },
+ "azar-arte_cultura-6": {
+  "huella": "7d15daebc9d423b4",
+  "principal": "#006031",
+  "arquetipo": "inocente/creador"
+ },
+ "azar-arte_cultura-7": {
+  "huella": "c233e141688807ea",
+  "principal": "#567337",
+  "arquetipo": "bufon/gobernante"
+ },
+ "azar-turismo_eventos-0": {
+  "huella": "5d72d25e25315e23",
+  "principal": "#34F574",
+  "arquetipo": "sabio/inocente"
+ },
+ "azar-turismo_eventos-1": {
+  "huella": "b2762aa047baa90d",
+  "principal": "#73B099",
+  "arquetipo": "persona_comun/explorador"
+ },
+ "azar-turismo_eventos-2": {
+  "huella": "d15a516c3f5a1dea",
+  "principal": "#009020",
+  "arquetipo": "inocente/cuidador"
+ },
+ "azar-turismo_eventos-3": {
+  "huella": "bd3958492bef447a",
+  "principal": "#00663A",
+  "arquetipo": "sabio/gobernante"
+ },
+ "azar-turismo_eventos-4": {
+  "huella": "3a476bc3d065e83d",
+  "principal": "#117B4B",
+  "arquetipo": "rebelde/bufon"
+ },
+ "azar-turismo_eventos-5": {
+  "huella": "166edfac8126f53c",
+  "principal": "#685D51",
+  "arquetipo": "creador/mago"
+ },
+ "azar-turismo_eventos-6": {
+  "huella": "8e2aa9d559f4c4c8",
+  "principal": "#E87C49",
+  "arquetipo": "explorador/creador"
+ },
+ "azar-turismo_eventos-7": {
+  "huella": "2bea46066f867c60",
+  "principal": "#8C73AF",
+  "arquetipo": "creador/amante"
+ },
+ "azar-agro_natural-0": {
+  "huella": "e90b3b92bd898f73",
+  "principal": "#ED7940",
+  "arquetipo": "persona_comun/inocente"
+ },
+ "azar-agro_natural-1": {
+  "huella": "c2dd82beaabc564c",
+  "principal": "#0B5D37",
+  "arquetipo": "gobernante/inocente"
+ },
+ "azar-agro_natural-2": {
+  "huella": "ee674148fef049ae",
+  "principal": "#837B69",
+  "arquetipo": "amante/creador"
+ },
+ "azar-agro_natural-3": {
+  "huella": "fe6eeaeaf0a0620e",
+  "principal": "#297A4F",
+  "arquetipo": "bufon/mago"
+ },
+ "azar-agro_natural-4": {
+  "huella": "ac615f136374652f",
+  "principal": "#FF9158",
+  "arquetipo": "persona_comun/mago"
+ },
+ "azar-agro_natural-5": {
+  "huella": "45df86fe5aca34c9",
+  "principal": "#624DAD",
+  "arquetipo": "gobernante/cuidador"
+ },
+ "azar-agro_natural-6": {
+  "huella": "938c6ff02b2963af",
+  "principal": "#187649",
+  "arquetipo": "gobernante/inocente"
+ },
+ "azar-agro_natural-7": {
+  "huella": "7c725fb7cbfe3036",
+  "principal": "#F2F188",
+  "arquetipo": "rebelde/bufon"
+ },
+ "azar-hogar_oficios-0": {
+  "huella": "86fed91e97fc2bcf",
+  "principal": "#74695D",
+  "arquetipo": "amante/sabio"
+ },
+ "azar-hogar_oficios-1": {
+  "huella": "143cd57981830812",
+  "principal": "#CF005D",
+  "arquetipo": "persona_comun/inocente"
+ },
+ "azar-hogar_oficios-2": {
+  "huella": "16c6a190fa132f5e",
+  "principal": "#90256D",
+  "arquetipo": "bufon/gobernante"
+ },
+ "azar-hogar_oficios-3": {
+  "huella": "a7a5c4bd1b508294",
+  "principal": "#415C1F",
+  "arquetipo": "explorador/creador"
+ },
+ "azar-hogar_oficios-4": {
+  "huella": "c1aaa925304292f1",
+  "principal": "#77685A",
+  "arquetipo": "bufon/sabio"
+ },
+ "azar-hogar_oficios-5": {
+  "huella": "05b27b800d552b65",
+  "principal": "#425B24",
+  "arquetipo": "rebelde/gobernante"
+ },
+ "azar-hogar_oficios-6": {
+  "huella": "ba20823714695d88",
+  "principal": "#2F4048",
+  "arquetipo": "gobernante/amante"
+ },
+ "azar-hogar_oficios-7": {
+  "huella": "01aff5e358782fe7",
+  "principal": "#7CEA8E",
+  "arquetipo": "explorador/sabio"
+ },
+ "azar-mascotas-0": {
+  "huella": "e9ae17b01a753b1b",
+  "principal": "#77685A",
+  "arquetipo": "cuidador/gobernante"
+ },
+ "azar-mascotas-1": {
+  "huella": "bda3510ddb985d7a",
+  "principal": "#DADE5B",
+  "arquetipo": "mago/creador"
+ },
+ "azar-mascotas-2": {
+  "huella": "3397df4abbb9c1c1",
+  "principal": "#587538",
+  "arquetipo": "persona_comun/amante"
+ },
+ "azar-mascotas-3": {
+  "huella": "59ed466ad661edf7",
+  "principal": "#5A743D",
+  "arquetipo": "gobernante/rebelde"
+ },
+ "azar-mascotas-4": {
+  "huella": "1cdb0a11383a8401",
+  "principal": "#3D5D0B",
+  "arquetipo": "bufon/rebelde"
+ },
+ "azar-mascotas-5": {
+  "huella": "65ef494b0be99097",
+  "principal": "#E69BF2",
+  "arquetipo": "gobernante/heroe"
+ },
+ "azar-mascotas-6": {
+  "huella": "ac5374e493e9375f",
+  "principal": "#55752F",
+  "arquetipo": "heroe/mago"
+ },
+ "azar-mascotas-7": {
+  "huella": "a7ad918ffabf52b5",
+  "principal": "#5C7344",
+  "arquetipo": "sabio/cuidador"
+ },
+ "azar-social_publico-0": {
+  "huella": "636c196f3519faf4",
+  "principal": "#8431F4",
+  "arquetipo": "bufon/mago"
+ },
+ "azar-social_publico-1": {
+  "huella": "9a14059e4b7072da",
+  "principal": "#5A743D",
+  "arquetipo": "rebelde/explorador"
+ },
+ "azar-social_publico-2": {
+  "huella": "071bf67d0e6ab0e6",
+  "principal": "#E145DD",
+  "arquetipo": "amante/persona_comun"
+ },
+ "azar-social_publico-3": {
+  "huella": "80b4814ff4eb9d16",
+  "principal": "#DD7A4B",
+  "arquetipo": "heroe/sabio"
+ },
+ "azar-social_publico-4": {
+  "huella": "0e9a16f2c03feed2",
+  "principal": "#C894AB",
+  "arquetipo": "inocente/bufon"
+ },
+ "azar-social_publico-5": {
+  "huella": "1699b42afe68ff39",
+  "principal": "#689A88",
+  "arquetipo": "explorador/sabio"
+ },
+ "azar-social_publico-6": {
+  "huella": "96a58e9e6289a30b",
+  "principal": "#05A5A5",
+  "arquetipo": "creador/gobernante"
+ },
+ "azar-social_publico-7": {
+  "huella": "cc531a6c190b95d6",
+  "principal": "#007C46",
+  "arquetipo": "heroe/rebelde"
+ }
+}

@@ -1,5 +1,5 @@
 import { nombreArchivo, serializarProyecto } from '../../store/importar';
-import { analizar } from '../../store/useAnalisis';
+import { analizar, calibradoActual } from '../../store/useAnalisis';
 import type { ProyectoGuardado } from '../../types';
 
 /** Descarga una URL (blob: o data:) con un nombre de archivo. */
@@ -30,7 +30,7 @@ export function archivoDe(p: Pick<ProyectoGuardado, 'nombre'>, pieza: string, ex
 
 /** Descarga el proyecto en JSON, con una foto de los puntajes del momento. */
 export function descargarProyecto(p: ProyectoGuardado) {
-  const { personalidad } = analizar(p);
+  const { personalidad } = analizar(p, calibradoActual());
   const conPuntajes: ProyectoGuardado = personalidad.principal && personalidad.secundario
     ? { ...p, puntajes: { personalidad: personalidad.dimensiones, arquetipos: personalidad.arquetipos, principal: personalidad.principal, secundario: personalidad.secundario } }
     : p;
