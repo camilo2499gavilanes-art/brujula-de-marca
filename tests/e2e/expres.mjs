@@ -314,6 +314,67 @@ async function principal() {
   ok(`JSON exportado: ${descarga.archivo}`);
   await foto('06-exportar');
 
+  // 5b. Enlace para el cliente (Fase 3): el cliente responde en otro navegador (su celular) y devuelve sus respuestas por enlace
+  const urlProyecto = page.url().replace(/\/exportar.*/, '');
+  await page.getByRole('link', { name: 'Ajustes', exact: true }).click();
+  await page.locator('#consultor').fill('Ana Gómez');
+  await page.goto(`${urlProyecto}/cliente`);
+  await main.getByRole('heading', { level: 1, name: 'Enlace para el cliente' }).waitFor();
+  const enlaceInv = await main.getByLabel('Enlace', { exact: true }).inputValue();
+  if (!enlaceInv.startsWith(`${BASE}#/cliente/z`)) throw new Error(`Enlace para el cliente inesperado: ${enlaceInv}`);
+  await main.getByRole('img', { name: 'Código QR del enlace para el cliente' }).waitFor();
+  const waInv = await main.getByRole('link', { name: 'Enviar por WhatsApp' }).getAttribute('href');
+  if (!waInv.startsWith('https://wa.me/?text=') || !decodeURIComponent(waInv).includes(enlaceInv)) throw new Error('El mensaje de WhatsApp no lleva el enlace');
+  await foto('12-enlace-cliente');
+  ok(`Enlace para el cliente: ${enlaceInv.length} caracteres, con código QR y mensaje de WhatsApp`);
+
+  const celular = await navegador.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, acceptDownloads: true });
+  const cli = await celular.newPage();
+  cli.setDefaultTimeout(8000);
+  cli.on('pageerror', (e) => errores.push(`cliente pageerror: ${e.message}`));
+  cli.on('console', (m) => { if (m.type() === 'error') errores.push(`cliente console: ${m.text()}`); });
+  const mainCli = cli.locator('main');
+  await cli.goto(enlaceInv);
+  await mainCli.getByRole('heading', { level: 1, name: 'Hola' }).waitFor();
+  await mainCli.getByText(/^Ana Gómez le invita a responder unas preguntas sobre «Café La Montaña»/).waitFor();
+  if (await cli.getByRole('link', { name: 'Proyectos' }).count()) throw new Error('El cliente ve la biblioteca del consultor');
+  await cli.screenshot({ path: `${capturas}13a-cliente-bienvenida.png`, fullPage: true });
+  await mainCli.getByRole('button', { name: 'Empezar' }).click();
+  await mainCli.getByText('Para empezar, marque la autorización.').waitFor();
+  await mainCli.getByLabel(/^Autorizo a Ana Gómez/).check();
+  await mainCli.getByRole('button', { name: 'Empezar' }).click();
+  await cli.waitForURL(/#\/c\/[^/]+\/B1$/);
+  await mainCli.locator('textarea').first().fill('Que cada taza cuente la historia de la finca.');
+  await mainCli.getByRole('button', { name: /Siguiente/ }).click();
+  await cli.waitForURL(/#\/c\/[^/]+\/(?!B1$)[A-I]\d$/);
+  if (await mainCli.getByRole('button', { name: 'Pasar a modo Estudio' }).count()) throw new Error('El cliente ve el modo Estudio');
+  await cli.screenshot({ path: `${capturas}13-cliente-pregunta.png`, fullPage: true });
+  ok('Cliente: abre el enlace sin la biblioteca, autoriza el uso de sus datos y responde desde el celular');
+  await cli.goto(enlaceInv);
+  await mainCli.getByText(/^Ya empezó: lleva 1 de \d+ preguntas\.$/).waitFor();
+  await mainCli.getByRole('link', { name: 'Ir a enviar mis respuestas' }).click();
+  await mainCli.getByRole('heading', { level: 1, name: '¡Gracias!' }).waitFor();
+  const enlaceVuelta = await mainCli.getByLabel('Enlace con sus respuestas').inputValue();
+  if (!enlaceVuelta.startsWith(`${BASE}#/respuestas/z`)) throw new Error(`Enlace de vuelta inesperado: ${enlaceVuelta}`);
+  const waVuelta = await mainCli.getByRole('link', { name: 'Enviar por WhatsApp' }).getAttribute('href');
+  if (!decodeURIComponent(waVuelta).includes(enlaceVuelta)) throw new Error('El WhatsApp de vuelta no lleva el enlace');
+  if (await cli.getByRole('heading', { name: /Diagnóstico|Personalidad de la marca/ }).count() || await cli.getByRole('link', { name: /Diagnóstico/ }).count()) throw new Error('El cliente ve el diagnóstico');
+  await cli.screenshot({ path: `${capturas}14-cliente-gracias.png`, fullPage: true });
+  ok(`Cliente: termina en un agradecimiento (sin diagnóstico) con un enlace de vuelta de ${enlaceVuelta.length} caracteres para WhatsApp`);
+  await celular.close();
+
+  await page.goto(enlaceVuelta);
+  await main.getByRole('heading', { level: 1, name: 'Respuestas del cliente' }).waitFor();
+  await main.getByText('Preguntas que ya tenían otra respuesta en el proyecto: 1.').waitFor();
+  await main.getByText(/^Si es el cliente: este enlace es para su consultor/).waitFor(); // el trato del proyecto, no el de la biblioteca
+  await foto('15-recibir-respuestas');
+  await main.getByRole('button', { name: 'Usar las del cliente (1)' }).click();
+  await main.getByText(/^Respuestas del cliente guardadas\. Nuevas: 0 · Reemplazadas: 1/).waitFor();
+  await page.goto(`${urlProyecto}/preguntas/B1`);
+  await main.getByText('Del cliente', { exact: true }).waitFor();
+  if ((await main.locator('textarea').first().inputValue()) !== 'Que cada taza cuente la historia de la finca.') throw new Error('B1 no quedó con la respuesta del cliente');
+  ok('Consultor: el enlace de vuelta muestra el conflicto, guarda la respuesta del cliente y la marca «Del cliente»');
+
   // 6. Sin conexión (criterio 1): se apaga el servidor y la app debe seguir funcionando desde la caché.
   servidor.kill();
   await new Promise((r) => servidor.once('exit', r));

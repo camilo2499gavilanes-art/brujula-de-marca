@@ -3,7 +3,7 @@
 App web estática en español que convierte las respuestas de un emprendedor en un kit de identidad de marca.
 El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el código y qué se decidió.
 
-**Estado:** Fase 1 (cuestionario y diagnóstico) y Fase 2 (color, tipografía, voz, kit y exportaciones) terminadas. Fase 3 (opcionales) en curso: bloque 1 (biblioteca, respaldo y comparación) terminado; sigue el bloque 2 (enlace para el cliente).
+**Estado:** Fase 1 (cuestionario y diagnóstico) y Fase 2 (color, tipografía, voz, kit y exportaciones) terminadas. Fase 3 (opcionales) en curso: bloques 1 (biblioteca, respaldo y comparación) y 2 (enlace para el cliente) terminados; sigue el bloque 3 (calibración).
 
 ## Comandos
 
@@ -15,7 +15,7 @@ El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el 
 | `npm run typecheck` | TypeScript estricto sin emitir. |
 | `npm run build` | Typecheck + build de producción en `dist/` (incluye `sw.js` para uso sin conexión). |
 | `npm run preview` | Sirve `dist/` en http://localhost:4173 |
-| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual y recorre la biblioteca (buscar, duplicar, etiquetar, archivar, comparar, respaldar y restaurar). Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
+| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual y recorre la biblioteca (buscar, duplicar, etiquetar, archivar, comparar, respaldar y restaurar). Antes de apagar el servidor prueba el enlace para el cliente: un segundo navegador con pantalla de celular abre la invitación, autoriza, responde y devuelve el enlace, y el consultor lo recibe y resuelve el conflicto. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
 | `npm run efectos` | Regenera `docs/efectos-calibrables.md` desde `questions.json`. |
 | `node scripts/generarCargadores.mjs` | Regenera `src/features/typography/cargadores.ts` (CSS de cada fuente) y `src/features/export/pdf/archivosWoff.ts` (WOFF para el PDF) desde `src/data/fonts.json`. Correrlo al agregar una fuente o un peso; falla si falta un archivo. |
 
@@ -23,7 +23,8 @@ El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el 
 
 Vite 8, React 19, TypeScript 7 estricto, Tailwind CSS 4 (tokens en CSS), Zustand 5 con `persist` en IndexedDB (localStorage de respaldo),
 React Router 8 con `HashRouter`, culori 4 (color en OKLab/OKLCH y contraste WCAG), Inter y las 26 fuentes de marca por Fontsource
-(paquetes estáticos, licencia OFL), html-to-image (PNG del brand board), @react-pdf/renderer (manual, brief y board en PDF), Vitest 5 y Playwright.
+(paquetes estáticos, licencia OFL), html-to-image (PNG del brand board), @react-pdf/renderer (manual, brief y board en PDF), uqr 0.1.3 (código QR en SVG, MIT, sin dependencias),
+Vitest 5 y Playwright.
 Solo para pruebas: pdfjs-dist (lee el texto de los PDF generados) y @terrazzo/parser (valida los tokens DTCG).
 Sin servicios pagos ni cuentas. Todo corre en el navegador.
 
@@ -70,6 +71,8 @@ src/
     color-lab/          Laboratorio de color: mapa, propuestas, detalle editable, contraste, daltonismo, bocetos SVG y comparador
     typography/         Tipografía y voz: pares con vista previa, escala, reglas, perfil de voz, textos editables; cargadores de fuentes
     kit/                Pantalla Kit: brand board (BrandBoard), plataforma, índice de solidez (Solidez), próximos pasos e indicadores (Pasos)
+    cliente/            Enlace para el cliente: enlace.ts (lógica pura: comprimir, invitación, devolución, mezcla), Cliente (lo que ve el cliente),
+                        Consultor (enlace con QR y recepción de respuestas), CodigoQr
     export/             Pantalla Exportar; descargar.ts (archivos), png.ts (html-to-image), manual.ts (datos puros del manual y del brief)
       pdf/              Documentos de react-pdf (ManualPdf, BriefPdf, BoardPdf, comunes), generar.ts (fuentes y Blob),
                         texto.ts (limpia lo que la fuente no trae), fuentesNavegador.ts (WOFF y precarga), archivosWoff.ts (generado)
@@ -271,3 +274,26 @@ Cuatro bloques, en este orden: 1) biblioteca y respaldo, 2) enlace para el clien
   nombre ni logo de consultor. Un proyecto dañado se descarta y se cuenta. Se guarda la fecha del último respaldo.
 - **Comparar** (`/comparar?ids=a,b,c`): todo sale de `analizar`, como el kit. El radar distingue cada marca por color, tipo de línea y forma
   del punto, y los valores van en una tabla.
+
+## Enlace para el cliente (bloque 2 de la Fase 3)
+
+- **Sin servidor:** todo viaja después del `#`, que el navegador no manda al servidor. Formato: JSON → `deflate-raw` (CompressionStream)
+  → base64url, con prefijo `z`; si el navegador no tiene CompressionStream, JSON plano en base64url con prefijo `j`. Al leer: entrada de 200 000
+  caracteres como máximo y 1 MB descomprimido; se revisa `app`, `tipo` y `v` (`VERSION_ENLACE`), y cada valor pasa por `limpiarValor`
+  (textos de 3000 caracteres, listas de 60, objetos de 40 claves, 5 niveles; sin `__proto__`, miniaturas ni `data:`).
+- **Invitación** (`/p/:id/cliente` arma `#/cliente/<datos>`): id del proyecto, nombre, sector, etapa, duración, trato de la interfaz y nombre
+  del consultor (de Ajustes). No lleva respuestas. Con nombres largos ronda 330 caracteres (QR versión 13; la prueba acepta hasta la 15).
+  Si la app está abierta en `localhost`, la pantalla avisa que el enlace solo sirve en ese equipo.
+- **Cliente:** ve la bienvenida con el aviso de privacidad y una casilla obligatoria de autorización (Ley 1581 de 2012, que cita el brief).
+  **El texto de la autorización es un borrador: falta que el consultor lo revise con un abogado** (y decidir si se guarda la fecha de la
+  autorización). Al empezar se crea en su navegador un proyecto con `invitacion` (no aparece en la biblioteca) y responde en `/c/:id/:pid`
+  sin A1 a A3 (las responde el consultor), sin modo Estudio, supuestos ni diagnóstico. Volver a abrir la invitación ofrece seguir o enviar.
+  Al terminar ve un agradecimiento (`/c/:id/listo`) con WhatsApp, copiar y descargar.
+- **Devolución** (`#/respuestas/<datos>`): sus respuestas menos A1 a A3, con «Aún no lo sé» como `noSe`; las fotos viajan solo como sus colores.
+  Si el enlace pasa de `MAX_ENLACE_WHATSAPP` (6000 caracteres, calibrable) se ofrece solo el archivo (`tipo: "respuestasCliente"`), que se sube
+  por «Importar» en Proyectos y lleva a la misma recepción.
+- **Recepción:** muestra cuántas llegaron, cuántas quedaron pendientes y qué preguntas ya tenían otra respuesta. Con conflictos: «Usar las del
+  cliente» o «Conservar las mías y agregar solo las nuevas»; un «Aún no lo sé» del cliente nunca borra una respuesta real. Si el proyecto no
+  está en ese navegador, se crea con el mismo id. Las respuestas que entran quedan en `deCliente` (marca «Del cliente» en la pregunta) hasta
+  que el consultor las cambie, y `clienteRecibido` guarda la fecha de envío. La pantalla usa el trato del proyecto.
+

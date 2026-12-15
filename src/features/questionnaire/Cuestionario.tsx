@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useNavigate, useParams, useSearchParams } from 'react-router';
-import { useProyecto, useT } from '../../app/contexto';
+import { useModoCliente, useProyecto, useT } from '../../app/contexto';
+import { PREGUNTAS_CONFIGURACION } from '../cliente/enlace';
 import { nichoPorId, preguntaPorId } from '../../data';
 import { estaRespondida, tieneValor, validarRespuesta, type Validacion } from '../../engine/recorrido';
 import { useApp } from '../../store/store';
@@ -11,17 +12,22 @@ import { Entrada } from './entradas';
 import { Progreso } from './Progreso';
 import { VistaPrevia } from './VistaPrevia';
 
-/** /p/:id/preguntas → primera pregunta sin responder del recorrido (o el diagnóstico si ya terminó). */
+/** /p/:id/preguntas → primera pregunta sin responder del recorrido (o el diagnóstico si ya terminó).
+ *  En el enlace del cliente (/c/:id) → primera pendiente sin contar la configuración, o el agradecimiento. */
 export function IrAPrimeraPendiente() {
   const { proyecto, analisis } = useProyecto();
-  const pendiente = analisis.recorrido.find((p) => !estaRespondida(p, proyecto.respuestas[p.id]));
-  return <Navigate to={pendiente ? pendiente.id : analisis.recorrido.length ? '../diagnostico' : 'A1'} replace />;
+  const cliente = useModoCliente();
+  const recorrido = cliente ? analisis.recorrido.filter((p) => !PREGUNTAS_CONFIGURACION.includes(p.id)) : analisis.recorrido;
+  const pendiente = recorrido.find((p) => !estaRespondida(p, proyecto.respuestas[p.id]));
+  if (cliente) return <Navigate to={pendiente ? pendiente.id : 'listo'} replace />;
+  return <Navigate to={pendiente ? pendiente.id : recorrido.length ? '../diagnostico' : 'A1'} replace />;
 }
 
 export function Cuestionario() {
   const { pid = '' } = useParams();
   const p = preguntaPorId.get(pid);
-  if (!p) return <Navigate to=".." replace />;
+  const cliente = useModoCliente();
+  if (!p || (cliente && PREGUNTAS_CONFIGURACION.includes(pid))) return <Navigate to=".." replace />;
   return <PantallaPregunta key={pid} pid={pid} />;
 }
 
@@ -32,14 +38,18 @@ function PantallaPregunta({ pid }: { pid: string }) {
   const navegar = useNavigate();
   const [params] = useSearchParams();
   // "Ajustar" desde un resultado vuelve a la pantalla de donde salió.
-  const volverA = VOLVER_PERMITIDO.find((v) => v === params.get('volver'));
-  
+  const cliente = useModoCliente();
+  const volverA = cliente ? undefined : VOLVER_PERMITIDO.find((v) => v === params.get('volver'));
+  // Rutas: /p/:id/preguntas/:pid para el consultor y /c/:id/:pid para el cliente, que termina en el agradecimiento.
+  const rutaPregunta = (id: string) => (cliente ? `../${id}` : `../preguntas/${id}`);
+  const rutaFinal = cliente ? '../listo' : '../diagnostico';
+
   const { proyecto, analisis } = useProyecto();
   const responder = useApp((s) => s.responder);
   const marcarNoSe = useApp((s) => s.marcarNoSe);
   const p = preguntaPorId.get(pid)!;
   const respuesta = proyecto.respuestas[pid];
-  const recorrido = analisis.recorrido;
+  const recorrido = cliente ? analisis.recorrido.filter((x) => !PREGUNTAS_CONFIGURACION.includes(x.id)) : analisis.recorrido;
   const indice = recorrido.findIndex((x) => x.id === pid);
   const nicho = nichoPorId.get(proyecto.nicho);
   const [intentado, setIntentado] = useState(false);
@@ -68,11 +78,12 @@ function PantallaPregunta({ pid }: { pid: string }) {
     if (!respuesta && p.tipo === 'deslizador') cambiar(Object.fromEntries((p.deslizadores ?? []).map((d) => [d.id, 4])));
     if (!respuesta && p.tipo === 'multiple') cambiar([]);
     if (volverA) navegar(`../${volverA}`);
-    else if (!siguiente) navegar('../diagnostico');
-    else navegar(`../preguntas/${siguiente.id}`);
+    else if (!siguiente) navegar(rutaFinal);
+    else navegar(rutaPregunta(siguiente.id));
   }
 
-  const modoEstudio = proyecto.modo === 'estudio';
+  const modoEstudio = proyecto.modo === 'estudio' && !cliente;
+  const delCliente = !cliente && proyecto.deCliente?.includes(pid);
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(300px,360px)]">
       <div className="min-w-0 space-y-6">
@@ -81,12 +92,15 @@ function PantallaPregunta({ pid }: { pid: string }) {
 
         <section aria-labelledby={idTitulo} className="space-y-5">
           <div>
-            <p className="font-medium text-texto-suave">{t('cuestionario.bloque', { letra: p.bloque, nombre: t(`bloques.${p.bloque}`) })} · {p.id}</p>
+            <p className="font-medium text-texto-suave">
+              {t('cuestionario.bloque', { letra: p.bloque, nombre: t(`bloques.${p.bloque}`) })} · {p.id}
+              {delCliente && <span className="ml-2 inline-block rounded-md bg-acento-suave px-2 text-texto">{t('enlaceCliente.marcaCliente')}</span>}
+            </p>
             <Titulo id={idTitulo} className="mt-1 outline-none">{p.texto[proyecto.tratoInterfaz]}</Titulo>
           </div>
 
           {indice < 0 && <Aviso tipo="info">{t('cuestionario.fueraDelRecorrido')}</Aviso>}
-          {supuesto && !respuesta && <Aviso tipo="info">{t('diagnostico.supuestos', { nicho: nicho?.nombreCorto ?? '' })}</Aviso>}
+          {supuesto && !respuesta && !cliente && <Aviso tipo="info">{t('diagnostico.supuestos', { nicho: nicho?.nombreCorto ?? '' })}</Aviso>}
 
           <details className="group rounded-xl border border-borde-suave bg-superficie">
             <summary className="flex min-h-11 cursor-pointer items-center px-4 font-medium text-acento underline underline-offset-2">{t('cuestionario.paraQue')}</summary>
@@ -127,11 +141,11 @@ function PantallaPregunta({ pid }: { pid: string }) {
 
         <nav aria-label={t('pasos.preguntas')} className="flex flex-wrap items-center justify-between gap-3 border-t border-borde-suave pt-5">
           {anterior && !volverA
-            ? <BotonLink to={`../preguntas/${anterior.id}`}><IconoFlechaIzq /> {t('cuestionario.anterior')}</BotonLink>
+            ? <BotonLink to={rutaPregunta(anterior.id)}><IconoFlechaIzq /> {t('cuestionario.anterior')}</BotonLink>
             : <span />}
           <div className="flex flex-wrap gap-3">
             <Boton variante="primario" onClick={avanzar}>
-              {volverA ? t(`cuestionario.volver.${volverA}`) : siguiente ? t('cuestionario.siguiente') : t('cuestionario.verDiagnostico')} <IconoFlechaDer />
+              {volverA ? t(`cuestionario.volver.${volverA}`) : siguiente ? t('cuestionario.siguiente') : cliente ? t('cliente.terminar') : t('cuestionario.verDiagnostico')} <IconoFlechaDer />
             </Boton>
           </div>
         </nav>

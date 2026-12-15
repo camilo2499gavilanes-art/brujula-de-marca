@@ -22,7 +22,7 @@ function useTemaAplicado(tema: Tema) {
   }, [tema]);
 }
 
-function Encabezado() {
+function Encabezado({ cliente }: { cliente: boolean }) {
   const t = useT();
   const tema = useApp((s) => s.ajustes.tema);
   const cambiarAjustes = useApp((s) => s.cambiarAjustes);
@@ -32,13 +32,21 @@ function Encabezado() {
   return (
     <header className="border-b border-borde-suave bg-superficie">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-2">
-        <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-texto no-underline hover:text-texto">
-          <IconoBrujula className="text-acento" width="1.5em" height="1.5em" />
-          {t('app.nombre')}
-        </Link>
+        {cliente ? (
+          <span className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold">
+            <IconoBrujula className="text-acento" width="1.5em" height="1.5em" />
+            {t('app.nombre')}
+          </span>
+        ) : (
+          <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-lg font-semibold text-texto no-underline hover:text-texto">
+            <IconoBrujula className="text-acento" width="1.5em" height="1.5em" />
+            {t('app.nombre')}
+          </Link>
+        )}
         <nav aria-label={t('app.nombre')} className="flex items-center gap-1">
-          <NavLink to="/" end className={enlace}>{t('app.proyectos')}</NavLink>
-          <NavLink to="/ajustes" className={enlace}>{t('app.ajustes')}</NavLink>
+          {/* El cliente que abre un enlace solo ve sus preguntas: sin la biblioteca del consultor ni sus ajustes. */}
+          {!cliente && <NavLink to="/" end className={enlace}>{t('app.proyectos')}</NavLink>}
+          {!cliente && <NavLink to="/ajustes" className={enlace}>{t('app.ajustes')}</NavLink>}
           <button type="button" onClick={() => cambiarAjustes({ tema: SIGUIENTE_TEMA[tema] })}
             className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg text-texto hover:bg-superficie-2"
             aria-label={`${t('app.tema')}. ${t(`app.temaActual.${tema}`)}`} title={t(`app.temaActual.${tema}`)}>
@@ -67,12 +75,12 @@ export function Layout() {
 
   return (
     <TratoContexto.Provider value={ajustes.tratoPorDefecto}>
-      <AvisoYContenido guardadoDisponible={guardadoDisponible} />
+      <AvisoYContenido guardadoDisponible={guardadoDisponible} cliente={/^\/(cliente|c)\//.test(pathname)} />
     </TratoContexto.Provider>
   );
 }
 
-function AvisoYContenido({ guardadoDisponible }: { guardadoDisponible: boolean }) {
+function AvisoYContenido({ guardadoDisponible, cliente }: { guardadoDisponible: boolean; cliente: boolean }) {
   const t = useT();
   // Los proyectos se leen de IndexedDB, que responde después del primer dibujo: hasta entonces no se muestra
   // ninguna pantalla, para no decir «no hay proyectos» ni «no encontramos ese proyecto» antes de tiempo.
@@ -83,7 +91,7 @@ function AvisoYContenido({ guardadoDisponible }: { guardadoDisponible: boolean }
         className="sr-only focus:not-sr-only focus:fixed focus:left-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-superficie focus:p-3">
         {t('app.saltar')}
       </a>
-      <Encabezado />
+      <Encabezado cliente={cliente} />
       {!guardadoDisponible && (
         <div className="mx-auto max-w-6xl px-4 pt-4"><Aviso tipo="aviso" rol="alert">{t('app.guardadoNoDisponible')}</Aviso></div>
       )}

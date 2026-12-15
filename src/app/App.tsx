@@ -5,6 +5,8 @@ import { Ajustes } from './Ajustes';
 import { Inicio } from '../features/projects/Inicio';
 import { Configuracion } from '../features/projects/Configuracion';
 import { Comparar } from '../features/projects/Comparar';
+import { ClienteGracias, ClienteInvitacion, ClienteLayout } from '../features/cliente/Cliente';
+import { EnlaceCliente, RecibirRespuestas } from '../features/cliente/Consultor';
 import { Cuestionario, IrAPrimeraPendiente } from '../features/questionnaire/Cuestionario';
 import { Diagnostico } from '../features/diagnosis/Diagnostico';
 import { Exportar } from '../features/export/Exportar';
@@ -22,6 +24,13 @@ export function App() {
           <Route path="nuevo" element={<Configuracion />} />
           <Route path="ajustes" element={<Ajustes />} />
           <Route path="comparar" element={<Comparar />} />
+          <Route path="respuestas/:datos" element={<RecibirRespuestas />} />
+          <Route path="cliente/:datos" element={<ClienteInvitacion />} />
+          <Route path="c/:id" element={<ClienteLayout />}>
+            <Route index element={<IrAPrimeraPendiente />} />
+            <Route path="listo" element={<ClienteGracias />} />
+            <Route path=":pid" element={<Cuestionario />} />
+          </Route>
           <Route path="p/:id" element={<ProyectoLayout />}>
             <Route index element={<Navigate to="preguntas" replace />} />
             <Route path="configuracion" element={<Configuracion />} />
@@ -32,6 +41,7 @@ export function App() {
             <Route path="tipografia" element={<TipografiaVoz />} />
             <Route path="kit" element={<Kit />} />
             <Route path="exportar" element={<Exportar />} />
+            <Route path="cliente" element={<EnlaceCliente />} />
           </Route>
           <Route path="*" element={<NoEncontrado />} />
         </Route>

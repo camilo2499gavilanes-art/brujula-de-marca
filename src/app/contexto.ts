@@ -17,6 +17,10 @@ export function useTrato(): TratoUI {
 export interface ContextoProyecto { proyecto: ProyectoGuardado; analisis: Analisis }
 export const ProyectoContexto = createContext<ContextoProyecto | null>(null);
 
+/** true dentro del recorrido del cliente (enlace): sin diagnóstico, sin modo Estudio y sin la configuración. */
+export const ModoClienteContexto = createContext(false);
+export const useModoCliente = () => useContext(ModoClienteContexto);
+
 export function useProyecto(): ContextoProyecto {
   const c = useContext(ProyectoContexto);
   if (!c) throw new Error('useProyecto fuera de un proyecto');

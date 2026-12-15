@@ -48,10 +48,15 @@ function ConProyecto({ proyecto }: { proyecto: ProyectoGuardado }) {
           <span className="text-lg font-semibold">{proyecto.nombre || t('inicio.sinNombre')}</span>
           <span className="text-texto-suave"> · {nicho?.nombreCorto ?? t('inicio.sinNicho')} · {t(`modo.${proyecto.modo}`)} · {t(`modo.${proyecto.duracion}`)}</span>
         </p>
-        <button type="button" className="inline-flex min-h-11 items-center rounded-lg border border-borde-fuerte bg-superficie px-3 font-medium hover:bg-superficie-2"
-          aria-pressed={estudio} onClick={() => actualizar(proyecto.id, { modo: estudio ? 'guiado' : 'estudio' })}>
-          {t(estudio ? 'modo.cambiarAGuiado' : 'modo.cambiarAEstudio')}
-        </button>
+        <div className="flex flex-wrap gap-2">
+          <NavLink to="cliente" className={({ isActive }) => `inline-flex min-h-11 items-center rounded-lg border px-3 font-medium no-underline ${isActive ? 'border-acento bg-acento-suave text-texto' : 'border-borde-fuerte bg-superficie text-texto hover:bg-superficie-2'}`}>
+            {t('enlaceCliente.boton')}
+          </NavLink>
+          <button type="button" className="inline-flex min-h-11 items-center rounded-lg border border-borde-fuerte bg-superficie px-3 font-medium hover:bg-superficie-2"
+            aria-pressed={estudio} onClick={() => actualizar(proyecto.id, { modo: estudio ? 'guiado' : 'estudio' })}>
+            {t(estudio ? 'modo.cambiarAGuiado' : 'modo.cambiarAEstudio')}
+          </button>
+        </div>
       </div>
       <nav ref={barra} aria-label={t('pasos.navegacion')} className="-mx-4 mb-8 overflow-x-auto px-4">
         <ol className="flex min-w-max gap-1 border-b border-borde-suave">
