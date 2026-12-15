@@ -2,11 +2,12 @@ import { useRef, useState } from 'react';
 import { useT } from './contexto';
 import { useApp, type Tema } from '../store/store';
 import { leerLogo } from '../features/questionnaire/imagen';
-import { Aviso, Boton, Titulo } from '../ui/componentes';
+import { Aviso, Boton, BotonLink, Titulo } from '../ui/componentes';
 
 export function Ajustes() {
   const t = useT();
   const ajustes = useApp((s) => s.ajustes);
+  const calibrados = useApp((s) => Object.keys(s.calibracion.valores).length);
   const cambiar = useApp((s) => s.cambiarAjustes);
   const [mensaje, setMensaje] = useState('');
   const guardar = (c: Parameters<typeof cambiar>[0]) => { cambiar(c); setMensaje(t('ajustes.guardado')); };
@@ -73,6 +74,12 @@ export function Ajustes() {
           {ajustes.logoConsultor && <Boton variante="fantasma" onClick={() => guardar({ logoConsultor: undefined })}>{t('ajustes.logoQuitar')}</Boton>}
         </div>
         {errorLogo && <div className="mt-2"><Aviso tipo="error" rol="alert">{t('ajustes.logoError')}</Aviso></div>}
+      </div>
+      <div>
+        <h2 className="text-lg font-semibold">{t('ajustes.calibracion')}</h2>
+        <p className="mt-1 text-texto-suave">{t('ajustes.calibracionDesc')}</p>
+        <p className="mt-1">{calibrados ? t('calibracion.estado', { n: calibrados }) : t('calibracion.sinCambios')}</p>
+        <BotonLink to="/calibracion" className="mt-3">{t('ajustes.calibracionAbrir')}</BotonLink>
       </div>
       <p role="status" className="min-h-6 text-exito">{mensaje}</p>
     </div>

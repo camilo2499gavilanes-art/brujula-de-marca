@@ -3,7 +3,7 @@ import { useProyecto, useT } from '../../app/contexto';
 import { arquetipoPorId, DIMENSIONES_DEF } from '../../data';
 import { ARQUETIPOS, DIMENSIONES } from '../../engine/personality';
 import { useApp } from '../../store/store';
-import { Barra, Tarjeta } from '../../ui/componentes';
+import { Barra, BotonLink, Tarjeta } from '../../ui/componentes';
 
 const signo = (n: number) => `${n > 0 ? '+' : '−'}${Math.abs(Math.round(n * 100) / 100)}`;
 
@@ -11,6 +11,7 @@ export function PanelEstudio({ preguntaId }: { preguntaId?: string }) {
   const t = useT();
   const { analisis } = useProyecto();
   const mostrarPasion = useApp((s) => s.ajustes.mostrarPasion);
+  const calibrados = useApp((s) => Object.keys(s.calibracion.valores).length);
   const { personalidad, contradicciones } = analisis;
   const dims = DIMENSIONES.filter((d) => d !== 'pasion' || mostrarPasion);
   const top = [...ARQUETIPOS].sort((a, b) => personalidad.detalle.combinado[b] - personalidad.detalle.combinado[a]).slice(0, 3).filter((a) => personalidad.arquetipos[a] > 0);
@@ -50,6 +51,10 @@ export function PanelEstudio({ preguntaId }: { preguntaId?: string }) {
       <p className={contradicciones.length ? 'font-semibold text-aviso' : 'text-texto-suave'}>
         {contradicciones.length ? t('estudio.tensiones', { n: contradicciones.length }) : t('estudio.sinTensiones')}
       </p>
+      <div className="border-t border-borde-suave pt-4">
+        {calibrados > 0 && <p className="text-texto-suave">{t('estudio.calibrados', { n: calibrados })}</p>}
+        <BotonLink to="/calibracion" variante="fantasma" className="-ml-4">{t('estudio.calibrar')}</BotonLink>
+      </div>
     </Tarjeta>
   );
 }

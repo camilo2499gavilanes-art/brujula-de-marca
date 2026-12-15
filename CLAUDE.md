@@ -3,7 +3,7 @@
 App web estática en español que convierte las respuestas de un emprendedor en un kit de identidad de marca.
 El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el código y qué se decidió.
 
-**Estado:** Fase 1 (cuestionario y diagnóstico) y Fase 2 (color, tipografía, voz, kit y exportaciones) terminadas. Fase 3 (opcionales) en curso: bloques 1 (biblioteca, respaldo y comparación) y 2 (enlace para el cliente) terminados; sigue el bloque 3 (calibración).
+**Estado:** Fase 1 (cuestionario y diagnóstico) y Fase 2 (color, tipografía, voz, kit y exportaciones) terminadas. Fase 3 (opcionales) en curso: bloques 1 (biblioteca, respaldo y comparación), 2 (enlace para el cliente) y 3 (calibración) terminados; sigue el bloque 4 (IA).
 
 ## Comandos
 
@@ -15,7 +15,7 @@ El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el 
 | `npm run typecheck` | TypeScript estricto sin emitir. |
 | `npm run build` | Typecheck + build de producción en `dist/` (incluye `sw.js` para uso sin conexión). |
 | `npm run preview` | Sirve `dist/` en http://localhost:4173 |
-| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual y recorre la biblioteca (buscar, duplicar, etiquetar, archivar, comparar, respaldar y restaurar). Antes de apagar el servidor prueba el enlace para el cliente: un segundo navegador con pantalla de celular abre la invitación, autoriza, responde y devuelve el enlace, y el consultor lo recibe y resuelve el conflicto. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
+| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual y recorre la biblioteca (buscar, duplicar, etiquetar, archivar, comparar, respaldar y restaurar). Antes de apagar el servidor prueba el enlace para el cliente: un segundo navegador con pantalla de celular abre la invitación, autoriza, responde y devuelve el enlace, y el consultor lo recibe y resuelve el conflicto. Al final recorre la calibración: un valor fuera de rango, uno válido con la vista previa marcando el cambio, exportar, volver, importar desde Proyectos, recargar y volver todo. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
 | `npm run efectos` | Regenera `docs/efectos-calibrables.md` desde `questions.json`. |
 | `node scripts/generarCargadores.mjs` | Regenera `src/features/typography/cargadores.ts` (CSS de cada fuente) y `src/features/export/pdf/archivosWoff.ts` (WOFF para el PDF) desde `src/data/fonts.json`. Correrlo al agregar una fuente o un peso; falla si falta un archivo. |
 
@@ -42,6 +42,7 @@ src/
     fonts.json          Fuentes de marca con sus pesos y los pares de cada familia
     voice.json · conjugaciones.json  Plantillas de voz (plataforma, eslóganes, textos) y verbos por trato
     kit.json            Nueve ideales de Wheeler, umbrales del tipo de logo, prompts, indicadores por señal de éxito, enlace de la SIC
+    calibracion.json    Los 41 valores calibrables (valor inicial, rango, paso, origen brief/app) y qué preguntas tienen efectos calibrables
     knowledge/marcos.json  Marcos teóricos citados y principios
   engine/               Lógica pura, sin React, con pruebas
     personality.ts      Motor de personalidad (Aaker + pasión) y arquetipos (Mark y Pearson)
@@ -57,6 +58,7 @@ src/
     cvd.ts              Simulación de daltonismo y escala de grises
     typography.ts       Tres pares tipográficos, escala modular 1.25 y frase de prueba
     voice.ts            Perfil de voz, conjugación por trato, plataforma verbal, eslóganes y textos de ejemplo
+    calibracion.ts      Catálogo calibrable (valores, coordenadas del mapa y efectos), validación y resolver(): lo que leen los motores
     kit.ts              Índice de solidez, próximos pasos, indicadores, brief de logo, prompts y tokens (CSS, Tailwind 4 y 3, DTCG, Canva)
   i18n/es.json          Todos los textos de la interfaz; los que hablan a la persona llevan { tu, usted }
   store/                Zustand (proyectos, ajustes), almacenamiento (IndexedDB con migración desde localStorage), importar/exportar
@@ -66,7 +68,8 @@ src/
     projects/           Inicio (la biblioteca), biblioteca.ts (lógica pura: filtros, estado, tamaño, paletas parecidas, datos para comparar),
                         Comparar y RadarComparado (2 o 3 marcas lado a lado), Configuración
     questionnaire/      Cuestionario, entradas por tipo de pregunta, pares visuales SVG, selector de color, vista previa
-    studio/             Panel de puntajes en vivo (modo Estudio)
+    studio/             Panel de puntajes en vivo (modo Estudio), con el enlace a la calibración
+    calibracion/        Pantalla de calibración (/calibracion) y calibrar.ts (lógica pura: leer números, formato, cambios por grupo, antes/después)
     diagnosis/          Radar SVG, personaje de fondo, prisma de Kapferer (datos puros en prismaDatos.ts, también los usa el manual), tensiones, pendientes
     color-lab/          Laboratorio de color: mapa, propuestas, detalle editable, contraste, daltonismo, bocetos SVG y comparador
     typography/         Tipografía y voz: pares con vista previa, escala, reglas, perfil de voz, textos editables; cargadores de fuentes
@@ -80,7 +83,7 @@ src/
 scripts/sinConexion.ts  Plugin de Vite que genera sw.js con la lista de archivos del build
 scripts/tablaEfectos.mjs  Genera docs/efectos-calibrables.md
 scripts/generarCargadores.mjs  Genera los import() de cada fuente y peso, en CSS y en WOFF (Vite necesita rutas literales)
-tests/                  Vitest (*.test.ts) y tests/e2e/expres.mjs (Playwright)
+tests/                  Vitest (*.test.ts) y tests/e2e/expres.mjs (Playwright); golden/analisis-brief.json (huellas de 120 análisis con los valores del brief)
 docs/efectos-calibrables.md  Tabla de efectos redactados para revisión
 ```
 
@@ -141,7 +144,7 @@ Respuestas a las dudas del plan:
    o si la marca vive sobre todo en señalética.
 4. **Eslóganes:** cinco con plantillas, de menos de 6 palabras, editables y marcados como punto de partida.
 
-Interpretaciones (valores iniciales calibrables, todos en `src/engine/palette.ts` y `colorTarget.ts`):
+Interpretaciones (valores iniciales calibrables; desde el bloque 3 de la Fase 3 sus números están en `src/data/calibracion.json`):
 
 - **Objetivo T:** P = (0, 0, 0.5) + desplazamientos de E2, D6 y F3 (los pares de F3 también mueven el punto). Cada polo de E2 aplica su
   desplazamiento × |valor − 4| / 3. Si falta un componente (p. ej. sin F1), su peso se reparte entre los demás. «Genérico» en F2 baja N a la mitad.
@@ -297,3 +300,27 @@ Cuatro bloques, en este orden: 1) biblioteca y respaldo, 2) enlace para el clien
   está en ese navegador, se crea con el mismo id. Las respuestas que entran quedan en `deCliente` (marca «Del cliente» en la pregunta) hasta
   que el consultor las cambie, y `clienteRecibido` guarda la fecha de envío. La pantalla usa el trato del proyecto.
 
+## Calibración (bloque 3 de la Fase 3)
+
+- **Qué se calibra:** los 41 valores de `src/data/calibracion.json` (pesos de E4 y de «nunca», pesos del punto objetivo, puntaje de familias,
+  reglas de F2 en el mapa, adaptación de colores, cortes de tensión y la distancia «casi igual»), las coordenadas de las 16 emociones y los
+  12 arquetipos, y los efectos de B5, C2, D6, E2, E3, F3, F5 y G1 (dimensiones, arquetipos, desplazamiento en el mapa y bonos de familia).
+  Cada valor dice si viene del brief o si es un valor inicial propuesto por la app (`origen`).
+- **Qué no:** el 4.5:1 de WCAG, los HEX y las coordenadas de las 14 familias, ni los umbrales de tipografía, voz, kit y enlace del cliente,
+  que siguen en su código o JSON.
+- **Guardado:** `calibracion.valores` en el store guarda solo lo que difiere del inicial (global para la biblioteca, en IndexedDB).
+  `resolver()` arma un `Calibrado` (valores, preguntas con los efectos cambiados y puntos del mapa) con caché por objeto; sin cambios
+  devuelve `BRIEF`, con los mismos objetos de datos de siempre. Los motores reciben `cal` como último parámetro (por defecto `BRIEF`)
+  y `analizar(p, cal)` lo pasa a todos. React usa `useCalibrado()`; las descargas, `calibradoActual()`.
+- **Garantía:** `tests/calibracion.test.ts` compara 120 proyectos al azar (15 nichos × 8, semilla fija) con huellas guardadas antes de la
+  calibración (`tests/golden/analisis-brief.json`, sin `kit.contexto`): con los valores del brief el análisis es idéntico. También
+  comprueba que cada valor cambia algún resultado en su mínimo o su máximo.
+- **Pantalla** (`/calibracion`, desde Ajustes y desde los puntajes en vivo del modo Estudio): grupos plegables con el número de valores
+  calibrados; cada valor con nombre, explicación, valor inicial y origen, rango, «Calibrado» y «Volver a…». Se escribe con coma o punto;
+  fuera de rango no se aplica y lo dice con ícono y texto. Los valores se muestran con coma decimal y signo «−». La vista previa compara
+  un proyecto con los valores iniciales y con la calibración (personaje, personalidad, punto, propuesta recomendada, colores y tensiones);
+  un punto movido a mano no cambia.
+- **Archivo:** «Exportar calibración» baja un JSON (`tipo: "calibracion"`, `version: 1`, solo las diferencias). Se importa desde la pantalla
+  o desde «Importar» en Proyectos, que lleva a la pantalla para confirmar; reemplaza la calibración actual. Claves desconocidas o valores
+  fuera de rango se descartan y se cuentan. El respaldo completo incluye la calibración si hay una; al restaurar, entra solo si aquí no hay
+  ninguna (como los ajustes).

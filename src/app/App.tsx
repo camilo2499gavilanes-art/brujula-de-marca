@@ -5,6 +5,7 @@ import { Ajustes } from './Ajustes';
 import { Inicio } from '../features/projects/Inicio';
 import { Configuracion } from '../features/projects/Configuracion';
 import { Comparar } from '../features/projects/Comparar';
+import { Calibracion } from '../features/calibracion/Calibracion';
 import { ClienteGracias, ClienteInvitacion, ClienteLayout } from '../features/cliente/Cliente';
 import { EnlaceCliente, RecibirRespuestas } from '../features/cliente/Consultor';
 import { Cuestionario, IrAPrimeraPendiente } from '../features/questionnaire/Cuestionario';
@@ -24,6 +25,7 @@ export function App() {
           <Route path="nuevo" element={<Configuracion />} />
           <Route path="ajustes" element={<Ajustes />} />
           <Route path="comparar" element={<Comparar />} />
+          <Route path="calibracion" element={<Calibracion />} />
           <Route path="respuestas/:datos" element={<RecibirRespuestas />} />
           <Route path="cliente/:datos" element={<ClienteInvitacion />} />
           <Route path="c/:id" element={<ClienteLayout />}>

@@ -525,6 +525,55 @@ async function principal() {
   if (enLocal) throw new Error('Los proyectos siguen en localStorage en vez de IndexedDB');
   ok('Los proyectos se guardan en IndexedDB y siguen ahí al recargar');
 
+  // 10d. Calibración (Fase 3): cambiar un valor, verlo en la vista previa, exportar, volver, importar y volver todo
+  await page.getByRole('link', { name: 'Ajustes', exact: true }).click();
+  await main.getByRole('link', { name: 'Abrir la calibración' }).click();
+  await main.getByRole('heading', { level: 1, name: 'Calibración de los motores' }).waitFor();
+  await main.getByText('Todos los valores están en su valor inicial.').first().waitFor();
+  await main.getByText('Con la calibración actual, este proyecto queda igual.').waitFor();
+  const aspecto = (id) => main.locator(`[data-aspecto="${id}"]`);
+  await main.locator('summary', { hasText: 'Punto objetivo del mapa de color' }).click();
+  const partida = main.getByLabel('Intensidad de partida de las escalas');
+  await partida.fill('2');
+  await main.getByRole('alert').filter({ hasText: /(Escribe|Escriba) un número entre 0 y 1\./ }).waitFor();
+  if ((await partida.getAttribute('aria-invalid')) !== 'true') throw new Error('El valor fuera de rango no queda marcado');
+  await partida.fill('0,9');
+  await main.getByRole('button', { name: 'Volver a 0,5: Intensidad de partida de las escalas' }).waitFor();
+  await main.getByText('Valores calibrados: 1').first().waitFor();
+  await main.locator('summary', { hasText: 'Calibrados: 1' }).waitFor();
+  if ((await aspecto('punto').getAttribute('data-cambio')) !== 'si') throw new Error('La vista previa no marca el cambio del punto objetivo');
+  await aspecto('punto').getByText('Cambió').waitFor();
+  await aspecto('punto').getByText('Con los valores iniciales').waitFor();
+  ok('Calibración: un valor fuera de rango avisa con texto; uno válido queda calibrado y la vista previa marca qué cambió');
+  await main.locator('summary', { hasText: 'Efectos de las respuestas' }).click();
+  await main.getByLabel('Pregunta', { exact: true }).selectOption('E2');
+  await main.getByLabel('Respuesta', { exact: true }).selectOption({ label: 'Divertida (escala Seria–Divertida)' });
+  const camposEfecto = await main.locator('[data-grupo="efectos"] input[data-clave^="efecto.E2.divertida."]').count();
+  if (camposEfecto < 5) throw new Error(`Los efectos de E2 muestran ${camposEfecto} campos`);
+  await foto('16-calibracion');
+  const cal = await bajar('Exportar calibración');
+  const datosCal = JSON.parse(readFileSync(cal.ruta, 'utf8'));
+  if (datosCal.tipo !== 'calibracion' || JSON.stringify(datosCal.valores) !== '{"objetivo.cromaPartida":0.9}') throw new Error(`Calibración exportada inesperada: ${JSON.stringify(datosCal.valores)}`);
+  await main.getByRole('button', { name: 'Volver a 0,5: Intensidad de partida de las escalas' }).click();
+  await main.getByText('Con la calibración actual, este proyecto queda igual.').waitFor();
+  if ((await partida.inputValue()) !== '0,5') throw new Error('Al volver, el campo no muestra el valor inicial');
+  ok(`Calibración: se exporta (${cal.archivo}) y «Volver a…» deja el valor inicial`);
+  await page.goto(BASE);
+  await main.locator('input[type="file"]').setInputFiles(cal.ruta);
+  await main.getByRole('heading', { level: 1, name: 'Calibración de los motores' }).waitFor();
+  await main.getByRole('heading', { name: 'Calibración del archivo' }).waitFor();
+  await main.getByRole('button', { name: 'Aplicar la calibración del archivo' }).click();
+  await main.getByText('Valores calibrados: 1').first().waitFor();
+  if ((await aspecto('punto').getAttribute('data-cambio')) !== 'si') throw new Error('La calibración importada no cambia la vista previa');
+  await page.reload();
+  await main.getByText('Valores calibrados: 1').first().waitFor();
+  if (await main.getByRole('heading', { name: 'Calibración del archivo' }).count()) throw new Error('Al recargar vuelve a ofrecer el archivo importado');
+  await main.getByRole('button', { name: 'Volver todo a los valores iniciales' }).click();
+  await main.getByRole('button', { name: 'Sí, volver todo' }).click();
+  await main.getByText('Todos los valores volvieron a su valor inicial.').waitFor();
+  await main.getByText('Con la calibración actual, este proyecto queda igual.').waitFor();
+  ok('Calibración: el archivo subido en Proyectos se confirma en su pantalla, queda guardado al recargar y «Volver todo» lo deshace');
+
   // 11. Modo oscuro (captura de control)
   await page.getByRole('button', { name: /Cambiar apariencia/ }).click();
   await page.getByRole('button', { name: /Cambiar apariencia/ }).click();
