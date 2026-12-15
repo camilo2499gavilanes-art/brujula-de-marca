@@ -10,6 +10,11 @@ import type { Plugin } from 'vite';
 /** Fuentes que se cargan bajo demanda: todas menos Inter variable, la letra de la interfaz. */
 export const esFuenteDeMarca = (archivo: string) => /\.(woff2?|ttf)$/.test(archivo) && !/(^|\/)inter-[a-z-]+-wght-normal/.test(archivo);
 
+/** Fragmentos que solo sirven con conexión (el SDK de Anthropic para la IA opcional): no se precargan.
+ *  Si se usan, el service worker los guarda igual en la primera descarga. */
+const soloConRed = (c: { type: string; facadeModuleId?: string | null; isDynamicEntry?: boolean }) =>
+  c.type === 'chunk' && !!c.isDynamicEntry && /[\\/]node_modules[\\/]@anthropic-ai[\\/]sdk[\\/]/.test(c.facadeModuleId ?? '');
+
 export function sinConexion(): Plugin {
   let lista: string[] = [];
   return {
@@ -19,7 +24,7 @@ export function sinConexion(): Plugin {
     // Si la lista se armara antes, nombraría archivos que no existen y la instalación del service worker fallaría.
     enforce: 'post',
     generateBundle(_opciones, bundle) {
-      const archivos = Object.keys(bundle).filter((f) => !f.endsWith('.map') && f !== 'index.html' && !esFuenteDeMarca(f));
+      const archivos = Object.keys(bundle).filter((f) => !f.endsWith('.map') && f !== 'index.html' && !esFuenteDeMarca(f) && !soloConRed(bundle[f]));
       lista = ['./', ...archivos.map((f) => `./${f}`), './favicon.svg'];
       const version = createHash('sha256').update(lista.join('\n')).digest('hex').slice(0, 12);
       this.emitFile({ type: 'asset', fileName: 'sw.js', source: plantilla(version, lista) });

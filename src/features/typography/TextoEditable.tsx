@@ -4,7 +4,9 @@ import { Link } from 'react-router';
 import { useProyecto, useT } from '../../app/contexto';
 import { preguntaPorId } from '../../data';
 import { idsSupuestos } from '../../engine/defaults';
-import { useApp } from '../../store/store';
+import { iaDe, useApp } from '../../store/store';
+import { tipoDeClave } from '../../engine/ia';
+import { PanelIA } from '../ia/PanelIA';
 import { Aviso, Boton, Tarjeta } from '../../ui/componentes';
 import type { TextoMarca } from '../../types';
 import { Razones } from '../color-lab/Propuestas';
@@ -23,17 +25,27 @@ export function TextoEditable({ texto, nombre, encabezado, mostrarTexto = true, 
   const t = useT();
   const { proyecto, analisis } = useProyecto();
   const editar = useApp((s) => s.editarTexto);
+  const iaActiva = useApp((s) => iaDe(s.ajustes).activa) && tipoDeClave(texto.clave) !== null;
   const [editando, setEditando] = useState(false);
+  const [conIA, setConIA] = useState(false);
+  const [aviso, setAviso] = useState('');
   const [borrador, setBorrador] = useState(texto.texto);
   const [copiado, setCopiado] = useState(false);
   const campo = useRef<HTMLTextAreaElement>(null);
   const botonEditar = useRef<HTMLButtonElement>(null);
+  const botonIA = useRef<HTMLButtonElement>(null);
   const idCampo = useId();
 
   useEffect(() => { if (editando) campo.current?.focus(); }, [editando]);
   useEffect(() => { if (!copiado) return; const id = setTimeout(() => setCopiado(false), 2500); return () => clearTimeout(id); }, [copiado]);
+  useEffect(() => { if (!aviso) return; const id = setTimeout(() => setAviso(''), 6000); return () => clearTimeout(id); }, [aviso]);
 
-  const abrir = () => { setBorrador(texto.texto); setEditando(true); };
+  const abrir = (desde = texto.texto) => { setBorrador(desde); setConIA(false); setEditando(true); };
+  const cerrarIA = (usado = false) => {
+    setConIA(false);
+    if (usado) setAviso(t('ia.usado'));
+    requestAnimationFrame(() => (usado ? botonEditar : botonIA).current?.focus());
+  };
   const cerrar = () => { setEditando(false); requestAnimationFrame(() => botonEditar.current?.focus()); };
   const guardar = () => {
     const limpio = borrador.trim();
@@ -70,15 +82,23 @@ export function TextoEditable({ texto, nombre, encabezado, mostrarTexto = true, 
             : <div className="mt-2"><Aviso>{t('verbal.vacio')}</Aviso></div>)}
           {texto.texto && extra?.(texto.texto)}
           <div className="mt-2 flex flex-wrap gap-2">
-            <Boton ref={botonEditar} onClick={abrir}>{t('verbal.editar')}<span className="sr-only"> «{nombre}»</span></Boton>
+            <Boton ref={botonEditar} onClick={() => abrir()}>{t('verbal.editar')}<span className="sr-only"> «{nombre}»</span></Boton>
             {texto.texto && (
               <Boton onClick={copiar}>{t('verbal.copiar')}<span className="sr-only"> «{nombre}»</span></Boton>
+            )}
+            {iaActiva && (
+              <Boton ref={botonIA} aria-expanded={conIA} onClick={() => (conIA ? cerrarIA() : setConIA(true))}>
+                {t('ia.proponer')}<span className="sr-only"> «{nombre}»</span>
+              </Boton>
             )}
             {texto.editado && (
               <Boton variante="fantasma" onClick={() => { editar(proyecto.id, texto.clave, null); botonEditar.current?.focus(); }}>{t('verbal.restablecer')}</Boton>
             )}
-            <span role="status" className="inline-flex min-h-11 items-center text-exito">{copiado ? t('verbal.copiado') : ''}</span>
+            <span role="status" className="inline-flex min-h-11 items-center text-exito">{copiado ? t('verbal.copiado') : aviso}</span>
           </div>
+          {iaActiva && conIA && (
+            <PanelIA texto={texto} nombre={nombre} alCerrar={(usado) => cerrarIA(usado)} editarCon={(propuesta) => abrir(propuesta)} />
+          )}
         </>
       )}
 

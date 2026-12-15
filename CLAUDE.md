@@ -3,7 +3,7 @@
 App web estática en español que convierte las respuestas de un emprendedor en un kit de identidad de marca.
 El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el código y qué se decidió.
 
-**Estado:** Fase 1 (cuestionario y diagnóstico) y Fase 2 (color, tipografía, voz, kit y exportaciones) terminadas. Fase 3 (opcionales) en curso: bloques 1 (biblioteca, respaldo y comparación), 2 (enlace para el cliente) y 3 (calibración) terminados; sigue el bloque 4 (IA).
+**Estado:** Fase 1 (cuestionario y diagnóstico) y Fase 2 (color, tipografía, voz, kit y exportaciones) terminadas. Fase 3 (opcionales) en curso: bloques 1 (biblioteca, respaldo y comparación), 2 (enlace para el cliente), 3 (calibración) y 4 (IA opcional) terminados; falta el cierre de la fase.
 
 ## Comandos
 
@@ -15,7 +15,7 @@ El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el 
 | `npm run typecheck` | TypeScript estricto sin emitir. |
 | `npm run build` | Typecheck + build de producción en `dist/` (incluye `sw.js` para uso sin conexión). |
 | `npm run preview` | Sirve `dist/` en http://localhost:4173 |
-| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual y recorre la biblioteca (buscar, duplicar, etiquetar, archivar, comparar, respaldar y restaurar). Antes de apagar el servidor prueba el enlace para el cliente: un segundo navegador con pantalla de celular abre la invitación, autoriza, responde y devuelve el enlace, y el consultor lo recibe y resuelve el conflicto. Al final recorre la calibración: un valor fuera de rango, uno válido con la vista previa marcando el cambio, exportar, volver, importar desde Proyectos, recargar y volver todo. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
+| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual y recorre la biblioteca (buscar, duplicar, etiquetar, archivar, comparar, respaldar y restaurar). Antes de apagar el servidor prueba el enlace para el cliente: un segundo navegador con pantalla de celular abre la invitación, autoriza, responde y devuelve el enlace, y el consultor lo recibe y resuelve el conflicto. Antes de apagarlo prueba también la IA con clave contra la API de Anthropic simulada en el navegador (`page.route`): aviso del primer pedido, error de clave, propuestas revisadas y lo que manda el SDK. Al final recorre la calibración: un valor fuera de rango, uno válido con la vista previa marcando el cambio, exportar, volver, importar desde Proyectos, recargar y volver todo; y la IA sin red: con clave avisa que no hay conexión, y copiar y pegar revisa la respuesta pegada. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
 | `npm run efectos` | Regenera `docs/efectos-calibrables.md` desde `questions.json`. |
 | `node scripts/generarCargadores.mjs` | Regenera `src/features/typography/cargadores.ts` (CSS de cada fuente) y `src/features/export/pdf/archivosWoff.ts` (WOFF para el PDF) desde `src/data/fonts.json`. Correrlo al agregar una fuente o un peso; falla si falta un archivo. |
 
@@ -24,9 +24,10 @@ El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el 
 Vite 8, React 19, TypeScript 7 estricto, Tailwind CSS 4 (tokens en CSS), Zustand 5 con `persist` en IndexedDB (localStorage de respaldo),
 React Router 8 con `HashRouter`, culori 4 (color en OKLab/OKLCH y contraste WCAG), Inter y las 26 fuentes de marca por Fontsource
 (paquetes estáticos, licencia OFL), html-to-image (PNG del brand board), @react-pdf/renderer (manual, brief y board en PDF), uqr 0.1.3 (código QR en SVG, MIT, sin dependencias),
+@anthropic-ai/sdk 1.21.0 (SDK oficial de Anthropic, Apache-2.0; solo para la IA opcional, se carga al primer pedido),
 Vitest 5 y Playwright.
 Solo para pruebas: pdfjs-dist (lee el texto de los PDF generados) y @terrazzo/parser (valida los tokens DTCG).
-Sin servicios pagos ni cuentas. Todo corre en el navegador.
+Sin servicios pagos ni cuentas. Todo corre en el navegador. La única excepción es opcional y está apagada por defecto: la IA con la clave de Anthropic de la persona, que paga ella.
 
 Nota de TS 7: para revisar un archivo suelto con `tsc` hace falta `--ignoreConfig`.
 
@@ -43,6 +44,7 @@ src/
     voice.json · conjugaciones.json  Plantillas de voz (plataforma, eslóganes, textos) y verbos por trato
     kit.json            Nueve ideales de Wheeler, umbrales del tipo de logo, prompts, indicadores por señal de éxito, enlace de la SIC
     calibracion.json    Los 41 valores calibrables (valor inicial, rango, paso, origen brief/app) y qué preguntas tienen efectos calibrables
+    ia.json             IA opcional: modelos, esfuerzo, textos que se pueden pedir y sus largos, instrucciones del sistema, palabras de cada trato y promesas vigiladas
     knowledge/marcos.json  Marcos teóricos citados y principios
   engine/               Lógica pura, sin React, con pruebas
     personality.ts      Motor de personalidad (Aaker + pasión) y arquetipos (Mark y Pearson)
@@ -59,6 +61,7 @@ src/
     typography.ts       Tres pares tipográficos, escala modular 1.25 y frase de prueba
     voice.ts            Perfil de voz, conjugación por trato, plataforma verbal, eslóganes y textos de ejemplo
     calibracion.ts      Catálogo calibrable (valores, coordenadas del mapa y efectos), validación y resolver(): lo que leen los motores
+    ia.ts               IA opcional: arma el pedido de un texto, lee la respuesta y revisa cada propuesta (trato, largo, cifras, promesas)
     kit.ts              Índice de solidez, próximos pasos, indicadores, brief de logo, prompts y tokens (CSS, Tailwind 4 y 3, DTCG, Canva)
   i18n/es.json          Todos los textos de la interfaz; los que hablan a la persona llevan { tu, usted }
   store/                Zustand (proyectos, ajustes), almacenamiento (IndexedDB con migración desde localStorage), importar/exportar
@@ -70,6 +73,7 @@ src/
     questionnaire/      Cuestionario, entradas por tipo de pregunta, pares visuales SVG, selector de color, vista previa
     studio/             Panel de puntajes en vivo (modo Estudio), con el enlace a la calibración
     calibracion/        Pantalla de calibración (/calibracion) y calibrar.ts (lógica pura: leer números, formato, cambios por grupo, antes/después)
+    ia/                 IA opcional: clave.ts (la clave, aparte del store), cliente.ts (llamada con el SDK), PanelIA (propuestas junto a la plantilla), AjustesIA
     diagnosis/          Radar SVG, personaje de fondo, prisma de Kapferer (datos puros en prismaDatos.ts, también los usa el manual), tensiones, pendientes
     color-lab/          Laboratorio de color: mapa, propuestas, detalle editable, contraste, daltonismo, bocetos SVG y comparador
     typography/         Tipografía y voz: pares con vista previa, escala, reglas, perfil de voz, textos editables; cargadores de fuentes
@@ -324,3 +328,28 @@ Cuatro bloques, en este orden: 1) biblioteca y respaldo, 2) enlace para el clien
   o desde «Importar» en Proyectos, que lleva a la pantalla para confirmar; reemplaza la calibración actual. Claves desconocidas o valores
   fuera de rango se descartan y se cuentan. El respaldo completo incluye la calibración si hay una; al restaurar, entra solo si aquí no hay
   ninguna (como los ajustes).
+
+## IA opcional (bloque 4 de la Fase 3)
+
+- **Apagada por defecto** (`ajustes.ia`, en el store y en el respaldo: `activa`, `modo` clave o copiar, `modelo` opus o haiku, `avisoAceptado`).
+  Encendida, cada texto de la plataforma, los cinco eslóganes y los textos de ejemplo tienen «Proponer con IA» (los prompts del logo no).
+- **La clave** vive solo en este navegador, en su propia entrada de localStorage (`brujula-de-marca:clave-anthropic`), fuera del store: nunca va en
+  el respaldo, en un proyecto exportado ni en los enlaces del cliente (`tests/ia.test.ts` lo comprueba). En Ajustes se ve solo «termina en …abcd».
+- **Llamada:** SDK oficial desde el navegador (`dangerouslyAllowBrowser`, `maxRetries: 1`), `beta.messages.create` con salida estructurada
+  (JSON `{ "opciones": [...] }`) y esfuerzo `medium` explícito. Claude Opus 5.5 por defecto, con **respaldo automático en el servidor**
+  (`fallbacks: "default"`, beta `server-side-fallback-2026-07-01`): si el modelo declina el pedido, la API lo pasa a otro modelo en la misma llamada.
+  Claude Haiku 5.5 no tiene ese respaldo. Los errores se clasifican por la clase del SDK (clave, permiso, saldo, límite, saturado, red, rechazo…).
+  El SDK 1.x manda la clave como `Authorization: Bearer`. El fragmento del SDK (~450 KB, ~94 KB comprimido) no entra en la precarga sin
+  conexión; el service worker lo guarda en el primer uso. Si no se puede descargar, el pedido termina con el error de red.
+- **Sin clave:** «Copiar el pedido» (sistema + datos en un solo texto) y pegar la respuesta. Se acepta JSON, una lista JSON, bloques ```json
+  o una opción por línea (sin viñetas ni números); máximo 8.
+- **Qué se envía:** nombre, sector, los datos que usan las plantillas de voz, valores de B5 con su frase, las dos dimensiones más altas, los
+  arquetipos, trato, registro, rasgos, palabras sí/no, el eslogan elegido y la versión de plantilla. Nada de fotos, colores ni datos de contacto.
+  Antes del primer pedido se muestra el aviso (con la nota de revisar que la autorización del cliente cubra compartir con un tercero).
+- **Revisión antes de mostrar** (`revisarPropuesta`): largo (eslogan ≤ 5 palabras, bio ≤ 150 caracteres, pitch ≤ 35 s, el resto según `ia.json`),
+  trato (palabras de otro trato que no caben en el de la marca; en vos valen «te», «tu» y «leerte»), cifras que no están en las respuestas y
+  promesas de la lista (`garantizado`, `el mejor`, `100 %`…) que la persona no escribió. Una prueba pasa las plantillas de la app (15 proyectos
+  × 3 tratos × 13 textos) por la misma revisión de trato.
+- **Pantalla:** la versión de plantilla siempre al lado. «Usar este texto» solo aparece si la propuesta pasa la revisión; «Editar antes de usar»
+  abre el editor con ella. Solo se guarda lo que la persona acepta (`textosEditados`), y «Volver al texto sugerido» recupera la plantilla.
+

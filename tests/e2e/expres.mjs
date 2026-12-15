@@ -375,6 +375,80 @@ async function principal() {
   if ((await main.locator('textarea').first().inputValue()) !== 'Que cada taza cuente la historia de la finca.') throw new Error('B1 no quedó con la respuesta del cliente');
   ok('Consultor: el enlace de vuelta muestra el conflicto, guarda la respuesta del cliente y la marca «Del cliente»');
 
+  // 5c. IA opcional con clave (Fase 3), todavía con servidor: la API de Anthropic se simula en el navegador y se revisa
+  // lo que manda el SDK (modelo, respaldo automático, clave y que el pedido no lleve colores ni fotos).
+  const irAVoz = async () => {
+    // Con los enlaces de la app (no page.goto): recargar justo después de un cambio puede ganarle al guardado en IndexedDB.
+    await page.getByRole('link', { name: 'Proyectos', exact: true }).click();
+    await main.getByRole('link', { name: /Café La Montaña/ }).first().click();
+    await page.getByRole('link', { name: /Tipografía y voz/ }).first().click();
+    await main.getByRole('heading', { level: 1, name: 'Tipografía y voz' }).waitFor();
+  };
+  const textoDe = (nombre) => main.locator('li').filter({ has: page.getByRole('heading', { name: nombre }) });
+  await irAVoz();
+  if (await main.getByRole('button', { name: /^Proponer con IA/ }).count()) throw new Error('La IA debe venir apagada');
+  const modeloIA = JSON.parse(readFileSync(new URL('../../src/data/ia.json', import.meta.url))).modelos[0];
+  const llamadasIA = [];
+  const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, OPTIONS' };
+  await page.route('https://api.anthropic.com/**', async (route) => {
+    const r = route.request();
+    if (r.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
+    llamadasIA.push({ headers: await r.allHeaders(), cuerpo: r.postDataJSON() });
+    if (llamadasIA.length === 1) {
+      return route.fulfill({ status: 401, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify({ type: 'error', error: { type: 'authentication_error', message: 'invalid x-api-key' } }) });
+    }
+    const texto = JSON.stringify({ opciones: ['Que cada taza cuente la finca.', 'Café honesto, de la finca a tu mesa.', 'Café de la finca para quienes lo saborean despacio.'] });
+    return route.fulfill({ status: 200, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify({
+      id: 'msg_prueba', type: 'message', role: 'assistant', model: modeloIA.modelo, content: [{ type: 'text', text: texto }],
+      stop_reason: 'end_turn', stop_sequence: null, usage: { input_tokens: 10, output_tokens: 10 },
+    }) });
+  });
+  await page.getByRole('link', { name: 'Ajustes', exact: true }).click();
+  await main.getByLabel('Proponer textos con IA').check();
+  if (!(await main.getByLabel(/^Con mi clave de Anthropic/).isChecked())) throw new Error('Por defecto se pide con la clave propia');
+  await main.getByRole('button', { name: 'Guardar la clave' }).click();
+  await main.getByText(/^Escrib[ea] la clave antes de guardarla\.$/).waitFor(); // Ajustes usa el trato de la app, no el del proyecto
+  await main.getByLabel('Clave de la API de Anthropic').fill('  sk-ant-prueba-e2e-9876 ');
+  await main.getByRole('button', { name: 'Guardar la clave' }).click();
+  await main.getByText('Clave guardada en este navegador: termina en …9876').waitFor();
+  await main.getByText(/respaldo automático está activo/).waitFor();
+  await main.locator('[data-ajustes-ia]').screenshot({ path: `${capturas}18-ajustes-ia.png` });
+  await irAVoz();
+  const proposito = textoDe('Propósito');
+  await proposito.getByRole('button', { name: 'Proponer con IA «Propósito»' }).click();
+  const panelP = proposito.locator('[data-panel-ia]');
+  await panelP.getByText('Antes del primer pedido').waitFor();
+  await panelP.getByText(/No se envían fotos, colores ni datos de contacto/).waitFor();
+  await panelP.getByRole('button', { name: 'Entendido, continuar' }).click();
+  await panelP.getByText('Cada pedido se cobra en su cuenta de Anthropic.').waitFor();
+  await panelP.getByRole('button', { name: `Pedir propuestas a ${modeloIA.nombre}` }).click();
+  await panelP.getByText('Anthropic no reconoce la clave. Revise en Ajustes que esté bien copiada.').waitFor();
+  await panelP.getByRole('button', { name: `Pedir propuestas a ${modeloIA.nombre}` }).click();
+  await panelP.getByText(`Propuestas de ${modeloIA.nombre}`).waitFor();
+  const conClave = panelP.locator('[data-propuesta]');
+  if (await conClave.count() !== 3) throw new Error('Deben llegar tres propuestas de la API');
+  // Con trato vos, «a tu mesa» es voseo válido: las tres pasan la revisión.
+  const revisadasClave = await conClave.evaluateAll((ns) => ns.map((n) => n.getAttribute('data-revisada')).join(','));
+  if (revisadasClave !== 'si,si,si') throw new Error(`Las propuestas de la API debían pasar la revisión: ${revisadasClave} · ${await panelP.textContent()}`);
+  if (llamadasIA.length !== 2) throw new Error(`Se esperaban dos llamadas a la API (sin reintentos en el 401): ${llamadasIA.length}`);
+  const ultima = llamadasIA.at(-1);
+  // El SDK 1.x manda la clave como «Authorization: Bearer …» (antes iba en x-api-key); vale cualquiera de las dos.
+  const claveEnviada = ultima.headers['x-api-key'] ?? ultima.headers.authorization?.replace(/^Bearer /, '');
+  if (claveEnviada !== 'sk-ant-prueba-e2e-9876') throw new Error(`La clave no llega sin espacios: ${JSON.stringify(Object.keys(ultima.headers))}`);
+  if (!String(ultima.headers['anthropic-beta']).includes('server-side-fallback-2026-07-01')) throw new Error(`Falta la beta del respaldo automático: ${ultima.headers['anthropic-beta']}`);
+  if (ultima.cuerpo.model !== modeloIA.modelo || ultima.cuerpo.fallbacks !== 'default' || ultima.cuerpo.output_config?.format?.type !== 'json_schema') {
+    throw new Error(`Parámetros inesperados: ${JSON.stringify({ model: ultima.cuerpo.model, fallbacks: ultima.cuerpo.fallbacks, output_config: ultima.cuerpo.output_config })}`);
+  }
+  const pedidoIA = JSON.stringify(ultima.cuerpo);
+  if (pedidoIA.includes('sk-ant-')) throw new Error('La clave no debe ir en el cuerpo del pedido');
+  if (!pedidoIA.includes('Café La Montaña') || !/voseo/i.test(pedidoIA)) throw new Error(`El pedido no trae la marca o el trato vos: ${pedidoIA}`);
+  if (/#[0-9A-F]{6}\b|data:/i.test(pedidoIA)) throw new Error('El pedido lleva colores o imágenes');
+  await panelP.getByRole('button', { name: 'Usar este texto (Opción 1)' }).click();
+  await proposito.getByText('Que cada taza cuente la finca.').waitFor();
+  await proposito.getByText('Texto guardado. La versión de plantilla se recupera con «Volver al texto sugerido».').waitFor();
+  await page.unroute('https://api.anthropic.com/**');
+  ok(`IA con clave (API simulada): apagada por defecto, avisa antes del primer pedido, explica el error de clave y el reintento trae tres propuestas revisadas; el pedido usa ${modeloIA.nombre} con el respaldo automático y no lleva colores ni fotos`);
+
   // 6. Sin conexión (criterio 1): se apaga el servidor y la app debe seguir funcionando desde la caché.
   servidor.kill();
   await new Promise((r) => servidor.once('exit', r));
@@ -573,6 +647,66 @@ async function principal() {
   await main.getByText('Todos los valores volvieron a su valor inicial.').waitFor();
   await main.getByText('Con la calibración actual, este proyecto queda igual.').waitFor();
   ok('Calibración: el archivo subido en Proyectos se confirma en su pantalla, queda guardado al recargar y «Volver todo» lo deshace');
+
+  // 10e. IA sin conexión: con clave avisa que no hay red; copiar y pegar funciona igual y la respuesta pegada se revisa.
+  await page.route('https://api.anthropic.com/**', (route) => route.abort('internetdisconnected'));
+  await irAVoz();
+  const bio = textoDe('Bio de Instagram');
+  await bio.getByRole('button', { name: 'Proponer con IA «Bio de Instagram»' }).click();
+  const panel = bio.locator('[data-panel-ia]');
+  if (await panel.getByText('Antes del primer pedido').count()) throw new Error('El aviso solo va antes del primer pedido');
+  await panel.getByRole('button', { name: `Pedir propuestas a ${modeloIA.nombre}` }).click();
+  await panel.getByText('No hubo conexión con Anthropic. Revise la conexión a internet.').waitFor();
+  await page.unroute('https://api.anthropic.com/**');
+  // Esperado: los pedidos cortados a propósito quedan como requestfailed.
+  for (let i = errores.length - 1; i >= 0; i--) if (/^requestfailed: https:\/\/api\.anthropic\.com\//.test(errores[i])) errores.splice(i, 1);
+  ok('IA sin conexión: con clave, el pedido termina con un aviso de conexión (no se queda esperando)');
+  await page.getByRole('link', { name: 'Ajustes', exact: true }).click();
+  await main.getByLabel(/^Copiar el pedido y pegar la respuesta/).check();
+  if (await main.getByLabel('Clave de la API de Anthropic').count()) throw new Error('Con copiar y pegar no se pide la clave');
+  await irAVoz();
+  await bio.getByRole('button', { name: 'Proponer con IA «Bio de Instagram»' }).click();
+  await panel.getByText('Ver el pedido completo').click();
+  const pedidoCopiar = await panel.getByLabel('Pedido para copiar').inputValue();
+  if (!pedidoCopiar.includes('Café La Montaña') || !pedidoCopiar.includes('150')) throw new Error(`El pedido para copiar no trae la marca o el largo:\n${pedidoCopiar}`);
+  await panel.getByRole('button', { name: 'Revisar la respuesta' }).click();
+  await panel.getByText('Pegue primero la respuesta del asistente.').waitFor();
+  const opcionesIA = [
+    'Café de finca, tostado para vos cada semana.',
+    'Escríbenos y te contamos todo del café de la finca.',
+    'Desde hace 37 años, el mejor café de la región.',
+    'Café de finca '.repeat(12).trim(),
+  ];
+  await panel.getByLabel('Respuesta del asistente').fill('```json\n' + JSON.stringify({ opciones: opcionesIA }) + '\n```');
+  await panel.getByRole('button', { name: 'Revisar la respuesta' }).click();
+  await panel.getByText('Versión de plantilla').waitFor();
+  const propuestasIA = panel.locator('[data-propuesta]');
+  if (await propuestasIA.count() !== 4) throw new Error(`Deben leerse cuatro propuestas: ${await propuestasIA.count()}`);
+  const revisadas = await propuestasIA.evaluateAll((ns) => ns.map((n) => n.getAttribute('data-revisada')).join(','));
+  if (revisadas !== 'si,no,no,no') throw new Error(`La revisión no marca bien las propuestas: ${revisadas}`);
+  await propuestasIA.nth(1).getByText('Mezcla el trato: «Escríbenos» no es del trato de la marca (vos).').waitFor();
+  await propuestasIA.nth(2).getByText('Trae una cifra que no está en las respuestas: «37».').waitFor();
+  await propuestasIA.nth(2).getByText('Promete algo que no está en las respuestas: «el mejor».').waitFor();
+  await propuestasIA.nth(3).getByText(/^Tiene \d+ caracteres; el máximo es 150\.$/).waitFor();
+  if (await propuestasIA.nth(1).getByRole('button', { name: /^Usar este texto/ }).count()) throw new Error('Una propuesta con problemas no se puede usar tal cual');
+  await foto('17-ia');
+  await bio.screenshot({ path: `${capturas}17-ia-panel.png` });
+  await propuestasIA.nth(1).getByRole('button', { name: 'Editar antes de usar (Opción 2)' }).click();
+  if ((await bio.getByLabel('Texto de «Bio de Instagram»').inputValue()) !== opcionesIA[1]) throw new Error('«Editar antes de usar» no abre el editor con la propuesta');
+  await bio.getByRole('button', { name: 'Cancelar' }).click();
+  ok('IA con copiar y pegar (sin red): la respuesta pegada se revisa al lado de la plantilla (trato, cifra, promesa y largo) y una con problemas solo se puede editar');
+  await bio.getByRole('button', { name: 'Proponer con IA «Bio de Instagram»' }).click();
+  await panel.getByLabel('Respuesta del asistente').fill(opcionesIA.join('\n'));
+  await panel.getByRole('button', { name: 'Revisar la respuesta' }).click();
+  await panel.getByRole('button', { name: 'Usar este texto (Opción 1)' }).click();
+  await bio.getByText(opcionesIA[0]).waitFor();
+  ok('IA: «Usar este texto» guarda solo la propuesta aceptada, y la plantilla sigue a mano');
+  await page.getByRole('link', { name: 'Ajustes', exact: true }).click();
+  await main.getByLabel(/^Con mi clave de Anthropic/).check();
+  await main.getByRole('button', { name: 'Borrar la clave' }).click();
+  await main.getByLabel('Clave de la API de Anthropic').waitFor();
+  if (await page.evaluate(() => localStorage.getItem('brujula-de-marca:clave-anthropic'))) throw new Error('«Borrar la clave» no la borra');
+  ok('IA: la clave se guarda aparte, solo en este navegador, y se borra desde Ajustes');
 
   // 11. Modo oscuro (captura de control)
   await page.getByRole('button', { name: /Cambiar apariencia/ }).click();

@@ -3,6 +3,7 @@ import { useT } from './contexto';
 import { useApp, type Tema } from '../store/store';
 import { leerLogo } from '../features/questionnaire/imagen';
 import { Aviso, Boton, BotonLink, Titulo } from '../ui/componentes';
+import { AjustesIA } from '../features/ia/AjustesIA';
 
 export function Ajustes() {
   const t = useT();
@@ -81,6 +82,7 @@ export function Ajustes() {
         <p className="mt-1">{calibrados ? t('calibracion.estado', { n: calibrados }) : t('calibracion.sinCambios')}</p>
         <BotonLink to="/calibracion" className="mt-3">{t('ajustes.calibracionAbrir')}</BotonLink>
       </div>
+      <AjustesIA avisar={setMensaje} />
       <p role="status" className="min-h-6 text-exito">{mensaje}</p>
     </div>
   );
