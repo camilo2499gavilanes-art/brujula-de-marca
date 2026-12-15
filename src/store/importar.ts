@@ -212,5 +212,14 @@ function leerAjustes(v: unknown): Partial<Ajustes> | undefined {
   if (typeof v.mostrarPasion === 'boolean') a.mostrarPasion = v.mostrarPasion;
   if (typeof v.consultor === 'string') a.consultor = v.consultor.slice(0, 120);
   if (typeof v.logoConsultor === 'string' && v.logoConsultor.length < 600_000 && LOGO.test(v.logoConsultor)) a.logoConsultor = v.logoConsultor;
+  if (esObjeto(v.ia)) {
+    const ia = v.ia;
+    a.ia = {
+      activa: ia.activa === true,
+      modo: ia.modo === 'copiar' ? 'copiar' : 'clave',
+      modelo: ia.modelo === 'haiku' ? 'haiku' : 'opus',
+      ...(typeof ia.avisoAceptado === 'string' && !Number.isNaN(Date.parse(ia.avisoAceptado)) ? { avisoAceptado: ia.avisoAceptado } : {}),
+    };
+  }
   return Object.keys(a).length ? a : undefined;
 }

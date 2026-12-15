@@ -1,0 +1,256 @@
+{
+  "_nota": "IA opcional (Fase 3, bloque 4). Modelos, pedido a la IA, largos máximos y palabras que se revisan antes de mostrar una propuesta. Los largos de eslogan y bio salen del brief; los demás son valores iniciales de la app.",
+  "modelos": [
+    {
+      "id": "opus",
+      "modelo": "claude-opus-5-5",
+      "nombre": "Claude Opus 5.5",
+      "respaldoAutomatico": true
+    },
+    {
+      "id": "haiku",
+      "modelo": "claude-haiku-5-5",
+      "nombre": "Claude Haiku 5.5",
+      "respaldoAutomatico": false
+    }
+  ],
+  "esfuerzo": "medium",
+  "maxTokens": 8000,
+  "opciones": 3,
+  "maxOpcionesLeidas": 8,
+  "textos": {
+    "proposito": {
+      "nombre": "Propósito",
+      "pide": "El propósito de la marca: por qué existe, más allá de vender. Una o dos frases.",
+      "maxCaracteres": 300
+    },
+    "mision": {
+      "nombre": "Misión",
+      "pide": "La misión: qué hace la marca, para quién y con qué beneficio. Una o dos frases.",
+      "maxCaracteres": 300
+    },
+    "promesa": {
+      "nombre": "Promesa",
+      "pide": "La promesa de marca: lo que el cliente puede esperar siempre. Una frase.",
+      "maxCaracteres": 200
+    },
+    "posicionamiento": {
+      "nombre": "Posicionamiento",
+      "pide": "La declaración de posicionamiento: para quién es, en qué categoría compite, qué la hace distinta y por qué creerle.",
+      "maxCaracteres": 450
+    },
+    "unicidad": {
+      "nombre": "Frase de unicidad",
+      "pide": "La frase de unicidad: lo que solo esta marca puede decir frente a su competencia. Una frase.",
+      "maxCaracteres": 250
+    },
+    "pitch": {
+      "nombre": "Pitch de 30 segundos",
+      "pide": "Un pitch hablado de unos 30 segundos (unas 75 palabras) para presentar la marca.",
+      "maxSegundos": 35
+    },
+    "eslogan": {
+      "nombre": "Eslogan",
+      "pide": "Un eslogan de 5 palabras o menos, fácil de recordar. Cada opción distinta de las demás.",
+      "maxPalabras": 5,
+      "opciones": 5
+    },
+    "bio": {
+      "nombre": "Bio de Instagram",
+      "pide": "La bio de Instagram: de 150 caracteres o menos, con lo que hace la marca y una invitación.",
+      "maxCaracteres": 150
+    },
+    "whatsapp": {
+      "nombre": "Saludo de WhatsApp",
+      "pide": "El saludo automático de WhatsApp Business: corto y cálido, con una invitación a escribir.",
+      "maxCaracteres": 400
+    },
+    "queja": {
+      "nombre": "Respuesta a una queja",
+      "pide": "Una respuesta modelo a un cliente que se queja: reconoce el problema, ofrece una solución y deja un canal abierto, sin culpar al cliente.",
+      "maxCaracteres": 600
+    },
+    "lanzamiento": {
+      "nombre": "Post de lanzamiento",
+      "pide": "El texto de una publicación en redes para anunciar la marca.",
+      "maxCaracteres": 600
+    },
+    "firma": {
+      "nombre": "Firma de correo",
+      "pide": "La firma de correo: el nombre de la marca y el eslogan o una línea corta. Sin datos de contacto.",
+      "maxCaracteres": 200
+    }
+  },
+  "sistema": [
+    "Eres redactor de marca para emprendimientos en Colombia. Escribes en español, con frases cortas y concretas, para personas reales.",
+    "Usa solo los datos de la marca que se te dan. No inventes cifras, años, premios, certificaciones, clientes, ingredientes, ubicaciones ni garantías; si un dato falta, escribe sin él.",
+    "No prometas resultados absolutos («el mejor», «garantizado», «número uno»).",
+    "Dirígete a quien lee con el trato indicado (tú, usted o vos) y no lo mezcles.",
+    "Respeta el largo máximo de cada texto.",
+    "Responde solo con JSON, con esta forma: {\"opciones\": [\"…\", \"…\"]}."
+  ],
+  "tratos": {
+    "tu": "tú (quieres, tienes, escríbenos)",
+    "usted": "usted (quiere, tiene, escríbanos)",
+    "vos": "vos, con voseo (querés, tenés, escribinos)"
+  },
+  "registros": {
+    "formal": "formal",
+    "neutro": "equilibrado, ni muy formal ni muy casual",
+    "casual": "casual y cercano"
+  },
+  "etiquetas": {
+    "texto": "Texto que necesito",
+    "opciones": "Opciones",
+    "distintas": "distintas entre sí",
+    "largo": "Largo máximo",
+    "caracteres": "{n} caracteres",
+    "palabras": "{n} palabras",
+    "segundos": "{n} segundos hablados (unas {palabras} palabras)",
+    "trato": "Trato",
+    "registro": "Registro",
+    "marca": "Marca",
+    "sector": "Sector",
+    "datos": "Datos que dio el emprendedor",
+    "valores": "Valores",
+    "personalidad": "Personalidad más marcada",
+    "personajes": "Personajes de fondo",
+    "principal": "principal",
+    "secundario": "secundario",
+    "rasgos": "Rasgos de la voz",
+    "palabrasSi": "Palabras que sí usa",
+    "palabrasNo": "Palabras que nunca usa",
+    "eslogan": "Eslogan elegido",
+    "plantilla": "Versión de plantilla, como punto de partida (se puede mejorar)",
+    "sinNombre": "(sin nombre todavía)"
+  },
+  "datos": {
+    "proposito": "Propósito",
+    "necesidad": "Necesidad que resuelve",
+    "extranarian": "Lo que extrañarían si no existiera",
+    "publico": "Público",
+    "beneficio": "Beneficio principal",
+    "alternativa": "Competencia o alternativas",
+    "categoria": "Categoría",
+    "diferencia": "Lo que la hace distinta",
+    "pruebas": "Pruebas de lo que dice"
+  },
+  "marcasTrato": {
+    "tu": [
+      "tú",
+      "ti",
+      "contigo",
+      "te",
+      "tu",
+      "tus",
+      "quieres",
+      "tienes",
+      "puedes",
+      "eres",
+      "sabes",
+      "buscas",
+      "necesitas",
+      "mereces",
+      "escribes",
+      "estás",
+      "escríbenos",
+      "cuéntanos",
+      "visítanos",
+      "síguenos",
+      "déjanos",
+      "llámanos",
+      "únete",
+      "atrévete",
+      "ayudarte",
+      "atenderte",
+      "contarte",
+      "esperarte",
+      "acompañarte",
+      "leerte"
+    ],
+    "usted": [
+      "usted",
+      "escríbanos",
+      "cuéntenos",
+      "visítenos",
+      "síganos",
+      "déjenos",
+      "llámenos",
+      "únase",
+      "atrévase",
+      "ayudarle",
+      "atenderle",
+      "contarle",
+      "esperarle",
+      "acompañarle",
+      "leerle"
+    ],
+    "vos": [
+      "vos",
+      "te",
+      "tu",
+      "tus",
+      "sos",
+      "querés",
+      "tenés",
+      "podés",
+      "sabés",
+      "buscás",
+      "necesitás",
+      "merecés",
+      "escribís",
+      "estás",
+      "escribinos",
+      "contanos",
+      "visitanos",
+      "seguinos",
+      "dejanos",
+      "llamanos",
+      "unite",
+      "atrevete",
+      "mirá",
+      "vení",
+      "descubrí",
+      "conocé",
+      "contá",
+      "ayudarte",
+      "atenderte",
+      "contarte",
+      "esperarte",
+      "acompañarte",
+      "leerte"
+    ]
+  },
+  "promesas": [
+    "garantizado",
+    "garantizada",
+    "garantizados",
+    "garantizadas",
+    "garantizamos",
+    "garantía",
+    "el mejor",
+    "la mejor",
+    "los mejores",
+    "las mejores",
+    "número uno",
+    "número 1",
+    "n.º 1",
+    "líder",
+    "líderes",
+    "certificado",
+    "certificada",
+    "certificados",
+    "certificadas",
+    "premiado",
+    "premiada",
+    "galardonado",
+    "galardonada",
+    "científicamente",
+    "clínicamente",
+    "comprobado",
+    "comprobada",
+    "sin riesgo",
+    "100 %",
+    "100%"
+  ]
+}

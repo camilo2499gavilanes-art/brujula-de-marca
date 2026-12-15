@@ -18,7 +18,22 @@ export interface Ajustes {
   logoConsultor?: string;
   /** Fecha del último respaldo completo descargado (ISO). */
   ultimoRespaldo?: string;
+  /** IA opcional (Fase 3). La clave NO va aquí: vive aparte en este navegador (features/ia/clave.ts). */
+  ia?: AjustesIA;
 }
+
+export interface AjustesIA {
+  activa: boolean;
+  /** Con la clave propia de Anthropic o copiando el pedido y pegando la respuesta. */
+  modo: 'clave' | 'copiar';
+  modelo: 'opus' | 'haiku';
+  /** Fecha en que la persona leyó el aviso de privacidad (ISO). */
+  avisoAceptado?: string;
+}
+
+export const IA_INICIAL: AjustesIA = { activa: false, modo: 'clave', modelo: 'opus' };
+/** Los ajustes guardados antes del bloque 4 no traen `ia`: se completan con los valores iniciales (apagada). */
+export const iaDe = (a: Pick<Ajustes, 'ia'>): AjustesIA => ({ ...IA_INICIAL, ...a.ia });
 
 /** Qué pasó al restaurar un respaldo. */
 export interface ResumenRestauracion { agregados: number; actualizados: number; sinCambios: number; ajustesRestaurados: boolean; calibracionRestaurada?: boolean }
