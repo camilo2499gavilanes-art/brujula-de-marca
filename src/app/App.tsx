@@ -4,6 +4,7 @@ import { NoEncontrado, ProyectoLayout } from './ProyectoLayout';
 import { Ajustes } from './Ajustes';
 import { Inicio } from '../features/projects/Inicio';
 import { Configuracion } from '../features/projects/Configuracion';
+import { Comparar } from '../features/projects/Comparar';
 import { Cuestionario, IrAPrimeraPendiente } from '../features/questionnaire/Cuestionario';
 import { Diagnostico } from '../features/diagnosis/Diagnostico';
 import { Exportar } from '../features/export/Exportar';
@@ -20,6 +21,7 @@ export function App() {
           <Route index element={<Inicio />} />
           <Route path="nuevo" element={<Configuracion />} />
           <Route path="ajustes" element={<Ajustes />} />
+          <Route path="comparar" element={<Comparar />} />
           <Route path="p/:id" element={<ProyectoLayout />}>
             <Route index element={<Navigate to="preguntas" replace />} />
             <Route path="configuracion" element={<Configuracion />} />

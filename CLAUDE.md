@@ -3,7 +3,7 @@
 App web estática en español que convierte las respuestas de un emprendedor en un kit de identidad de marca.
 El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el código y qué se decidió.
 
-**Estado:** Fase 1 (cuestionario y diagnóstico) y Fase 2 (color, tipografía, voz, kit y exportaciones) terminadas. Fase 3 (opcionales) sin plan todavía.
+**Estado:** Fase 1 (cuestionario y diagnóstico) y Fase 2 (color, tipografía, voz, kit y exportaciones) terminadas. Fase 3 (opcionales) en curso: bloque 1 (biblioteca, respaldo y comparación) terminado; sigue el bloque 2 (enlace para el cliente).
 
 ## Comandos
 
@@ -15,13 +15,13 @@ El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el 
 | `npm run typecheck` | TypeScript estricto sin emitir. |
 | `npm run build` | Typecheck + build de producción en `dist/` (incluye `sw.js` para uso sin conexión). |
 | `npm run preview` | Sirve `dist/` en http://localhost:4173 |
-| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
+| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual y recorre la biblioteca (buscar, duplicar, etiquetar, archivar, comparar, respaldar y restaurar). Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
 | `npm run efectos` | Regenera `docs/efectos-calibrables.md` desde `questions.json`. |
 | `node scripts/generarCargadores.mjs` | Regenera `src/features/typography/cargadores.ts` (CSS de cada fuente) y `src/features/export/pdf/archivosWoff.ts` (WOFF para el PDF) desde `src/data/fonts.json`. Correrlo al agregar una fuente o un peso; falla si falta un archivo. |
 
 ## Pila
 
-Vite 8, React 19, TypeScript 7 estricto, Tailwind CSS 4 (tokens en CSS), Zustand 5 con `persist` en localStorage,
+Vite 8, React 19, TypeScript 7 estricto, Tailwind CSS 4 (tokens en CSS), Zustand 5 con `persist` en IndexedDB (localStorage de respaldo),
 React Router 8 con `HashRouter`, culori 4 (color en OKLab/OKLCH y contraste WCAG), Inter y las 26 fuentes de marca por Fontsource
 (paquetes estáticos, licencia OFL), html-to-image (PNG del brand board), @react-pdf/renderer (manual, brief y board en PDF), Vitest 5 y Playwright.
 Solo para pruebas: pdfjs-dist (lee el texto de los PDF generados) y @terrazzo/parser (valida los tokens DTCG).
@@ -58,10 +58,12 @@ src/
     voice.ts            Perfil de voz, conjugación por trato, plataforma verbal, eslóganes y textos de ejemplo
     kit.ts              Índice de solidez, próximos pasos, indicadores, brief de logo, prompts y tokens (CSS, Tailwind 4 y 3, DTCG, Canva)
   i18n/es.json          Todos los textos de la interfaz; los que hablan a la persona llevan { tu, usted }
-  store/                Zustand (proyectos, ajustes), guardado seguro, importar/exportar JSON, useAnalisis
+  store/                Zustand (proyectos, ajustes), almacenamiento (IndexedDB con migración desde localStorage), importar/exportar
+                        JSON de un proyecto o del respaldo completo, useAnalisis
   app/                  App (rutas), Layout, ProyectoLayout (pasos), Ajustes (incluye el logo del consultor)
   features/
-    projects/           Inicio (lista, importar, exportar, eliminar) y Configuración
+    projects/           Inicio (la biblioteca), biblioteca.ts (lógica pura: filtros, estado, tamaño, paletas parecidas, datos para comparar),
+                        Comparar y RadarComparado (2 o 3 marcas lado a lado), Configuración
     questionnaire/      Cuestionario, entradas por tipo de pregunta, pares visuales SVG, selector de color, vista previa
     studio/             Panel de puntajes en vivo (modo Estudio)
     diagnosis/          Radar SVG, personaje de fondo, prisma de Kapferer (datos puros en prismaDatos.ts, también los usa el manual), tensiones, pendientes
@@ -232,3 +234,40 @@ y a convertir cada fuente a base64. Se carga solo al exportar (un fragmento apar
 - **Descargas:** la URL temporal del archivo se libera a los 40 s, porque Safari en iPhone pregunta antes de descargar.
 - **Pruebas:** `tests/pdf.test.ts` genera los PDF en Node y revisa páginas, secciones, marcas, pie y el respaldo a Helvetica;
   el e2e repite las descargas en el navegador, con y sin conexión. Los PDF también se revisaron con PDFium y qpdf.
+
+## Decisiones aprobadas (plan de la Fase 3)
+
+Cuatro bloques, en este orden: 1) biblioteca y respaldo, 2) enlace para el cliente, 3) calibración, 4) IA. Respuestas a las dudas del plan:
+
+1. **IA:** clave propia de Anthropic (llamada directa desde el navegador; la clave queda solo en ese navegador y nunca va en el JSON;
+   Claude Opus 5.5 por defecto y Claude Haiku 5.5 a elección en Ajustes) **y**, sin clave, la ruta de copiar el pedido y pegar la respuesta.
+   Apagada por defecto, con aviso antes del primer uso. Siempre muestra al lado la versión de plantilla y solo guarda lo que la persona acepta.
+   Antes de mostrar un texto revisa el trato, los largos (eslogan de 5 palabras o menos, bio de 150 caracteres) y que no invente cifras ni promesas.
+2. **Enlace del cliente:** sin servidor. Los datos viajan después del # (no llegan al servidor). El cliente devuelve sus respuestas con un enlace
+   comprimido por WhatsApp; si queda muy largo, como archivo. Las fotos viajan solo como sus colores. Al final el cliente ve un agradecimiento,
+   no el diagnóstico. Al abrir el enlace, las respuestas entran al proyecto marcadas como del cliente y se pregunta antes de reemplazar.
+3. **Calibración:** global para toda la biblioteca, exportable e importable en JSON, con «volver al valor del brief» por cada valor.
+   No se calibran el 4.5:1 de WCAG ni los HEX de las 14 familias. Con los valores del brief, los resultados deben ser idénticos a los de hoy.
+4. **Biblioteca:** búsqueda, filtros, duplicar, archivar, respaldo completo, comparación de 2 o 3 marcas y alerta si dos marcas del mismo
+   sector quedan con paletas casi iguales (ΔE OK < 0.10).
+
+## Biblioteca y respaldo (bloque 1 de la Fase 3)
+
+- **Almacenamiento:** IndexedDB (base `brujula-de-marca`, almacén `estado`), porque un proyecto con fotos llega a ~55 KB y localStorage
+  se llena con pocas decenas. Al leer, lo que haya en localStorage se pasa a IndexedDB y se borra de localStorage; si IndexedDB falla,
+  se guarda en localStorage y, si los dos fallan, aparece el aviso de guardado no disponible. localStorage, si tiene algo, siempre es
+  lo más reciente. Nada se escribe antes de terminar la lectura, y `Layout` no muestra pantallas hasta entonces (`useHidratado`).
+- **Etiqueta** (`etiqueta`, máx. 60 caracteres): solo para la biblioteca, nunca en el kit ni en los PDF. Duplicar e importar un proyecto
+  que ya existe ya no cambian el nombre de la marca (antes quedaba «X (importado)» en el board y el manual): ponen una etiqueta
+  («Copia», «Copia 2»…, «Copia importada»).
+- **Archivar** (`archivado: true`): sale de la lista y de la alerta de parecidos; no se borra y va en el respaldo.
+- **Estado:** «Cuestionario completo» cuando el avance llega al total (cuenta «Aún no lo sé», como en el cuestionario); si no, «En curso».
+- **Buscar:** sin tildes ni mayúsculas, en nombre, etiqueta y nombre del sector; cada palabra tiene que aparecer. Orden por última edición,
+  creación o nombre (reglas del español: Árbol, Nube, Ñapa).
+- **Paletas parecidas:** principal de la propuesta activa a ΔE OK < 0.10, mismo sector, nombres distintos (las copias de una marca son
+  la misma marca y cuentan una vez). La comparación repite el aviso con la misma regla de nombres, sin pedir el mismo sector.
+- **Respaldo:** un JSON (`tipo: "respaldo"`) con todos los proyectos y los ajustes. Se restaura por el mismo «Importar»: agrega los que
+  faltan, reemplaza solo si el del archivo es más nuevo (`actualizado`), nunca borra; los ajustes entran solo si los actuales no tienen
+  nombre ni logo de consultor. Un proyecto dañado se descarta y se cuenta. Se guarda la fecha del último respaldo.
+- **Comparar** (`/comparar?ids=a,b,c`): todo sale de `analizar`, como el kit. El radar distingue cada marca por color, tipo de línea y forma
+  del punto, y los valores van en una tabla.

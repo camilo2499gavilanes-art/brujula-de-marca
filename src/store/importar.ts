@@ -2,6 +2,7 @@
 import { VERSION_ESQUEMA, type ClaveTexto, type Duracion, type EdicionPropuesta, type Estrategia, type Modo, type ProyectoGuardado, type PuntoMapa, type Respuesta, type Rol } from '../types';
 import { normalizarHex } from '../engine/colorUtil';
 import { fuentePorNombre } from '../data';
+import type { Ajustes, Tema } from './store';
 
 export const APP_ID = 'brujula-de-marca';
 
@@ -23,6 +24,11 @@ export function serializarProyecto(p: ProyectoGuardado, ahora = new Date()): str
 export function leerProyecto(texto: string, ahora = new Date()): ResultadoImportacion {
   let datos: unknown;
   try { datos = JSON.parse(texto); } catch { return { ok: false, error: 'noJson' }; }
+  return validarProyecto(datos, ahora);
+}
+
+/** Valida un proyecto ya leído como JSON (suelto o dentro de un respaldo). */
+export function validarProyecto(datos: unknown, ahora = new Date()): ResultadoImportacion {
   if (!esObjeto(datos) || typeof datos.id !== 'string' || !esObjeto(datos.respuestas) || typeof datos.versionEsquema !== 'number') {
     return { ok: false, error: 'noProyecto' };
   }
@@ -55,6 +61,8 @@ export function leerProyecto(texto: string, ahora = new Date()): ResultadoImport
     ...(leerTipografia(datos.tipografiaElegida) ? { tipografiaElegida: leerTipografia(datos.tipografiaElegida) } : {}),
     ...(leerTextos(datos.textosEditados) ? { textosEditados: leerTextos(datos.textosEditados) } : {}),
     ...(numero(datos.esloganElegido, 0, 4) !== null ? { esloganElegido: Math.floor(numero(datos.esloganElegido, 0, 4)!) } : {}),
+    ...(limpiarEtiqueta(datos.etiqueta) ? { etiqueta: limpiarEtiqueta(datos.etiqueta) } : {}),
+    ...(datos.archivado === true ? { archivado: true as const } : {}),
     creado: typeof datos.creado === 'string' ? datos.creado : iso,
     actualizado: typeof datos.actualizado === 'string' ? datos.actualizado : iso,
   };
@@ -107,4 +115,70 @@ function leerTextos(v: unknown): Partial<Record<ClaveTexto, string>> | undefined
 export function nombreArchivo(p: Pick<ProyectoGuardado, 'nombre'>, ahora = new Date()): string {
   const base = (p.nombre || 'marca').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'marca';
   return `brujula-${base}-${ahora.toISOString().slice(0, 10)}.json`;
+}
+
+// ───────── Fase 3: etiqueta y respaldo completo ─────────
+
+export const MAX_ETIQUETA = 60;
+
+/** Etiqueta de la biblioteca: recortada y con un máximo; vacía no cuenta. */
+export function limpiarEtiqueta(v: unknown): string | undefined {
+  if (typeof v !== 'string') return undefined;
+  const e = v.trim().slice(0, MAX_ETIQUETA).trim();
+  return e || undefined;
+}
+
+export interface ArchivoRespaldo {
+  app: typeof APP_ID;
+  tipo: 'respaldo';
+  exportado: string;
+  versionEsquema: number;
+  proyectos: ProyectoGuardado[];
+  ajustes: Ajustes;
+}
+
+export function serializarRespaldo(proyectos: ProyectoGuardado[], ajustes: Ajustes, ahora = new Date()): string {
+  const archivo: ArchivoRespaldo = { app: APP_ID, tipo: 'respaldo', exportado: ahora.toISOString(), versionEsquema: VERSION_ESQUEMA, proyectos, ajustes };
+  return JSON.stringify(archivo);
+}
+
+export type ResultadoArchivo =
+  | { ok: true; tipo: 'proyecto'; proyecto: ProyectoGuardado }
+  | { ok: true; tipo: 'respaldo'; proyectos: ProyectoGuardado[]; descartados: number; ajustes?: Partial<Ajustes> }
+  | { ok: false; error: 'noJson' | 'noProyecto' | 'versionNueva'; version?: number };
+
+/** Lee lo que se suba en «Importar»: un proyecto suelto o un respaldo de toda la biblioteca. */
+export function leerArchivo(texto: string, ahora = new Date()): ResultadoArchivo {
+  let datos: unknown;
+  try { datos = JSON.parse(texto); } catch { return { ok: false, error: 'noJson' }; }
+  if (!esObjeto(datos)) return { ok: false, error: 'noProyecto' };
+  if (datos.tipo !== 'respaldo') {
+    const r = validarProyecto(datos, ahora);
+    return r.ok ? { ok: true, tipo: 'proyecto', proyecto: r.proyecto } : r;
+  }
+  if (datos.app !== APP_ID || !Array.isArray(datos.proyectos) || typeof datos.versionEsquema !== 'number') return { ok: false, error: 'noProyecto' };
+  if (datos.versionEsquema > VERSION_ESQUEMA) return { ok: false, error: 'versionNueva', version: datos.versionEsquema };
+  const proyectos: ProyectoGuardado[] = [];
+  let descartados = 0;
+  for (const p of datos.proyectos) {
+    const r = validarProyecto(p, ahora);
+    if (r.ok) proyectos.push(r.proyecto); else descartados += 1;
+  }
+  const ajustes = leerAjustes(datos.ajustes);
+  return { ok: true, tipo: 'respaldo', proyectos, descartados, ...(ajustes ? { ajustes } : {}) };
+}
+
+const TEMAS: Tema[] = ['sistema', 'claro', 'oscuro'];
+/** Un logo de consultor válido: PNG en data URL (así lo guarda Ajustes), de tamaño razonable. */
+const LOGO = /^data:image\/png;base64,[A-Za-z0-9+/=]+$/;
+
+function leerAjustes(v: unknown): Partial<Ajustes> | undefined {
+  if (!esObjeto(v)) return undefined;
+  const a: Partial<Ajustes> = {};
+  if (v.tratoPorDefecto === 'tu' || v.tratoPorDefecto === 'usted') a.tratoPorDefecto = v.tratoPorDefecto;
+  if (TEMAS.includes(v.tema as Tema)) a.tema = v.tema as Tema;
+  if (typeof v.mostrarPasion === 'boolean') a.mostrarPasion = v.mostrarPasion;
+  if (typeof v.consultor === 'string') a.consultor = v.consultor.slice(0, 120);
+  if (typeof v.logoConsultor === 'string' && v.logoConsultor.length < 600_000 && LOGO.test(v.logoConsultor)) a.logoConsultor = v.logoConsultor;
+  return Object.keys(a).length ? a : undefined;
 }

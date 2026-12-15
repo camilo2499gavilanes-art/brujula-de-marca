@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { TratoContexto, useT } from './contexto';
-import { useApp, type Tema } from '../store/store';
+import { useApp, useHidratado, type Tema } from '../store/store';
 import { useEstadoGuardado } from '../store/almacenamiento';
 import { Aviso } from '../ui/componentes';
 import { IconoBrujula, IconoLuna, IconoSistema, IconoSol } from '../ui/Iconos';
@@ -74,6 +74,9 @@ export function Layout() {
 
 function AvisoYContenido({ guardadoDisponible }: { guardadoDisponible: boolean }) {
   const t = useT();
+  // Los proyectos se leen de IndexedDB, que responde después del primer dibujo: hasta entonces no se muestra
+  // ninguna pantalla, para no decir «no hay proyectos» ni «no encontramos ese proyecto» antes de tiempo.
+  const hidratado = useHidratado();
   return (
     <>
       <a href="#contenido" onClick={(e) => { e.preventDefault(); document.getElementById('contenido')?.focus(); }}
@@ -85,7 +88,7 @@ function AvisoYContenido({ guardadoDisponible }: { guardadoDisponible: boolean }
         <div className="mx-auto max-w-6xl px-4 pt-4"><Aviso tipo="aviso" rol="alert">{t('app.guardadoNoDisponible')}</Aviso></div>
       )}
       <main id="contenido" tabIndex={-1} className="mx-auto max-w-6xl px-4 pb-16 pt-6 outline-none">
-        <Outlet />
+        {hidratado ? <Outlet /> : <p role="status" className="text-texto-suave">{t('app.cargando')}</p>}
       </main>
     </>
   );

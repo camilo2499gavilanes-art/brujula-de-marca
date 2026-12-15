@@ -376,6 +376,7 @@ async function principal() {
 
   // 9. Eliminar con confirmación en la tarjeta (Cancelar no borra; «Sí, eliminar» sí)
   await page.goto(BASE);
+  await page.getByRole('button', { name: 'Más acciones para Prueba sin red' }).click();
   await page.getByRole('button', { name: 'Eliminar Prueba sin red' }).click();
   await page.getByRole('button', { name: 'Cancelar' }).click();
   await main.getByRole('heading', { name: 'Prueba sin red' }).waitFor();
@@ -390,7 +391,78 @@ async function principal() {
   await page.goto(BASE);
   const copias = await main.getByRole('heading', { name: /Café La Montaña/ }).count();
   if (copias !== 2) throw new Error(`Se esperaban 2 tarjetas de Café La Montaña y hay ${copias}`);
-  ok('Importar el JSON crea una copia y abre su diagnóstico');
+  await main.getByText('Etiqueta: Copia importada').waitFor();
+  ok('Importar el JSON crea una copia con etiqueta (sin cambiar el nombre de la marca) y abre su diagnóstico');
+
+  // 10b. Biblioteca: buscar sin tildes, duplicar, etiquetar, archivar y comparar (Fase 3)
+  const tarjetasCafe = () => main.getByRole('heading', { level: 3, name: 'Café La Montaña' }).count();
+  const buscar = main.getByRole('searchbox', { name: 'Buscar' });
+  await buscar.fill('montana');
+  await main.getByText('2 de 2 proyectos').waitFor();
+  await buscar.fill('zzz');
+  await main.getByText(/Ningún proyecto coincide/).waitFor();
+  await main.getByRole('button', { name: 'Quitar filtros' }).click();
+  await main.getByText('2 de 2 proyectos').waitFor();
+  ok('Biblioteca: la búsqueda ignora tildes y avisa cuando nada coincide');
+  await main.getByRole('button', { name: 'Más acciones para Café La Montaña' }).first().click();
+  await main.getByRole('button', { name: 'Duplicar' }).click();
+  await main.getByText(/Se creó una copia de «Café La Montaña» con la etiqueta «Copia/).waitFor();
+  if ((await tarjetasCafe()) !== 3) throw new Error('Duplicar no agregó la tarjeta');
+  await main.getByRole('button', { name: 'Más acciones para Café La Montaña' }).first().click();
+  await main.getByRole('button', { name: 'Cambiar etiqueta' }).click();
+  await main.getByLabel('Etiqueta', { exact: true }).fill('Dirección cálida');
+  await main.getByRole('button', { name: 'Guardar' }).click();
+  await main.getByText('Etiqueta: Dirección cálida').waitFor();
+  ok('Biblioteca: duplicar conserva el nombre de la marca y la etiqueta se cambia en la tarjeta');
+  await main.locator('li', { hasText: 'Etiqueta: Copia importada' }).getByRole('button', { name: /^Más acciones/ }).click();
+  await main.getByRole('button', { name: 'Archivar' }).click();
+  await main.getByText(/quedó archivado/).waitFor();
+  if ((await tarjetasCafe()) !== 2) throw new Error('El archivado sigue en la lista');
+  await main.getByRole('button', { name: 'Ver archivados (1)' }).click();
+  await main.getByRole('heading', { name: 'Proyectos archivados' }).waitFor();
+  if ((await tarjetasCafe()) !== 1) throw new Error('La vista de archivados no muestra el archivado');
+  await main.getByRole('button', { name: /^Más acciones/ }).click();
+  await main.getByRole('button', { name: 'Sacar del archivo' }).click();
+  await main.getByText('No hay proyectos archivados.').waitFor();
+  await main.getByRole('button', { name: 'Volver a los proyectos activos' }).click();
+  if ((await tarjetasCafe()) !== 3) throw new Error('Al sacarlo del archivo no volvió a la lista');
+  ok('Biblioteca: archivar lo saca de la lista, se ve en «Ver archivados» y vuelve al sacarlo del archivo');
+  const botonesComparar = main.getByRole('button', { name: 'Comparar Café La Montaña' });
+  await botonesComparar.nth(0).click();
+  await main.getByText(/(Elige|Elija) al menos otra marca/).waitFor();
+  await botonesComparar.nth(1).click();
+  if ((await botonesComparar.nth(0).getAttribute('aria-pressed')) !== 'true') throw new Error('El botón Comparar no queda presionado');
+  await foto('10-biblioteca');
+  await main.getByRole('link', { name: 'Ver comparación' }).click();
+  await main.getByRole('heading', { level: 1, name: 'Comparar marcas' }).waitFor();
+  await main.getByRole('img', { name: /^Radar con la personalidad de Café La Montaña/ }).waitFor();
+  const columnasCmp = await main.getByRole('link', { name: /^Abrir el kit de/ }).count();
+  const solidezCmp = await main.getByText(/^Índice de solidez: \d de 9$/).count();
+  const filasCmp = await main.locator('tbody tr').count();
+  if (columnasCmp !== 2 || solidezCmp !== 2 || filasCmp < 5) throw new Error(`Comparación incompleta: ${columnasCmp} columnas, ${solidezCmp} índices, ${filasCmp} filas`);
+  await foto('11-comparar');
+  ok(`Comparar: dos marcas lado a lado con radar, tabla de ${filasCmp} dimensiones, colores, letras, voz e índice`);
+
+  // 10c. Respaldo completo: descargar, borrar un proyecto y restaurarlo; los datos quedan en IndexedDB
+  await page.goto(BASE);
+  await main.getByRole('heading', { name: 'Respaldo' }).waitFor();
+  const respaldo = await bajar('Descargar respaldo completo');
+  const datosRespaldo = JSON.parse(readFileSync(respaldo.ruta, 'utf8'));
+  if (datosRespaldo.tipo !== 'respaldo' || datosRespaldo.proyectos.length !== 3 || !datosRespaldo.ajustes) throw new Error('El respaldo no trae los 3 proyectos y los ajustes');
+  await main.getByText(/^Último respaldo:/).waitFor();
+  await main.locator('li', { hasText: 'Etiqueta: Dirección cálida' }).getByRole('button', { name: /^Más acciones/ }).click();
+  await main.getByRole('button', { name: 'Eliminar Café La Montaña' }).click();
+  await main.getByRole('button', { name: 'Sí, eliminar' }).click();
+  await main.getByText('Etiqueta: Dirección cálida').waitFor({ state: 'detached' });
+  await main.locator('input[type="file"]').setInputFiles(respaldo.ruta);
+  await main.getByText('Respaldo restaurado. Nuevos: 1 · Actualizados: 0 · Sin cambios: 2.').waitFor();
+  await main.getByText('Etiqueta: Dirección cálida').waitFor();
+  ok(`Respaldo: ${respaldo.archivo} trae los 3 proyectos y los ajustes; restaurarlo devuelve el borrado sin duplicar los demás`);
+  await page.reload();
+  await main.getByText('Etiqueta: Dirección cálida').waitFor();
+  const enLocal = await page.evaluate(() => localStorage.getItem('brujula-de-marca'));
+  if (enLocal) throw new Error('Los proyectos siguen en localStorage en vez de IndexedDB');
+  ok('Los proyectos se guardan en IndexedDB y siguen ahí al recargar');
 
   // 11. Modo oscuro (captura de control)
   await page.getByRole('button', { name: /Cambiar apariencia/ }).click();

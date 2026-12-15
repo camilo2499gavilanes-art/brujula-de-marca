@@ -1,8 +1,10 @@
-// Estado de la app: proyectos y ajustes, persistidos en localStorage en cada cambio.
+// Estado de la app: proyectos y ajustes, persistidos en cada cambio (IndexedDB, con localStorage de respaldo).
+import { useSyncExternalStore } from 'react';
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { VERSION_ESQUEMA, type ClaveTexto, type Duracion, type Estrategia, type Modo, type ProyectoGuardado, type PuntoMapa, type Rol } from '../types';
 import { almacenamientoSeguro } from './almacenamiento';
+import { limpiarEtiqueta } from './importar';
 
 export type Tema = 'sistema' | 'claro' | 'oscuro';
 export interface Ajustes {
@@ -12,7 +14,12 @@ export interface Ajustes {
   consultor: string;
   /** Logo del consultor para el pie de los PDF y del board: PNG en data URL, reducido al cargarlo. */
   logoConsultor?: string;
+  /** Fecha del último respaldo completo descargado (ISO). */
+  ultimoRespaldo?: string;
 }
+
+/** Qué pasó al restaurar un respaldo. */
+export interface ResumenRestauracion { agregados: number; actualizados: number; sinCambios: number; ajustesRestaurados: boolean }
 
 export interface DatosNuevoProyecto {
   nombre: string;
@@ -33,7 +40,15 @@ interface EstadoApp {
   responder: (id: string, preguntaId: string, valor: unknown) => void;
   marcarNoSe: (id: string, preguntaId: string, noSe: boolean) => void;
   eliminarProyecto: (id: string) => void;
-  importarProyecto: (p: ProyectoGuardado, nombreCopia: (n: string) => string) => string;
+  /** Agrega un proyecto importado. Si ya existe, entra como copia con esa etiqueta (el nombre de la marca no cambia). */
+  importarProyecto: (p: ProyectoGuardado, etiquetaCopia: string) => string;
+  /** Copia completa con un id nuevo y una etiqueta; devuelve el id o null si no existe. */
+  duplicarProyecto: (id: string, etiqueta: string) => string | null;
+  etiquetarProyecto: (id: string, etiqueta: string) => void;
+  archivarProyecto: (id: string, archivado: boolean) => void;
+  /** Agrega lo que falta, actualiza solo con versiones más nuevas y nunca borra. Los ajustes entran si los actuales están vacíos. */
+  restaurarRespaldo: (proyectos: ProyectoGuardado[], ajustes?: Partial<Ajustes>) => ResumenRestauracion;
+  marcarRespaldo: (fecha?: Date) => void;
   mantenerContradiccion: (id: string, contradiccionId: string, mantener: boolean) => void;
   cambiarAjustes: (cambios: Partial<Ajustes>) => void;
   /** Mueve la marca en el mapa de color; sin punto vuelve al calculado. */
@@ -67,6 +82,8 @@ function respuestasDeConfiguracion(p: ProyectoGuardado, d: DatosNuevoProyecto): 
   if (d.etapa) r.A3 = { preguntaId: 'A3', valor: d.etapa, actualizada: t };
   return r;
 }
+
+let lecturaTerminada = false;
 
 export const useApp = create<EstadoApp>()(
   persist(
@@ -130,12 +147,60 @@ export const useApp = create<EstadoApp>()(
         return { proyectos: resto };
       }),
 
-      importarProyecto: (p, nombreCopia) => {
+      importarProyecto: (p, etiquetaCopia) => {
         const existe = !!get().proyectos[p.id];
-        const proyecto = existe ? { ...p, id: nuevoId(), nombre: nombreCopia(p.nombre) } : p;
+        const proyecto: ProyectoGuardado = existe ? { ...p, id: nuevoId(), etiqueta: limpiarEtiqueta(etiquetaCopia) } : p;
         set((s) => ({ proyectos: { ...s.proyectos, [proyecto.id]: proyecto } }));
         return proyecto.id;
       },
+
+      duplicarProyecto: (id, etiqueta) => {
+        const p = get().proyectos[id];
+        if (!p) return null;
+        const t = ahora();
+        // Copia profunda: la copia no comparte objetos con el original.
+        const copia: ProyectoGuardado = { ...structuredClone(p), id: nuevoId(), creado: t, actualizado: t };
+        delete copia.archivado;
+        const e = limpiarEtiqueta(etiqueta);
+        if (e) copia.etiqueta = e; else delete copia.etiqueta;
+        set((s) => ({ proyectos: { ...s.proyectos, [copia.id]: copia } }));
+        return copia.id;
+      },
+
+      etiquetarProyecto: (id, etiqueta) => set((s) => {
+        const p = s.proyectos[id];
+        if (!p) return s;
+        const { etiqueta: _anterior, ...resto } = p;
+        const e = limpiarEtiqueta(etiqueta);
+        return { proyectos: { ...s.proyectos, [id]: { ...resto, ...(e ? { etiqueta: e } : {}), actualizado: ahora() } } };
+      }),
+
+      archivarProyecto: (id, archivado) => set((s) => {
+        const p = s.proyectos[id];
+        if (!p) return s;
+        const { archivado: _anterior, ...resto } = p;
+        return { proyectos: { ...s.proyectos, [id]: { ...resto, ...(archivado ? { archivado: true as const } : {}), actualizado: ahora() } } };
+      }),
+
+      restaurarRespaldo: (lista, ajustes) => {
+        const actuales = get().proyectos;
+        const proyectos = { ...actuales };
+        const resumen: ResumenRestauracion = { agregados: 0, actualizados: 0, sinCambios: 0, ajustesRestaurados: false };
+        for (const p of lista) {
+          const actual = actuales[p.id];
+          if (!actual) { proyectos[p.id] = p; resumen.agregados += 1; }
+          else if (p.actualizado > actual.actualizado) { proyectos[p.id] = p; resumen.actualizados += 1; }
+          else resumen.sinCambios += 1;
+        }
+        const a = get().ajustes;
+        const vacios = !a.consultor.trim() && !a.logoConsultor;
+        const nuevos = ajustes && vacios ? { ...a, ...ajustes } : a;
+        resumen.ajustesRestaurados = !!ajustes && vacios;
+        set({ proyectos, ajustes: nuevos });
+        return resumen;
+      },
+
+      marcarRespaldo: (fecha = new Date()) => set((s) => ({ ajustes: { ...s.ajustes, ultimoRespaldo: fecha.toISOString() } })),
 
       mantenerContradiccion: (id, cid, mantener) => {
         const p = get().proyectos[id];
@@ -194,8 +259,25 @@ export const useApp = create<EstadoApp>()(
     {
       name: 'brujula-de-marca',
       version: 1,
-      storage: createJSONStorage(() => almacenamientoSeguro),
+      storage: createJSONStorage(() => ({
+        ...almacenamientoSeguro,
+        // Nada se escribe antes de leer lo guardado: un cambio temprano pisaría los proyectos con una lista vacía.
+        // (La marca se pone al terminar la lectura, así una migración de versión sí alcanza a guardarse.)
+        getItem: async (k: string) => {
+          try { return await almacenamientoSeguro.getItem(k); } finally { lecturaTerminada = true; }
+        },
+        setItem: (k: string, v: string) => (lecturaTerminada ? almacenamientoSeguro.setItem(k, v) : Promise.resolve()),
+      })),
       partialize: (s) => ({ proyectos: s.proyectos, ajustes: s.ajustes }),
     },
   ),
 );
+
+/** true cuando los proyectos ya se leyeron del almacenamiento (IndexedDB es asíncrono). Antes de eso no se muestra nada que pueda escribir. */
+export function useHidratado(): boolean {
+  return useSyncExternalStore(
+    (avisar) => useApp.persist.onFinishHydration(() => avisar()),
+    () => useApp.persist.hasHydrated(),
+    () => false,
+  );
+}

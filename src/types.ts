@@ -141,6 +141,10 @@ export interface ProyectoExtra {
   textosEditados?: Partial<Record<ClaveTexto, string>>;
   /** Fase 2: índice del eslogan elegido entre los cinco propuestos (0 a 4). */
   esloganElegido?: number;
+  /** Fase 3: etiqueta solo para la biblioteca ("Dirección cálida", "Copia importada"). No sale en el kit ni en los PDF. */
+  etiqueta?: string;
+  /** Fase 3: archivado en la biblioteca (se oculta de la lista principal; no se borra). */
+  archivado?: true;
 }
 
 // ───────── Fase 2: color ─────────
