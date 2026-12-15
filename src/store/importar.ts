@@ -63,6 +63,8 @@ export function validarProyecto(datos: unknown, ahora = new Date()): ResultadoIm
     ...(numero(datos.esloganElegido, 0, 4) !== null ? { esloganElegido: Math.floor(numero(datos.esloganElegido, 0, 4)!) } : {}),
     ...(limpiarEtiqueta(datos.etiqueta) ? { etiqueta: limpiarEtiqueta(datos.etiqueta) } : {}),
     ...(datos.archivado === true ? { archivado: true as const } : {}),
+    ...(Array.isArray(datos.deCliente) ? { deCliente: datos.deCliente.filter((x): x is string => typeof x === 'string' && x in respuestas) } : {}),
+    ...(typeof datos.clienteRecibido === 'string' && !Number.isNaN(Date.parse(datos.clienteRecibido)) ? { clienteRecibido: datos.clienteRecibido } : {}),
     creado: typeof datos.creado === 'string' ? datos.creado : iso,
     actualizado: typeof datos.actualizado === 'string' ? datos.actualizado : iso,
   };
@@ -145,6 +147,7 @@ export function serializarRespaldo(proyectos: ProyectoGuardado[], ajustes: Ajust
 export type ResultadoArchivo =
   | { ok: true; tipo: 'proyecto'; proyecto: ProyectoGuardado }
   | { ok: true; tipo: 'respaldo'; proyectos: ProyectoGuardado[]; descartados: number; ajustes?: Partial<Ajustes> }
+  | { ok: true; tipo: 'respuestasCliente'; datos: string }
   | { ok: false; error: 'noJson' | 'noProyecto' | 'versionNueva'; version?: number };
 
 /** Lee lo que se suba en «Importar»: un proyecto suelto o un respaldo de toda la biblioteca. */
@@ -152,6 +155,12 @@ export function leerArchivo(texto: string, ahora = new Date()): ResultadoArchivo
   let datos: unknown;
   try { datos = JSON.parse(texto); } catch { return { ok: false, error: 'noJson' }; }
   if (!esObjeto(datos)) return { ok: false, error: 'noProyecto' };
+  // Respuestas del cliente que no cupieron en un enlace: se abren igual que el enlace (ver features/cliente).
+  if (datos.tipo === 'respuestasCliente') {
+    return datos.app === APP_ID && typeof datos.datos === 'string' && /^[zj][A-Za-z0-9_-]+$/.test(datos.datos)
+      ? { ok: true, tipo: 'respuestasCliente', datos: datos.datos }
+      : { ok: false, error: 'noProyecto' };
+  }
   if (datos.tipo !== 'respaldo') {
     const r = validarProyecto(datos, ahora);
     return r.ok ? { ok: true, tipo: 'proyecto', proyecto: r.proyecto } : r;

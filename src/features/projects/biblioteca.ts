@@ -39,6 +39,7 @@ const COLACION = new Intl.Collator('es', { sensitivity: 'base', numeric: true })
 export function filtrarBiblioteca(lista: ProyectoGuardado[], f: FiltroBiblioteca, nombreNicho: (id: string) => string): ProyectoGuardado[] {
   const palabras = normalizar(f.texto).split(' ').filter(Boolean);
   const salen = lista.filter((p) => {
+    if (p.invitacion) return false;
     if (Boolean(p.archivado) !== f.archivados) return false;
     if (f.nicho && p.nicho !== f.nicho) return false;
     if (f.estado && estadoDe(p) !== f.estado) return false;

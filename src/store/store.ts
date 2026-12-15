@@ -5,6 +5,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { VERSION_ESQUEMA, type ClaveTexto, type Duracion, type Estrategia, type Modo, type ProyectoGuardado, type PuntoMapa, type Rol } from '../types';
 import { almacenamientoSeguro } from './almacenamiento';
 import { limpiarEtiqueta } from './importar';
+import { mezclarRespuestas, type Devolucion, type Invitacion, type ModoMezcla, type ResumenMezcla } from '../features/cliente/enlace';
 
 export type Tema = 'sistema' | 'claro' | 'oscuro';
 export interface Ajustes {
@@ -49,6 +50,13 @@ interface EstadoApp {
   /** Agrega lo que falta, actualiza solo con versiones más nuevas y nunca borra. Los ajustes entran si los actuales están vacíos. */
   restaurarRespaldo: (proyectos: ProyectoGuardado[], ajustes?: Partial<Ajustes>) => ResumenRestauracion;
   marcarRespaldo: (fecha?: Date) => void;
+  /** Abre (o retoma) en el navegador del cliente el proyecto de una invitación. */
+  crearProyectoCliente: (inv: Invitacion) => string;
+  marcarEnviado: (id: string, fecha?: Date) => void;
+  /** Mezcla en el proyecto las respuestas que devolvió el cliente; null si el proyecto no existe. */
+  recibirRespuestas: (id: string, dev: Devolucion, modo: ModoMezcla) => ResumenMezcla | null;
+  /** Crea el proyecto (con el mismo id) cuando las respuestas llegan a un navegador que no lo tiene. */
+  crearDesdeRespuestas: (dev: Devolucion) => string;
   mantenerContradiccion: (id: string, contradiccionId: string, mantener: boolean) => void;
   cambiarAjustes: (cambios: Partial<Ajustes>) => void;
   /** Mueve la marca en el mapa de color; sin punto vuelve al calculado. */
@@ -81,6 +89,11 @@ function respuestasDeConfiguracion(p: ProyectoGuardado, d: DatosNuevoProyecto): 
   r.A2 = { preguntaId: 'A2', valor: { nicho: d.nicho, frase: fraseAnterior }, actualizada: t };
   if (d.etapa) r.A3 = { preguntaId: 'A3', valor: d.etapa, actualizada: t };
   return r;
+}
+
+/** Si el consultor cambia una respuesta que vino del cliente, deja de estar marcada como del cliente. */
+function sinMarcaDeCliente(p: ProyectoGuardado, preguntaId: string): Partial<ProyectoGuardado> {
+  return p.deCliente?.includes(preguntaId) ? { deCliente: p.deCliente.filter((x) => x !== preguntaId) } : {};
 }
 
 let lecturaTerminada = false;
@@ -124,6 +137,7 @@ export const useApp = create<EstadoApp>()(
         if (!p) return;
         const cambios: Partial<ProyectoGuardado> = {
           respuestas: { ...p.respuestas, [preguntaId]: { preguntaId, valor, actualizada: ahora() } },
+          ...sinMarcaDeCliente(p, preguntaId),
         };
         // A1 y A2 también viven como datos del proyecto (nombre y nicho).
         if (preguntaId === 'A1') { const v = valor as { texto?: string; sinNombre?: boolean }; cambios.nombre = v.sinNombre ? '' : (v.texto ?? '').trim(); }
@@ -138,7 +152,7 @@ export const useApp = create<EstadoApp>()(
         const respuesta = noSe
           ? { preguntaId, valor: previa?.valor ?? null, noSeAun: true, actualizada: ahora() }
           : { preguntaId, valor: previa?.valor ?? null, actualizada: ahora() };
-        get().actualizarProyecto(id, { respuestas: { ...p.respuestas, [preguntaId]: respuesta } });
+        get().actualizarProyecto(id, { respuestas: { ...p.respuestas, [preguntaId]: respuesta }, ...sinMarcaDeCliente(p, preguntaId) });
       },
 
       eliminarProyecto: (id) => set((s) => {
@@ -198,6 +212,45 @@ export const useApp = create<EstadoApp>()(
         resumen.ajustesRestaurados = !!ajustes && vacios;
         set({ proyectos, ajustes: nuevos });
         return resumen;
+      },
+
+      crearProyectoCliente: (inv) => {
+        const existente = Object.values(get().proyectos).find((p) => p.invitacion?.idOrigen === inv.id);
+        if (existente) return existente.id;
+        const id = get().crearProyecto({
+          nombre: inv.nombre, sinNombre: inv.sinNombre, nicho: inv.nicho, etapa: inv.etapa, modo: 'guiado', duracion: inv.duracion, tratoInterfaz: inv.trato,
+        });
+        get().actualizarProyecto(id, { invitacion: { idOrigen: inv.id, ...(inv.consultor ? { consultor: inv.consultor } : {}) } });
+        return id;
+      },
+
+      marcarEnviado: (id, fecha = new Date()) => {
+        const p = get().proyectos[id];
+        if (p?.invitacion) get().actualizarProyecto(id, { invitacion: { ...p.invitacion, enviado: fecha.toISOString() } });
+      },
+
+      recibirRespuestas: (id, dev, modo) => {
+        const p = get().proyectos[id];
+        if (!p) return null;
+        const r = mezclarRespuestas(p, dev, modo, new Date());
+        get().actualizarProyecto(id, { respuestas: r.respuestas, deCliente: r.deCliente, clienteRecibido: dev.enviado });
+        return r.resumen;
+      },
+
+      crearDesdeRespuestas: (dev) => {
+        if (get().proyectos[dev.id]) return dev.id;
+        const t = ahora();
+        const datos: DatosNuevoProyecto = {
+          nombre: dev.nombre, sinNombre: !dev.nombre, nicho: dev.nicho, etapa: dev.etapa, modo: 'guiado', duracion: dev.duracion, tratoInterfaz: dev.trato,
+        };
+        const base: ProyectoGuardado = {
+          id: dev.id, versionEsquema: VERSION_ESQUEMA, nombre: dev.nombre, nicho: dev.nicho, modo: 'guiado', duracion: dev.duracion,
+          tratoInterfaz: dev.trato, respuestas: {}, propuestas: [], contradiccionesMantenidas: [], creado: t, actualizado: t,
+        };
+        base.respuestas = respuestasDeConfiguracion(base, datos);
+        set((s) => ({ proyectos: { ...s.proyectos, [dev.id]: base } }));
+        get().recibirRespuestas(dev.id, dev, 'reemplazar');
+        return dev.id;
       },
 
       marcarRespaldo: (fecha = new Date()) => set((s) => ({ ajustes: { ...s.ajustes, ultimoRespaldo: fecha.toISOString() } })),

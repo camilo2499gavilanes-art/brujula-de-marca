@@ -43,7 +43,8 @@ export function Inicio() {
   const [seleccion, setSeleccion] = useState<string[]>([]);
   const [espacio, setEspacio] = useState<{ usado: number; cuota: number } | null>(null);
 
-  const todos = useMemo(() => Object.values(proyectos), [proyectos]);
+  // Los proyectos que este navegador abrió como cliente (desde un enlace) no son de la biblioteca.
+  const todos = useMemo(() => Object.values(proyectos).filter((p) => !p.invitacion), [proyectos]);
   const nombreNicho = (id: string) => nichoPorId.get(id)?.nombre ?? id;
   const lista = filtrarBiblioteca(todos, filtro, nombreNicho);
   const enVista = todos.filter((p) => Boolean(p.archivado) === filtro.archivados);
@@ -70,6 +71,7 @@ export function Inicio() {
     if (!f) return;
     const r = leerArchivo(await f.text());
     if (!r.ok) { avisar({ tipo: 'error', textos: [t(`importar.${r.error}`, { version: r.version ?? '' })] }, true); return; }
+    if (r.tipo === 'respuestasCliente') { navegar(`/respuestas/${r.datos}`); return; }
     if (r.tipo === 'proyecto') {
       const id = importar(r.proyecto, t('importar.etiquetaCopia'));
       setMensaje({ tipo: 'exito', textos: [t('inicio.importadoOk', { nombre: nombreDe(r.proyecto) })] });

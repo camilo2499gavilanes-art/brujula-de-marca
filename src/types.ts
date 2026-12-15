@@ -145,6 +145,12 @@ export interface ProyectoExtra {
   etiqueta?: string;
   /** Fase 3: archivado en la biblioteca (se oculta de la lista principal; no se borra). */
   archivado?: true;
+  /** Fase 3: proyecto que el cliente abrió desde un enlace (vive en el navegador del cliente y no sale en la biblioteca). */
+  invitacion?: { idOrigen: string; consultor?: string; enviado?: string };
+  /** Fase 3: preguntas cuya respuesta llegó del cliente por enlace (se quita la marca si el consultor la cambia). */
+  deCliente?: string[];
+  /** Fase 3: cuándo envió el cliente las últimas respuestas que se recibieron. */
+  clienteRecibido?: string;
 }
 
 // ───────── Fase 2: color ─────────
