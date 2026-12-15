@@ -1,12 +1,11 @@
-// Propuestas con IA para un texto de marca: aviso antes del primer pedido, pedido con la clave de la persona
+// Propuestas con IA para un texto de marca o ideas de nombre: aviso antes del primer pedido, pedido con la clave de la persona
 // o copiar y pegar, y las propuestas revisadas al lado de la versión de plantilla. Solo se guarda lo que la persona acepta.
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useProyecto, useT } from '../../app/contexto';
-import { armarPedido, contextoDePedido, modeloPorId, propuestasDe, type Problema, type Propuesta } from '../../engine/ia';
+import { armarPedido, contextoDePedido, modeloPorId, propuestasDe, type ClaveIA, type Problema, type Propuesta } from '../../engine/ia';
 import { iaDe, useApp } from '../../store/store';
 import { Aviso, Boton, BotonLink } from '../../ui/componentes';
 import { IconoCheck, IconoError } from '../../ui/Iconos';
-import type { TextoMarca } from '../../types';
 import { pedirAClaude, type ErrorIA } from './cliente';
 import { useClave } from './clave';
 
@@ -16,19 +15,23 @@ type Estado =
   | { fase: 'error'; error: ErrorIA }
   | { fase: 'resultado'; propuestas: Propuesta[]; origen: 'api' | 'pegada'; respaldo: boolean };
 
-export function PanelIA({ texto, nombre, alCerrar, editarCon }: {
-  texto: TextoMarca;
+export function PanelIA({ claveTexto, nombre, plantilla, alUsar, alEditar, alCerrar }: {
+  claveTexto: ClaveIA;
+  /** Nombre de lo que se pide, para el título ("Bio de Instagram", "Ideas de nombre"). */
   nombre: string;
+  /** La versión de plantilla, que se muestra al lado (vacía en las ideas de nombre). */
+  plantilla: string;
+  /** Guarda la propuesta aceptada. */
+  alUsar: (propuesta: string) => void;
+  /** Abre el editor con esta propuesta (si el texto tiene editor). */
+  alEditar?: (propuesta: string) => void;
   /** usado: true si la persona guardó una propuesta. */
   alCerrar: (usado?: boolean) => void;
-  /** Abre el editor del texto con esta propuesta. */
-  editarCon: (propuesta: string) => void;
 }) {
   const t = useT();
   const { proyecto, analisis } = useProyecto();
   const ajustes = useApp((s) => s.ajustes);
   const cambiar = useApp((s) => s.cambiarAjustes);
-  const editar = useApp((s) => s.editarTexto);
   const ia = iaDe(ajustes);
   const clave = useClave();
   const modelo = modeloPorId(ia.modelo);
@@ -45,9 +48,9 @@ export function PanelIA({ texto, nombre, alCerrar, editarCon }: {
   const idPedido = useId();
 
   const ctx = useMemo(
-    () => contextoDePedido({ nombre: proyecto.nombre, nicho: proyecto.nicho, efectivas: analisis.efectivas }, analisis, texto.clave, texto.sugerido,
+    () => contextoDePedido({ nombre: proyecto.nombre, nicho: proyecto.nicho, efectivas: analisis.efectivas }, analisis, claveTexto, plantilla,
       proyecto.esloganElegido, ajustes.mostrarPasion),
-    [proyecto.nombre, proyecto.nicho, proyecto.esloganElegido, analisis, texto.clave, texto.sugerido, ajustes.mostrarPasion],
+    [proyecto.nombre, proyecto.nicho, proyecto.esloganElegido, analisis, claveTexto, plantilla, ajustes.mostrarPasion],
   );
   const pedido = useMemo(() => armarPedido(ctx), [ctx]);
 
@@ -78,10 +81,7 @@ export function PanelIA({ texto, nombre, alCerrar, editarCon }: {
   }
 
   const copiarPedido = () => { navigator.clipboard?.writeText(pedido.completo).then(() => setCopiado(true), () => setCopiado(false)); };
-  const usar = (propuesta: string) => {
-    editar(proyecto.id, texto.clave, propuesta === texto.sugerido ? null : propuesta);
-    alCerrar(true);
-  };
+  const usar = (propuesta: string) => { alUsar(propuesta); alCerrar(true); };
 
   const encabezado = (
     <div className="flex flex-wrap items-start justify-between gap-2">
@@ -108,7 +108,7 @@ export function PanelIA({ texto, nombre, alCerrar, editarCon }: {
           <Boton variante="primario" onClick={() => cambiar({ ia: { ...ia, avisoAceptado: new Date().toISOString() } })}>{t('ia.avisoAceptar')}</Boton>
         </div>
       ) : estado.fase === 'resultado' ? (
-        <Resultado texto={texto} estado={estado} modeloNombre={modelo.nombre} ctxTrato={ctx.voz.trato} usar={usar} editarCon={editarCon}
+        <Resultado esNombre={claveTexto === 'nombre'} plantilla={plantilla} estado={estado} modeloNombre={modelo.nombre} ctxTrato={ctx.voz.trato} usar={usar} editarCon={alEditar}
           otra={() => { if (estado.origen === 'api') void pedir(); else { setRespuesta(''); setEstado({ fase: 'listo' }); } }} />
       ) : modo === 'clave' && !clave ? (
         <div className="space-y-3">
@@ -165,13 +165,14 @@ function ErrorPedido({ error }: { error: ErrorIA }) {
   return <Aviso tipo={error === 'cancelado' ? 'info' : 'error'} rol="alert">{t(`ia.error.${error}`)}</Aviso>;
 }
 
-function Resultado({ texto, estado, modeloNombre, ctxTrato, usar, editarCon, otra }: {
-  texto: TextoMarca;
+function Resultado({ esNombre, plantilla, estado, modeloNombre, ctxTrato, usar, editarCon, otra }: {
+  esNombre: boolean;
+  plantilla: string;
   estado: Extract<Estado, { fase: 'resultado' }>;
   modeloNombre: string;
   ctxTrato: string;
   usar: (s: string) => void;
-  editarCon: (s: string) => void;
+  editarCon?: (s: string) => void;
   otra: () => void;
 }) {
   const t = useT();
@@ -181,6 +182,7 @@ function Resultado({ texto, estado, modeloNombre, ctxTrato, usar, editarCon, otr
       case 'cifra': return t('ia.problema.cifra', { cifra: p.cifra });
       case 'promesa': return t('ia.problema.promesa', { palabra: p.palabra });
       case 'vacio': return t('ia.problema.vacio');
+      case 'competidor': return t('ia.problema.competidor', { nombre: p.nombre });
       default: return t(`ia.problema.${p.tipo}`, { n: p.n, max: p.max });
     }
   };
@@ -189,10 +191,10 @@ function Resultado({ texto, estado, modeloNombre, ctxTrato, usar, editarCon, otr
       <div className="grid items-start gap-3 @xl:grid-cols-2">
         <div data-plantilla className="rounded-lg border border-borde-suave bg-superficie p-3">
           <p className="font-semibold">{t('ia.plantilla')}</p>
-          {texto.sugerido
-            ? <p lang="es" className="mt-1 whitespace-pre-line">{texto.sugerido}</p>
+          {esNombre ? <p className="mt-1">{t('ia.nombres.sinPlantilla')}</p>
+            : plantilla ? <p lang="es" className="mt-1 whitespace-pre-line">{plantilla}</p>
             : <p className="mt-1 text-texto-suave">{t('ia.plantillaVacia')}</p>}
-          <p className="mt-2 text-texto-suave">{t('ia.plantillaNota')}</p>
+          <p className="mt-2 text-texto-suave">{t(esNombre ? 'ia.nombres.sic' : 'ia.plantillaNota')}</p>
         </div>
         <div>
           <p className="font-semibold">{estado.origen === 'api' ? t('ia.propuestas', { modelo: modeloNombre }) : t('ia.propuestasPegadas')}</p>
@@ -207,18 +209,18 @@ function Resultado({ texto, estado, modeloNombre, ctxTrato, usar, editarCon, otr
                   <p className="text-texto-suave">{opcion}</p>
                   <p lang="es" className="whitespace-pre-line">{p.texto}</p>
                   {ok ? (
-                    <p className="mt-2 flex items-start gap-2"><IconoCheck className="mt-0.5 shrink-0 text-exito" />{t('ia.revisada')}</p>
+                    <p className="mt-2 flex items-start gap-2"><IconoCheck className="mt-0.5 shrink-0 text-exito" />{t(esNombre ? 'ia.nombres.revisada' : 'ia.revisada')}</p>
                   ) : (
                     <ul className="mt-2 space-y-1">
                       {p.problemas.map((x, j) => (
                         <li key={j} className="flex items-start gap-2"><IconoError className="mt-0.5 shrink-0 text-error" />{mensaje(x)}</li>
                       ))}
-                      <li className="text-texto-suave">{t('ia.conProblemas')}</li>
+                      <li className="text-texto-suave">{t(editarCon ? 'ia.conProblemas' : 'ia.nombres.conProblemas')}</li>
                     </ul>
                   )}
                   <div className="mt-2 flex flex-wrap gap-2">
-                    {ok && <Boton variante="primario" onClick={() => usar(p.texto)}>{t('ia.usar')}<span className="sr-only"> ({opcion})</span></Boton>}
-                    <Boton onClick={() => editarCon(p.texto)}>{t('ia.editarAntes')}<span className="sr-only"> ({opcion})</span></Boton>
+                    {ok && <Boton variante="primario" onClick={() => usar(p.texto)}>{t(esNombre ? 'ia.nombres.usar' : 'ia.usar')}<span className="sr-only"> ({opcion})</span></Boton>}
+                    {editarCon && <Boton onClick={() => editarCon(p.texto)}>{t('ia.editarAntes')}<span className="sr-only"> ({opcion})</span></Boton>}
                   </div>
                 </li>
               );

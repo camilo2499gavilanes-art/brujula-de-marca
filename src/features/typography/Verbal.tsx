@@ -5,6 +5,7 @@ import { MAX_BIO, segundosDePitch } from '../../engine/voice';
 import { useApp } from '../../store/store';
 import { Aviso } from '../../ui/componentes';
 import { TextoEditable } from './TextoEditable';
+import { IdeasDeNombre } from '../ia/IdeasDeNombre';
 
 const SEGUNDOS_PITCH = 30;
 
@@ -13,6 +14,7 @@ export function Plataforma() {
   const { analisis } = useProyecto();
   return (
     <ul className="grid gap-4 md:grid-cols-2">
+      <IdeasDeNombre />
       {analisis.voz.plataforma.map((x) => (
         <TextoEditable key={x.clave} texto={x} nombre={t(`verbal.clave.${x.clave}`)} className={x.clave === 'posicionamiento' || x.clave === 'pitch' ? 'md:col-span-2' : ''}
           extra={x.clave === 'pitch' ? (s) => <Duracion texto={s} /> : undefined} />

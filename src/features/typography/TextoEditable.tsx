@@ -97,7 +97,8 @@ export function TextoEditable({ texto, nombre, encabezado, mostrarTexto = true, 
             <span role="status" className="inline-flex min-h-11 items-center text-exito">{copiado ? t('verbal.copiado') : aviso}</span>
           </div>
           {iaActiva && conIA && (
-            <PanelIA texto={texto} nombre={nombre} alCerrar={(usado) => cerrarIA(usado)} editarCon={(propuesta) => abrir(propuesta)} />
+            <PanelIA claveTexto={texto.clave} nombre={nombre} plantilla={texto.sugerido} alCerrar={(usado) => cerrarIA(usado)} alEditar={(propuesta) => abrir(propuesta)}
+              alUsar={(propuesta) => editar(proyecto.id, texto.clave, propuesta === texto.sugerido ? null : propuesta)} />
           )}
         </>
       )}

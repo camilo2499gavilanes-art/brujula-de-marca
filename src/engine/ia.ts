@@ -4,9 +4,11 @@
 import { DIMENSIONES_DEF, IA, arquetipoPorId, nichoPorId, preguntaPorId } from '../data';
 import { valorDe } from './recorrido';
 import { datosDeMarca, MAX_BIO, MAX_PALABRAS_ESLOGAN, PALABRAS_POR_SEGUNDO, segundosDePitch, type DatosMarca } from './voice';
-import type { Arquetipo, ClaveTexto, Dimension, RegistroVoz, Respuesta, Trato, ValorValores } from '../types';
+import type { Arquetipo, ClaveTexto, Dimension, RegistroVoz, Respuesta, Trato, ValorCompetidores, ValorValores } from '../types';
 
 export type TipoTextoIA = keyof typeof IA.textos;
+/** Lo que se puede pedir: un texto de marca o ideas de nombre (para la marca que aún no lo tiene). */
+export type ClaveIA = ClaveTexto | 'nombre';
 export type IdModelo = 'opus' | 'haiku';
 export interface ModeloIA { id: IdModelo; modelo: string; nombre: string; respaldoAutomatico: boolean }
 export const MODELOS = IA.modelos as ModeloIA[];
@@ -15,8 +17,8 @@ export const modeloPorId = (id: IdModelo | undefined): ModeloIA => MODELOS.find(
 interface DefTexto { nombre: string; pide: string; maxCaracteres?: number; maxPalabras?: number; maxSegundos?: number; opciones?: number }
 const TEXTOS = IA.textos as Record<TipoTextoIA, DefTexto>;
 
-/** Qué textos se pueden pedir a la IA: la plataforma, los cinco eslóganes y los textos de ejemplo (no los prompts del logo). */
-export function tipoDeClave(clave: ClaveTexto): TipoTextoIA | null {
+/** Qué se puede pedir a la IA: ideas de nombre, la plataforma, los cinco eslóganes y los textos de ejemplo (no los prompts del logo). */
+export function tipoDeClave(clave: ClaveIA): TipoTextoIA | null {
   if (/^eslogan\d$/.test(clave)) return 'eslogan';
   return clave in TEXTOS ? (clave as TipoTextoIA) : null;
 }
@@ -32,7 +34,7 @@ export function limiteDe(tipo: TipoTextoIA): DefTexto {
 // ───────── Pedido ─────────
 
 export interface ContextoPedido {
-  clave: ClaveTexto;
+  clave: ClaveIA;
   nombre: string;
   sector: string;
   datos: DatosMarca;
@@ -40,7 +42,9 @@ export interface ContextoPedido {
   dimensiones: string[];
   arquetipos: { principal?: string; secundario?: string };
   voz: { trato: Trato; registro: RegistroVoz; rasgos: string[]; palabrasSi: string[]; palabrasNo: string[] };
-  /** La versión de plantilla de ese texto. */
+  /** Nombres de la competencia (D1): una idea de nombre no debe parecerse a ninguno. */
+  competidores: string[];
+  /** La versión de plantilla de ese texto (vacía para las ideas de nombre: la app no inventa nombres). */
   plantilla: string;
   eslogan?: string;
 }
@@ -52,7 +56,7 @@ interface DatosAnalisis {
 }
 
 /** Reúne lo que necesita el pedido desde el proyecto y su análisis. Nada de fotos, colores ni datos de contacto. */
-export function contextoDePedido(p: DatosProyecto, a: DatosAnalisis, clave: ClaveTexto, plantilla: string, esloganElegido = 0, mostrarPasion = true): ContextoPedido {
+export function contextoDePedido(p: DatosProyecto, a: DatosAnalisis, clave: ClaveIA, plantilla: string, esloganElegido = 0, mostrarPasion = true): ContextoPedido {
   const b5 = preguntaPorId.get('B5');
   // B5: { valor: "cómo se nota" }. La frase va entre paréntesis porque es lo más concreto que dio la persona.
   const crudo = valorDe(p.efectivas, 'B5');
@@ -67,6 +71,8 @@ export function contextoDePedido(p: DatosProyecto, a: DatosAnalisis, clave: Clav
     .map((d) => ({ nombre: d.nombre, valor: a.personalidad.dimensiones[d.id as Dimension] ?? 0 }))
     .sort((x, y) => y.valor - x.valor).slice(0, 2).map((d) => d.nombre);
   const esloganes = a.voz.esloganes;
+  const d1 = valorDe(p.efectivas, 'D1') as Partial<ValorCompetidores> | undefined;
+  const competidores = (Array.isArray(d1?.competidores) ? d1.competidores : []).map((c) => (typeof c?.nombre === 'string' ? c.nombre.trim() : '')).filter(Boolean);
   return {
     clave,
     nombre: p.nombre.trim(),
@@ -79,6 +85,7 @@ export function contextoDePedido(p: DatosProyecto, a: DatosAnalisis, clave: Clav
       secundario: a.personalidad.secundario ? arquetipoPorId.get(a.personalidad.secundario)?.nombre : undefined,
     },
     voz: { trato: a.voz.perfil.trato, registro: a.voz.registro, rasgos: a.voz.perfil.rasgos, palabrasSi: a.voz.perfil.palabrasSi, palabrasNo: a.voz.perfil.palabrasNo },
+    competidores,
     plantilla,
     eslogan: esloganes.length ? esloganes[Math.min(Math.max(esloganElegido, 0), esloganes.length - 1)]?.texto : undefined,
   };
@@ -88,9 +95,12 @@ const E = IA.etiquetas;
 const poner = (s: string, v: Record<string, string | number>) => s.replace(/\{(\w+)\}/g, (m, k: string) => (k in v ? String(v[k]) : m));
 
 function largoEnTexto(d: DefTexto): string {
-  if (d.maxPalabras) return poner(E.palabras, { n: d.maxPalabras });
-  if (d.maxSegundos) return poner(E.segundos, { n: d.maxSegundos, palabras: Math.round(d.maxSegundos * PALABRAS_POR_SEGUNDO) });
-  return poner(E.caracteres, { n: d.maxCaracteres ?? 0 });
+  const partes = [
+    d.maxPalabras ? poner(E.palabras, { n: d.maxPalabras }) : '',
+    d.maxSegundos ? poner(E.segundos, { n: d.maxSegundos, palabras: Math.round(d.maxSegundos * PALABRAS_POR_SEGUNDO) }) : '',
+    d.maxCaracteres ? poner(E.caracteres, { n: d.maxCaracteres }) : '',
+  ].filter(Boolean);
+  return partes.join(` ${E.y} `);
 }
 
 export interface Pedido {
@@ -115,7 +125,8 @@ export function armarPedido(ctx: ContextoPedido): Pedido {
     `${E.texto}: ${d.nombre}. ${d.pide}`,
     `${E.opciones}: ${opciones}, ${E.distintas}.`,
     `${E.largo}: ${largoEnTexto(d)}.`,
-    `${E.trato}: ${(IA.tratos as Record<Trato, string>)[ctx.voz.trato]}.`,
+    // Un nombre no le habla a nadie: sin trato.
+    tipo === 'nombre' ? '' : `${E.trato}: ${(IA.tratos as Record<Trato, string>)[ctx.voz.trato]}.`,
     `${E.registro}: ${(IA.registros as Record<RegistroVoz, string>)[ctx.voz.registro]}.`,
     '',
     `${E.marca}: ${ctx.nombre || E.sinNombre}`,
@@ -165,7 +176,8 @@ export type Problema =
   | { tipo: 'palabras' | 'caracteres' | 'segundos'; n: number; max: number }
   | { tipo: 'trato'; palabra: string }
   | { tipo: 'cifra'; cifra: string }
-  | { tipo: 'promesa'; palabra: string };
+  | { tipo: 'promesa'; palabra: string }
+  | { tipo: 'competidor'; nombre: string };
 
 const escapar = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const buscarPalabra = (texto: string, palabra: string) =>
@@ -201,14 +213,26 @@ export function revisarPropuesta(texto: string, ctx: ContextoPedido): Problema[]
   if (d?.maxPalabras && palabras(limpio) > d.maxPalabras) problemas.push({ tipo: 'palabras', n: palabras(limpio), max: d.maxPalabras });
   if (d?.maxCaracteres && [...limpio].length > d.maxCaracteres) problemas.push({ tipo: 'caracteres', n: [...limpio].length, max: d.maxCaracteres });
   if (d?.maxSegundos && segundosDePitch(limpio) > d.maxSegundos) problemas.push({ tipo: 'segundos', n: segundosDePitch(limpio), max: d.maxSegundos });
-  const ajena = primeraEnTexto(limpio, marcasAjenas(ctx.voz.trato));
+  const ajena = tipo === 'nombre' ? undefined : primeraEnTexto(limpio, marcasAjenas(ctx.voz.trato));
   if (ajena) problemas.push({ tipo: 'trato', palabra: ajena });
+  const competidor = tipo === 'nombre' ? parecidoA(limpio, ctx.competidores) : undefined;
+  if (competidor) problemas.push({ tipo: 'competidor', nombre: competidor });
   const fuente = fuenteDe(ctx);
   const cifra = [...limpio.matchAll(/\d+(?:[.,]\d+)*/g)].map((m) => m[0]).find((c) => !fuente.includes(c.toLowerCase()));
   if (cifra) problemas.push({ tipo: 'cifra', cifra });
   const promesa = primeraEnTexto(limpio, (IA.promesas as string[]).filter((p) => !buscarPalabra(fuente, p)));
   if (promesa) problemas.push({ tipo: 'promesa', palabra: promesa });
   return problemas;
+}
+
+/** Sin tildes, mayúsculas, espacios ni signos: «Café Origen» y «cafeorigen» son lo mismo. */
+const compacto = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+/** El competidor cuyo nombre contiene a la idea o está contenido en ella (desde 3 letras). */
+function parecidoA(nombre: string, competidores: string[]): string | undefined {
+  const n = compacto(nombre);
+  if (n.length < 3) return undefined;
+  return competidores.find((c) => { const k = compacto(c); return k.length >= 3 && (n.includes(k) || k.includes(n)); });
 }
 
 export interface Propuesta { texto: string; problemas: Problema[] }

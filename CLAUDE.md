@@ -3,7 +3,8 @@
 App web estática en español que convierte las respuestas de un emprendedor en un kit de identidad de marca.
 El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el código y qué se decidió.
 
-**Estado:** Fase 1 (cuestionario y diagnóstico) y Fase 2 (color, tipografía, voz, kit y exportaciones) terminadas. Fase 3 (opcionales) en curso: bloques 1 (biblioteca, respaldo y comparación), 2 (enlace para el cliente), 3 (calibración) y 4 (IA opcional) terminados; falta el cierre de la fase.
+**Estado:** Fases 1 (cuestionario y diagnóstico), 2 (color, tipografía, voz, kit y exportaciones) y 3 (biblioteca, enlace para el cliente, calibración e IA opcional) terminadas.
+Pendiente fuera del código: que un abogado revise el texto de autorización del cliente (Ley 1581 de 2012).
 
 ## Comandos
 
@@ -15,7 +16,7 @@ El brief completo está en `BRIEF.md`; este archivo resume cómo está hecho el 
 | `npm run typecheck` | TypeScript estricto sin emitir. |
 | `npm run build` | Typecheck + build de producción en `dist/` (incluye `sw.js` para uso sin conexión). |
 | `npm run preview` | Sirve `dist/` en http://localhost:4173 |
-| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual y recorre la biblioteca (buscar, duplicar, etiquetar, archivar, comparar, respaldar y restaurar). Antes de apagar el servidor prueba el enlace para el cliente: un segundo navegador con pantalla de celular abre la invitación, autoriza, responde y devuelve el enlace, y el consultor lo recibe y resuelve el conflicto. Antes de apagarlo prueba también la IA con clave contra la API de Anthropic simulada en el navegador (`page.route`): aviso del primer pedido, error de clave, propuestas revisadas y lo que manda el SDK. Al final recorre la calibración: un valor fuera de rango, uno válido con la vista previa marcando el cambio, exportar, volver, importar desde Proyectos, recargar y volver todo; y la IA sin red: con clave avisa que no hay conexión, y copiar y pegar revisa la respuesta pegada. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
+| `npm run e2e` | Recorrido Exprés completo en Chromium con Playwright: cuestionario, diagnóstico, laboratorio de color, tipografía y voz (con el cambio a vos), kit y todas las descargas de Exportar (revisa el PNG, las páginas y secciones del manual, los tokens y el JSON), y después la parte sin conexión, que vuelve a exportar el manual y recorre la biblioteca (buscar, duplicar, etiquetar, archivar, comparar, respaldar y restaurar). Antes de apagar el servidor prueba el enlace para el cliente: un segundo navegador con pantalla de celular abre la invitación, autoriza, responde y devuelve el enlace, y el consultor lo recibe y resuelve el conflicto. Antes de apagarlo prueba también la IA con clave contra la API de Anthropic simulada en el navegador (`page.route`): aviso del primer pedido, error de clave, propuestas revisadas y lo que manda el SDK. Al final recorre la calibración: un valor fuera de rango, uno válido con la vista previa marcando el cambio, exportar, volver, importar desde Proyectos, recargar y volver todo; y la IA sin red: con clave avisa que no hay conexión, copiar y pegar revisa la respuesta pegada y las ideas de nombre marcan el parecido con la competencia. Requiere `npm run build` antes. `-- --movil` usa pantalla de celular. Capturas en `tests/e2e/capturas/`. |
 | `npm run efectos` | Regenera `docs/efectos-calibrables.md` desde `questions.json`. |
 | `node scripts/generarCargadores.mjs` | Regenera `src/features/typography/cargadores.ts` (CSS de cada fuente) y `src/features/export/pdf/archivosWoff.ts` (WOFF para el PDF) desde `src/data/fonts.json`. Correrlo al agregar una fuente o un peso; falla si falta un archivo. |
 
@@ -333,6 +334,10 @@ Cuatro bloques, en este orden: 1) biblioteca y respaldo, 2) enlace para el clien
 
 - **Apagada por defecto** (`ajustes.ia`, en el store y en el respaldo: `activa`, `modo` clave o copiar, `modelo` opus o haiku, `avisoAceptado`).
   Encendida, cada texto de la plataforma, los cinco eslóganes y los textos de ejemplo tienen «Proponer con IA» (los prompts del logo no).
+- **Ideas de nombre** (el «nombrar» del brief y las «sugerencias de nombre» de A1): una tarjeta en la plataforma verbal, solo con la IA encendida
+  y la marca sin nombre. Seis ideas de hasta 3 palabras y 30 caracteres; la revisión no mira el trato pero sí el parecido con los competidores
+  de D1 (sin tildes, mayúsculas ni espacios, uno dentro del otro, desde 3 letras). No hay versión de plantilla: la app no inventa nombres.
+  «Usar este nombre» responde A1 (y así cambia el nombre del proyecto), con el enlace a la ruta de registro de la SIC al lado.
 - **La clave** vive solo en este navegador, en su propia entrada de localStorage (`brujula-de-marca:clave-anthropic`), fuera del store: nunca va en
   el respaldo, en un proyecto exportado ni en los enlaces del cliente (`tests/ia.test.ts` lo comprueba). En Ajustes se ve solo «termina en …abcd».
 - **Llamada:** SDK oficial desde el navegador (`dangerouslyAllowBrowser`, `maxRetries: 1`), `beta.messages.create` con salida estructurada
@@ -350,6 +355,8 @@ Cuatro bloques, en este orden: 1) biblioteca y respaldo, 2) enlace para el clien
   trato (palabras de otro trato que no caben en el de la marca; en vos valen «te», «tu» y «leerte»), cifras que no están en las respuestas y
   promesas de la lista (`garantizado`, `el mejor`, `100 %`…) que la persona no escribió. Una prueba pasa las plantillas de la app (15 proyectos
   × 3 tratos × 13 textos) por la misma revisión de trato.
+- **Diferencia con el brief, aprobada en el plan:** el brief proponía una función serverless con la clave en el servidor; se eligió la clave propia
+  en el navegador más copiar y pegar, para no depender de servidor ni cuenta (ver «Decisiones aprobadas (plan de la Fase 3)»).
 - **Pantalla:** la versión de plantilla siempre al lado. «Usar este texto» solo aparece si la propuesta pasa la revisión; «Editar antes de usar»
   abre el editor con ella. Solo se guarda lo que la persona acepta (`textosEditados`), y «Volver al texto sugerido» recupera la plantilla.
 

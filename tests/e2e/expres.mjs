@@ -701,6 +701,33 @@ async function principal() {
   await panel.getByRole('button', { name: 'Usar este texto (Opción 1)' }).click();
   await bio.getByText(opcionesIA[0]).waitFor();
   ok('IA: «Usar este texto» guarda solo la propuesta aceptada, y la plantilla sigue a mano');
+
+  // Ideas de nombre (A1 «Aún no tiene nombre»): solo sin nombre; la revisión marca el parecido con la competencia de D1.
+  if (await main.locator('[data-ideas-nombre]').count()) throw new Error('Con nombre no se ofrecen ideas de nombre');
+  await page.getByRole('link', { name: /Configuración$/ }).first().click();
+  await main.getByLabel('Aún no tiene nombre').check();
+  await main.getByRole('button', { name: 'Guardar cambios' }).click();
+  await page.getByRole('link', { name: /Tipografía y voz/ }).first().click();
+  const ideas = main.locator('[data-ideas-nombre]');
+  await ideas.getByRole('link', { name: 'SIC: ruta para el registro de marcas' }).waitFor();
+  await ideas.getByRole('button', { name: 'Proponer nombres con IA' }).click();
+  const nombresIA = ['Cumbre Alta', 'Juan Valdez', 'Café de la Montaña Andina'];
+  await ideas.getByLabel('Respuesta del asistente').fill(JSON.stringify({ opciones: nombresIA }));
+  await ideas.getByRole('button', { name: 'Revisar la respuesta' }).click();
+  await ideas.getByText('La app no inventa nombres con plantillas: estas ideas vienen solo de la IA.').waitFor();
+  const propNombre = ideas.locator('[data-propuesta]');
+  const revNombres = await propNombre.evaluateAll((ns) => ns.map((n) => n.getAttribute('data-revisada')).join(','));
+  if (revNombres !== 'si,no,no') throw new Error(`La revisión de nombres no marca bien: ${revNombres}`);
+  await propNombre.nth(1).getByText('Se parece al nombre de un competidor: «Café Juan Valdez».').waitFor();
+  await propNombre.nth(2).getByText('Tiene 5 palabras; el máximo es 3.').waitFor();
+  if (await ideas.getByRole('button', { name: /^Editar antes de usar/ }).count()) throw new Error('Los nombres no tienen editor aquí');
+  await ideas.screenshot({ path: `${capturas}19-ideas-nombre.png` });
+  await ideas.getByRole('button', { name: 'Usar este nombre (Opción 1)' }).click();
+  await ideas.getByText('Nombre guardado: «Cumbre Alta».').waitFor();
+  await page.getByText('Cumbre Alta').first().waitFor();
+  await ideas.getByRole('link', { name: 'Cambiarlo en Configuración' }).click();
+  if ((await page.locator('#nombre').inputValue()) !== 'Cumbre Alta') throw new Error('El nombre elegido no quedó en Configuración');
+  ok('IA: ideas de nombre solo para la marca sin nombre; marca el parecido con la competencia y el largo, y el nombre elegido queda en A1');
   await page.getByRole('link', { name: 'Ajustes', exact: true }).click();
   await main.getByLabel(/^Con mi clave de Anthropic/).check();
   await main.getByRole('button', { name: 'Borrar la clave' }).click();

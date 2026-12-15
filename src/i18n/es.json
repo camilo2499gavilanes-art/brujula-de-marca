@@ -1309,7 +1309,21 @@
       "segundos": "Se dice en unos {n} segundos; el máximo es {max}.",
       "trato": "Mezcla el trato: «{palabra}» no es del trato de la marca ({trato}).",
       "cifra": "Trae una cifra que no está en las respuestas: «{cifra}».",
-      "promesa": "Promete algo que no está en las respuestas: «{palabra}»."
+      "promesa": "Promete algo que no está en las respuestas: «{palabra}».",
+      "competidor": "Se parece al nombre de un competidor: «{nombre}»."
+    },
+    "nombres": {
+      "titulo": "Ideas de nombre",
+      "intro": { "tu": "La marca aún no tiene nombre. Con la IA puedes pedir ideas a partir de tus respuestas; ninguna se guarda si no la eliges.", "usted": "La marca aún no tiene nombre. Con la IA puede pedir ideas a partir de sus respuestas; ninguna se guarda si no la elige." },
+      "antesDeUsar": { "tu": "Antes de decidirte, revisa que el nombre esté libre para registrarlo:", "usted": "Antes de decidirse, revise que el nombre esté libre para registrarlo:" },
+      "proponer": "Proponer nombres con IA",
+      "sinPlantilla": "La app no inventa nombres con plantillas: estas ideas vienen solo de la IA.",
+      "sic": { "tu": "Antes de usar uno, revisa en la SIC que esté libre.", "usted": "Antes de usar uno, revise en la SIC que esté libre." },
+      "revisada": "Pasa la revisión de largo, competencia, cifras y promesas.",
+      "usar": "Usar este nombre",
+      "conProblemas": { "tu": "Si te gusta igual, puedes escribirlo a tu manera en Configuración.", "usted": "Si le gusta igual, puede escribirlo a su manera en Configuración." },
+      "usado": "Nombre guardado: «{nombre}».",
+      "irConfiguracion": "Cambiarlo en Configuración"
     },
     "error": {
       "clave": { "tu": "Anthropic no reconoce la clave. Revisa en Ajustes que esté bien copiada.", "usted": "Anthropic no reconoce la clave. Revise en Ajustes que esté bien copiada." },

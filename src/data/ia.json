@@ -19,6 +19,13 @@
   "opciones": 3,
   "maxOpcionesLeidas": 8,
   "textos": {
+    "nombre": {
+      "nombre": "Ideas de nombre para la marca",
+      "pide": "Nombres posibles para la marca: cortos, fáciles de decir y de escribir en Colombia, que no sean solo palabras comunes del sector (así se pueden registrar) y que no se parezcan a los de la competencia ni a marcas conocidas. Cada opción distinta de las demás.",
+      "maxPalabras": 3,
+      "maxCaracteres": 30,
+      "opciones": 6
+    },
     "proposito": {
       "nombre": "Propósito",
       "pide": "El propósito de la marca: por qué existe, más allá de vender. Una o dos frases.",
@@ -122,7 +129,8 @@
     "palabrasNo": "Palabras que nunca usa",
     "eslogan": "Eslogan elegido",
     "plantilla": "Versión de plantilla, como punto de partida (se puede mejorar)",
-    "sinNombre": "(sin nombre todavía)"
+    "sinNombre": "(sin nombre todavía)",
+    "y": "y"
   },
   "datos": {
     "proposito": "Propósito",

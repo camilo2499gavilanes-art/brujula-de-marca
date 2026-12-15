@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { IA } from '../src/data';
 import {
   armarPedido, contextoDePedido, leerRespuesta, marcasAjenas, MODELOS, propuestasDe, revisarPropuesta, tipoDeClave,
-  type ContextoPedido,
+  type ClaveIA, type ContextoPedido,
 } from '../src/engine/ia';
 import { analizar } from '../src/store/useAnalisis';
 import { iaDe, IA_INICIAL, type Ajustes } from '../src/store/store';
@@ -51,7 +51,7 @@ vi.mock('@anthropic-ai/sdk', () => {
 const CLAVES_IA: ClaveTexto[] = ['proposito', 'mision', 'promesa', 'posicionamiento', 'unicidad', 'pitch', 'eslogan0', 'eslogan4', 'bio', 'whatsapp', 'queja', 'lanzamiento', 'firma'];
 const proyectos = proyectosAlAzar(2026, 2);
 
-function contexto(p: ProyectoGuardado, clave: ClaveTexto, trato?: Trato): ContextoPedido {
+function contexto(p: ProyectoGuardado, clave: ClaveIA, trato?: Trato): ContextoPedido {
   const proyecto = trato ? { ...p, respuestas: { ...p.respuestas, G1: { preguntaId: 'G1', valor: trato, actualizada: p.actualizado } } } as ProyectoGuardado : p;
   const a = analizar(proyecto);
   const todos = [...a.voz.plataforma, ...a.voz.esloganes, ...a.voz.muestras];
@@ -64,6 +64,7 @@ const base = (): ContextoPedido => ({
   datos: { marca: 'Café La Montaña', proposito: 'llevar el café de nuestra finca a la mesa', publico: 'personas de 25 a 44 años', pruebas: 'tostamos cada semana', categoria: '', unidad: 'café' },
   valores: ['Honestidad'], dimensiones: ['Sinceridad', 'Competencia'], arquetipos: { principal: 'Cuidador', secundario: 'Inocente' },
   voz: { trato: 'tu', registro: 'neutro', rasgos: ['Cercanos, pero no confianzudos'], palabrasSi: ['finca'], palabrasNo: ['barato'] },
+  competidores: ['Juan Valdez', 'Café Oma'],
   plantilla: 'Llevamos el café de nuestra finca a tu mesa.',
 });
 
@@ -74,6 +75,7 @@ describe('qué textos se pueden pedir', () => {
     expect(tipoDeClave('bio')).toBe('bio');
     expect(tipoDeClave('pitch')).toBe('pitch');
     expect(tipoDeClave('prompt_midjourney_es' as ClaveTexto)).toBeNull();
+    expect(tipoDeClave('nombre')).toBe('nombre');
   });
   it('los modelos son Opus 5.5 (por defecto, con respaldo automático) y Haiku 5.5', () => {
     expect(MODELOS.map((m) => m.nombre)).toEqual(['Claude Opus 5.5', 'Claude Haiku 5.5']);
@@ -291,3 +293,35 @@ describe('sin conexión', () => {
     expect(await pedirSinSDK({ clave: 'sk-ant-x', modelo: 'opus', sistema: 's', usuario: 'u' })).toEqual({ ok: false, error: 'red' });
   });
 });
+
+describe('ideas de nombre', () => {
+  const nombre = (): ContextoPedido => ({ ...base(), clave: 'nombre', nombre: '', datos: { ...base().datos, marca: '' }, plantilla: '' });
+  it('el pedido pide seis ideas cortas, sin trato ni plantilla, y nombra a la competencia', () => {
+    const p = armarPedido({ ...nombre(), datos: { ...nombre().datos, alternativa: 'Juan Valdez y Café Oma' } });
+    expect(p.tipo).toBe('nombre');
+    expect(p.opciones).toBe(6);
+    expect(p.usuario).toContain('3 palabras y 30 caracteres');
+    expect(p.usuario).toContain('(sin nombre todavía)');
+    expect(p.usuario).toContain('Juan Valdez y Café Oma');
+    expect(p.usuario).not.toMatch(/^Trato:/m);
+    expect(p.usuario).not.toContain('Versión de plantilla');
+  });
+  it('revisa largo, parecido con la competencia, cifras y promesas; no el trato', () => {
+    expect(revisarPropuesta('Cumbre', nombre())).toEqual([]);
+    expect(revisarPropuesta('Tu Café Cumbre', { ...nombre(), voz: { ...base().voz, trato: 'usted' } })).toEqual([]);
+    expect(revisarPropuesta('Tu Café de Altura', nombre())).toEqual([{ tipo: 'palabras', n: 4, max: 3 }]);
+    expect(revisarPropuesta('Cafetería Montañera Internacional', nombre())).toEqual([{ tipo: 'caracteres', n: 33, max: 30 }]);
+    expect(revisarPropuesta('JUAN VALDÉZ', nombre())).toEqual([{ tipo: 'competidor', nombre: 'Juan Valdez' }]);
+    expect(revisarPropuesta('Café Oma Premium', nombre())).toEqual([{ tipo: 'competidor', nombre: 'Café Oma' }]);
+    expect(revisarPropuesta('Oma', nombre())).toEqual([{ tipo: 'competidor', nombre: 'Café Oma' }]);
+    expect(revisarPropuesta('Valdivia', nombre())).toEqual([]);
+    expect(revisarPropuesta('Café 1968', nombre())).toEqual([{ tipo: 'cifra', cifra: '1968' }]);
+    expect(revisarPropuesta('El Mejor Café', nombre())).toEqual([{ tipo: 'promesa', palabra: 'El Mejor' }]);
+  });
+  it('con proyectos reales, el contexto trae los competidores de D1', () => {
+    const conD1 = proyectos.find((p) => contexto(p, 'nombre').competidores.length);
+    expect(conD1).toBeDefined();
+    for (const c of contexto(conD1!, 'nombre').competidores) expect(typeof c).toBe('string');
+  });
+});
+
